@@ -86,7 +86,7 @@
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
-        <!-- <button class="hidden sm:inline-flex items-center px-3 py-2 rounded-lg border border-outline-variant/50 text-xs font-semibold text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" onclick="navigateTo('admin')" type="button">Portal CMS</button> -->
+        <button class="hidden sm:inline-flex items-center px-3 py-2 rounded-lg border border-outline-variant/50 text-xs font-semibold text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" onclick="navigateTo('admin')" type="button">Portal CMS</button>
         <button class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-secondary-container text-surface-container-lowest text-sm font-bold hover:bg-secondary transition-colors shadow-sm" onclick="navigateTo('pendaftaran')" type="button">
           <span>Daftar Sekarang</span>
           <span class="material-symbols-outlined text-base">arrow_forward</span>
@@ -423,9 +423,49 @@
       </div>
     </div>
   </footer>
-  <div class="fixed bottom-6 right-6 z-50 bg-on-surface text-surface-container-lowest px-4 py-2.5 rounded-lg shadow-xl hidden items-center gap-2 text-sm" id="siteToast">
+  <div class="fixed bottom-6 left-6 z-50 bg-on-surface text-surface-container-lowest px-4 py-2.5 rounded-lg shadow-xl hidden items-center gap-2 text-sm" id="siteToast">
     <span class="material-symbols-outlined text-tertiary-fixed text-lg">info</span>
     <span id="siteToastText">Info</span>
+  </div>
+
+
+  <!-- FLOATING CHATBOT (EDITABLE VIA CMS) -->
+  <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3" id="siteChatbotRoot">
+    <div class="hidden w-[340px] sm:w-[370px] max-w-[calc(100vw-2.5rem)] bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/40 overflow-hidden flex-col" id="chatbotWindow">
+      <div class="bg-primary text-on-primary px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-surface-container-lowest/15 flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">smart_toy</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-bold text-sm leading-tight">Asisten SMK MEKANIKA</span>
+            <span class="text-xs text-primary-fixed flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-tertiary-fixed inline-block"></span>
+              Online · Siap Membantu
+            </span>
+          </div>
+        </div>
+        <button aria-label="Tutup Chat" class="w-8 h-8 rounded-lg hover:bg-surface-container-lowest/15 flex items-center justify-center transition-colors" onclick="toggleChatbot()" type="button">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+
+      <div class="p-3.5 h-72 overflow-y-auto flex flex-col gap-2.5 bg-surface text-sm" id="chatbotMessages"></div>
+
+      <div class="px-3 py-2 bg-surface-container-low border-t border-outline-variant/20 flex flex-wrap gap-1.5" id="chatbotQuickReplies"></div>
+
+      <form class="p-2.5 bg-surface-container-lowest border-t border-outline-variant/30 flex items-center gap-2" id="chatbotForm">
+        <input autocomplete="off" class="flex-1 h-10 px-3 rounded-lg bg-surface border border-outline-variant/30 text-sm text-on-surface outline-none focus:ring-2 focus:ring-primary/20" id="chatbotInput" placeholder="Tulis pertanyaan Anda..." type="text" />
+        <button aria-label="Kirim Pesan" class="w-10 h-10 rounded-lg bg-secondary-container text-surface-container-lowest hover:bg-secondary flex items-center justify-center transition-colors shrink-0" type="submit">
+          <span class="material-symbols-outlined text-lg">send</span>
+        </button>
+      </form>
+    </div>
+
+    <button aria-label="Buka Chat Asisten" class="px-4 py-3 rounded-full bg-primary text-on-primary shadow-xl hover:bg-primary-container transition-all flex items-center gap-2 border border-primary-fixed/30" onclick="toggleChatbot()" type="button">
+      <span class="material-symbols-outlined text-xl">chat</span>
+      <span class="font-bold text-sm hidden sm:inline">Tanya Kami</span>
+    </button>
   </div>
 
   <script>
@@ -455,6 +495,34 @@
       ],
       footerAddress: "Kampus Terpadu: Jl. Raya Presisi Industri No. 42, Kompleks Teknologi Terpadu",
       footerContact: "Telepon / WhatsApp: (022) 8765-4321 / +62 812-3456-7890",
+      chatbotWelcome: "Halo! Selamat datang di SMK MEKANIKA. Ada yang bisa saya bantu seputar jurusan, biaya, atau pendaftaran SPMB?",
+      chatbotFallback: "Maaf, saya belum menemukan jawaban untuk pertanyaan itu. Silakan pilih topik di bawah atau hubungi WhatsApp Panitia di +62 812-3456-7890.",
+      chatbotFaqs: [
+        {
+          id: "faq-1",
+          label: "Info Jurusan",
+          keywords: "jurusan, prodi, keahlian, tkr, tsm, dkv, akl, akc",
+          answer: "SMK MEKANIKA memiliki 5 Program Keahlian: TKR (Teknik Kendaraan Ringan), TSM (Teknik Sepeda Motor), DKV (Desain Komunikasi Visual), AKL (Akuntansi & Keuangan Lembaga), dan AKC (Asisten Keperawatan & Caregiver)."
+        },
+        {
+          id: "faq-2",
+          label: "Biaya & Diskon",
+          keywords: "biaya, bayar, harga, dsp, diskon, uang, spmb",
+          answer: "Biaya pendaftaran & uji diagnostik Gelombang 1 sebesar Rp 200.000 (normal Rp 350.000), termasuk diskon DSP Rp 1.500.000 / potongan 30% bagi pendaftar Gelombang 1."
+        },
+        {
+          id: "faq-3",
+          label: "Syarat & Jadwal",
+          keywords: "syarat, berkas, jadwal, kapan, tes, ujian, daftar",
+          answer: "Pendaftaran Gelombang 1 dibuka hingga 15 Juli 2025. Siapkan NISN, NIK/KK, scan KTP orang tua, dan pas foto 3x4. Klik tombol Daftar Sekarang untuk mengisi formulir online."
+        },
+        {
+          id: "faq-4",
+          label: "Alamat & Kontak",
+          keywords: "alamat, lokasi, kontak, wa, whatsapp, telepon, panitia",
+          answer: "Kampus Terpadu: Jl. Raya Presisi Industri No. 42. Layanan Panitia Senin–Sabtu (08.00–16.00 WIB) via WA +62 812-3456-7890 atau Telp (022) 8765-4321."
+        }
+      ],
       articles: [
         { id: "art-1", title: "Tim Robotik SMK Mekanika Raih Juara 1 LKS Provinsi", category: "PRESTASI SISWA", date: "2025-05-12", status: "TERBIT", content: "Tim robotik otomasi SMK MEKANIKA berhasil meraih peringkat pertama Lomba Kompetensi Siswa (LKS) tingkat provinsi Jawa Barat." },
         { id: "art-2", title: "Pembukaan SPMB Gelombang 1 Early Bird Tahun Ajaran 2025/2026", category: "INFO SPMB", date: "2025-05-05", status: "TERBIT", content: "Pendaftaran gelombang 1 dibuka dengan potongan biaya pengembangan sebesar 30% bagi pendaftar awal." }
@@ -608,6 +676,8 @@
           <span class="font-mono text-[10px] text-primary bg-surface-container px-1.5 py-0.5 rounded">${escapeHtml(m.code)}</span>
         </button>
       `).join("");
+
+      renderChatbotUI();
 
       document.getElementById("footerMajorsList").innerHTML = majors.map((m) => `
         <button class="text-left text-sm text-on-surface-variant hover:text-primary" onclick="openMajorDetail('${escapeHtml(m.code)}')" type="button">${escapeHtml(m.name)}</button>
@@ -805,7 +875,87 @@
       }
     });
 
+
+    function renderChatbotUI() {
+      const msgBox = document.getElementById("chatbotMessages");
+      const quickBox = document.getElementById("chatbotQuickReplies");
+      if (!msgBox || !quickBox) return;
+
+      const welcome = cmsConfig.chatbotWelcome || DEFAULT_CMS.chatbotWelcome;
+      if (msgBox.children.length === 0) {
+        msgBox.innerHTML = `<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl rounded-tl-none p-3 text-on-surface shadow-sm max-w-[90%] self-start leading-relaxed">${escapeHtml(welcome)}</div>`;
+      }
+
+      const faqs = cmsConfig.chatbotFaqs || DEFAULT_CMS.chatbotFaqs;
+      quickBox.innerHTML = faqs.map((f, idx) => `
+        <button class="px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant/40 text-xs font-medium text-primary hover:bg-surface-container transition-colors" onclick="triggerFaqChat(${idx})" type="button">${escapeHtml(f.label)}</button>
+      `).join("");
+    }
+
+    function toggleChatbot() {
+      const win = document.getElementById("chatbotWindow");
+      const isHidden = win.classList.contains("hidden");
+      if (isHidden) {
+        win.classList.remove("hidden");
+        win.classList.add("flex");
+        const inp = document.getElementById("chatbotInput");
+        if (inp) inp.focus();
+      } else {
+        win.classList.add("hidden");
+        win.classList.remove("flex");
+      }
+    }
+
+    function appendChatBubble(text, sender) {
+      const box = document.getElementById("chatbotMessages");
+      const div = document.createElement("div");
+      if (sender === "user") {
+        div.className = "bg-primary text-on-primary rounded-xl rounded-tr-none p-2.5 max-w-[85%] self-end shadow-sm";
+      } else {
+        div.className = "bg-surface-container-lowest border border-outline-variant/30 rounded-xl rounded-tl-none p-3 text-on-surface shadow-sm max-w-[90%] self-start leading-relaxed";
+      }
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function triggerFaqChat(idx) {
+      const faqs = cmsConfig.chatbotFaqs || DEFAULT_CMS.chatbotFaqs;
+      const item = faqs[idx];
+      if (!item) return;
+      appendChatBubble(item.label, "user");
+      setTimeout(() => appendChatBubble(item.answer, "bot"), 180);
+    }
+
+    function findFaqAnswer(query) {
+      const q = query.toLowerCase();
+      if (/^(halo|hai|hi|hello|assalamualaikum|pagi|siang|sore|malam)/.test(q)) {
+        return cmsConfig.chatbotWelcome || DEFAULT_CMS.chatbotWelcome;
+      }
+      const faqs = cmsConfig.chatbotFaqs || DEFAULT_CMS.chatbotFaqs;
+      for (const item of faqs) {
+        const labelMatch = (item.label || "").toLowerCase() && q.includes((item.label || "").toLowerCase());
+        const keys = String(item.keywords || "").split(",").map((k) => k.trim().toLowerCase()).filter(Boolean);
+        const keyMatch = keys.some((k) => q.includes(k));
+        if (labelMatch || keyMatch) {
+          return item.answer;
+        }
+      }
+      return cmsConfig.chatbotFallback || DEFAULT_CMS.chatbotFallback;
+    }
+
+    document.getElementById("chatbotForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const inp = document.getElementById("chatbotInput");
+      const text = (inp.value || "").trim();
+      if (!text) return;
+      inp.value = "";
+      appendChatBubble(text, "user");
+      setTimeout(() => appendChatBubble(findFaqAnswer(text), "bot"), 200);
+    });
+
     loadCmsConfig();
+
   </script>
 </body>
 </html>

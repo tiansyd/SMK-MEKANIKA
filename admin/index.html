@@ -173,6 +173,11 @@
             <span>Pengaturan Navbar &amp; Footer</span>
           </button>
 
+          <button class="sidebar-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-2.5 text-on-surface-variant hover:bg-surface-container-low" data-panel="chatbotPanel" onclick="switchPanel('chatbotPanel', this)" type="button">
+            <span class="material-symbols-outlined text-lg">smart_toy</span>
+            <span>Chatbot / FAQ Chat</span>
+          </button>
+
           <div class="px-3 pt-3 pb-1 font-mono text-[10px] font-bold uppercase text-outline">Penerimaan Siswa</div>
 
           <button class="sidebar-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold flex items-center justify-between text-on-surface-variant hover:bg-surface-container-low" data-panel="spmbPanel" onclick="switchPanel('spmbPanel', this)" type="button">
@@ -535,6 +540,58 @@
       </section>
 
       <!-- 8. DATA PENDAFTAR SPMB -->
+      <!-- 8. CHATBOT / FAQ CHAT -->
+      <section class="hidden p-4 sm:p-6 flex flex-col gap-5" id="chatbotPanel">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="font-mono text-xs font-bold text-primary uppercase">CMS-PANEL / CHATBOT</span>
+            <h1 class="text-2xl font-extrabold text-on-surface tracking-tight">Pengaturan Pertanyaan &amp; Jawaban Chatbot</h1>
+          </div>
+          <button class="px-3.5 py-2 rounded-lg bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container inline-flex items-center gap-1.5 w-fit" onclick="addNewFaqItem()" type="button">
+            <span class="material-symbols-outlined text-sm">add</span>
+            <span>Tambah Pertanyaan FAQ</span>
+          </button>
+        </div>
+
+        <div class="bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/30 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="flex flex-col gap-1">
+            <label class="font-semibold text-on-surface">Pesan Sambutan Awal Chatbot</label>
+            <textarea class="cms-editable p-2.5 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="cmsChatbotWelcome" rows="3"></textarea>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="font-semibold text-on-surface">Pesan Jika Pertanyaan Tidak Dikenali</label>
+            <textarea class="cms-editable p-2.5 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="cmsChatbotFallback" rows="3"></textarea>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 flex flex-col gap-2.5" id="cmsFaqList"></div>
+
+          <div class="lg:col-span-5 bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/40 shadow-sm flex flex-col gap-3.5 text-sm">
+            <div class="border-b border-surface-container pb-2.5">
+              <span class="font-mono text-[11px] font-bold text-primary uppercase">Editor Tanya &amp; Jawab</span>
+              <h3 class="font-bold text-base text-on-surface" id="cmsFaqEditorTitle">Pilih Item FAQ</h3>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label class="font-semibold">Label Tombol Cepat / Topik *</label>
+              <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="cmsFaqLabel" placeholder="Contoh: Info Jurusan" type="text" />
+            </div>
+            <div class="flex flex-col gap-1">
+              <label class="font-semibold">Kata Kunci Pencocokan (pisahkan koma) *</label>
+              <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 font-mono text-xs outline-none" id="cmsFaqKeywords" placeholder="jurusan, prodi, tkr, tsm" type="text" />
+            </div>
+            <div class="flex flex-col gap-1">
+              <label class="font-semibold">Jawaban Chatbot *</label>
+              <textarea class="cms-editable p-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="cmsFaqAnswer" placeholder="Tulis jawaban chatbot..." rows="4"></textarea>
+            </div>
+            <div class="flex gap-2 pt-2 border-t border-surface-container">
+              <button class="flex-1 py-2.5 px-4 rounded-lg bg-primary text-on-primary font-semibold text-sm hover:bg-primary-container" onclick="applyFaqEditorChanges()" type="button">Simpan &amp; Publikasikan</button>
+              <button class="py-2.5 px-3 rounded-lg bg-error-container text-error font-semibold text-sm hover:opacity-90" onclick="deleteSelectedFaq()" type="button">Hapus</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="hidden p-4 sm:p-6 flex flex-col gap-5" id="spmbPanel">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -777,6 +834,33 @@
     </div>
   </div>
 
+  <!-- MODAL KONFIRMASI HAPUS (KHUSUS ADMIN) -->
+  <div class="fixed inset-0 z-50 bg-inverse-surface/60 backdrop-blur-sm hidden items-center justify-center p-4" id="deleteConfirmModal">
+    <div class="bg-surface-container-lowest max-w-md w-full rounded-2xl p-6 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-error-container text-error flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-2xl">delete_forever</span>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-on-surface">Hapus Data Pendaftar?</h3>
+          <p class="text-xs text-on-surface-variant">Tindakan ini akan menghapus baris data secara permanen dari Google Sheets.</p>
+        </div>
+      </div>
+      <div class="p-3 rounded-xl bg-surface border border-outline-variant/40 text-sm">
+        <div class="font-mono text-xs font-bold text-primary" id="deleteRegCodeText">-</div>
+        <div class="font-semibold text-on-surface" id="deleteStudentNameText">-</div>
+      </div>
+      <input id="deleteTargetRegCode" type="hidden" />
+      <div class="flex justify-end gap-2 pt-2">
+        <button class="px-4 py-2 rounded-lg bg-surface-container text-on-surface text-sm font-semibold hover:bg-surface-container-high" onclick="closeModal('deleteConfirmModal')" type="button">Batal</button>
+        <button class="px-4 py-2 rounded-lg bg-error text-on-primary text-sm font-semibold hover:opacity-90 flex items-center gap-1.5 disabled:opacity-60" id="confirmDeleteBtn" onclick="confirmDeleteApplicant()" type="button">
+          <span class="material-symbols-outlined text-base">delete</span>
+          <span id="confirmDeleteText">Ya, Hapus Data</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div class="fixed bottom-6 right-6 z-50 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-lg shadow-xl hidden items-center gap-2 text-sm" id="adminToast">
     <span class="material-symbols-outlined text-tertiary-fixed text-lg">check_circle</span>
@@ -808,6 +892,14 @@
       ],
       footerAddress: "Kampus Terpadu: Jl. Raya Presisi Industri No. 42, Kompleks Teknologi Terpadu",
       footerContact: "Telepon / WhatsApp: (022) 8765-4321 / +62 812-3456-7890",
+      chatbotWelcome: "Halo! Selamat datang di SMK MEKANIKA. Ada yang bisa saya bantu seputar jurusan, biaya, atau pendaftaran SPMB?",
+      chatbotFallback: "Maaf, saya belum menemukan jawaban untuk pertanyaan itu. Silakan pilih topik di bawah atau hubungi WhatsApp Panitia di +62 812-3456-7890.",
+      chatbotFaqs: [
+        { id: "faq-1", label: "Info Jurusan", keywords: "jurusan, prodi, keahlian, tkr, tsm, dkv, akl, akc", answer: "SMK MEKANIKA memiliki 5 Program Keahlian: TKR (Teknik Kendaraan Ringan), TSM (Teknik Sepeda Motor), DKV (Desain Komunikasi Visual), AKL (Akuntansi & Keuangan Lembaga), dan AKC (Asisten Keperawatan & Caregiver)." },
+        { id: "faq-2", label: "Biaya & Diskon", keywords: "biaya, bayar, harga, dsp, diskon, uang, spmb", answer: "Biaya pendaftaran & uji diagnostik Gelombang 1 sebesar Rp 200.000 (normal Rp 350.000), termasuk diskon DSP Rp 1.500.000 / potongan 30% bagi pendaftar Gelombang 1." },
+        { id: "faq-3", label: "Syarat & Jadwal", keywords: "syarat, berkas, jadwal, kapan, tes, ujian, daftar", answer: "Pendaftaran Gelombang 1 dibuka hingga 15 Juli 2025. Siapkan NISN, NIK/KK, scan KTP orang tua, dan pas foto 3x4. Klik tombol Daftar Sekarang untuk mengisi formulir online." },
+        { id: "faq-4", label: "Alamat & Kontak", keywords: "alamat, lokasi, kontak, wa, whatsapp, telepon, panitia", answer: "Kampus Terpadu: Jl. Raya Presisi Industri No. 42. Layanan Panitia Senin–Sabtu (08.00–16.00 WIB) via WA +62 812-3456-7890 atau Telp (022) 8765-4321." }
+      ],
       majors: [
         { code: "TKR-01", name: "Teknik Kendaraan Ringan (TKR)", quotaTotal: 72, quotaLeft: 18, desc: "Mempelajari perawatan, perbaikan sistem mesin bensin/diesel, kelistrikan bodi, sasis, hingga diagnosa kendaraan listrik (EV) dan hybrid modern.", prospects: "Teknisi Dealer Resmi ATPM, Quality Control Otomotif, Service Advisor" },
         { code: "TSM-02", name: "Teknik Sepeda Motor (TSM)", quotaTotal: 72, quotaLeft: 25, desc: "Fokus pada sistem injeksi elektronik (FI), diagnosa kerusakan sepeda motor berkapasitas mesin besar, dan manajemen bengkel resmi.", prospects: "Mekanik Ahli AHASS/YSS, Teknisi Perakitan Pabrik, Wirausaha Bengkel" },
@@ -832,6 +924,7 @@
     let filteredApplicants = [];
     let cmsState = JSON.parse(JSON.stringify(DEFAULT_CMS));
     let selectedMajorIdx = 0;
+    let selectedFaqIdx = 0;
 
     function showToast(msg) {
       const toast = document.getElementById("adminToast");
@@ -971,7 +1064,7 @@
     }
 
     function switchPanel(panelId, btn) {
-      const panels = ["overviewPanel", "heroPanel", "profilPanel", "majorsPanel", "galeriPanel", "blogPanel", "settingsPanel", "spmbPanel", "usersPanel"];
+      const panels = ["overviewPanel", "heroPanel", "profilPanel", "majorsPanel", "galeriPanel", "blogPanel", "settingsPanel", "chatbotPanel", "spmbPanel", "usersPanel"];
       panels.forEach((id) => document.getElementById(id).classList.add("hidden"));
       document.getElementById(panelId).classList.remove("hidden");
       document.querySelectorAll(".sidebar-nav-btn").forEach((b) => {
@@ -1067,6 +1160,11 @@
       document.getElementById("cmsSiteNameInput").value = cmsState.siteName || "SMK MEKANIKA";
       document.getElementById("cmsFooterAddress").value = cmsState.footerAddress || "";
       document.getElementById("cmsFooterContact").value = cmsState.footerContact || "";
+      const cw = document.getElementById("cmsChatbotWelcome");
+      const cf = document.getElementById("cmsChatbotFallback");
+      if (cw) cw.value = cmsState.chatbotWelcome || DEFAULT_CMS.chatbotWelcome;
+      if (cf) cf.value = cmsState.chatbotFallback || DEFAULT_CMS.chatbotFallback;
+      renderFaqList();
 
       // Galeri & Dokumentasi
       cmsState.gallery = gallery;
@@ -1372,6 +1470,76 @@
       cmsState.misi = document.getElementById("cmsMisiInput").value.split("\n").map((s) => s.trim()).filter(Boolean);
       cmsState.footerAddress = document.getElementById("cmsFooterAddress").value.trim();
       cmsState.footerContact = document.getElementById("cmsFooterContact").value.trim();
+      const cw = document.getElementById("cmsChatbotWelcome");
+      const cf = document.getElementById("cmsChatbotFallback");
+      if (cw) cmsState.chatbotWelcome = cw.value.trim();
+      if (cf) cmsState.chatbotFallback = cf.value.trim();
+    }
+
+
+    function renderFaqList() {
+      const listEl = document.getElementById("cmsFaqList");
+      if (!listEl) return;
+      const faqs = cmsState.chatbotFaqs || DEFAULT_CMS.chatbotFaqs;
+      if (selectedFaqIdx >= faqs.length) selectedFaqIdx = Math.max(0, faqs.length - 1);
+      listEl.innerHTML = faqs.map((f, idx) => `
+        <div class="bg-surface-container-lowest p-4 rounded-xl border ${idx === selectedFaqIdx ? "border-primary ring-2 ring-primary/15" : "border-outline-variant/30"} shadow-sm flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <div class="font-bold text-on-surface text-sm">${escapeHtml(f.label)}</div>
+            <div class="text-xs font-mono text-primary mt-0.5 truncate">Kata kunci: ${escapeHtml(f.keywords)}</div>
+            <p class="text-xs text-on-surface-variant mt-1">${escapeHtml(f.answer)}</p>
+          </div>
+          <button class="px-3 py-1.5 rounded-lg ${idx === selectedFaqIdx ? "bg-primary text-on-primary" : "bg-surface-container text-primary"} text-xs font-semibold shrink-0" onclick="selectFaqForEdit(${idx})" type="button">Edit</button>
+        </div>
+      `).join("");
+      selectFaqForEdit(selectedFaqIdx, true);
+    }
+
+    function selectFaqForEdit(idx, skipRerender) {
+      selectedFaqIdx = idx;
+      const faqs = cmsState.chatbotFaqs || DEFAULT_CMS.chatbotFaqs;
+      const item = faqs[idx];
+      if (!item) return;
+      document.getElementById("cmsFaqEditorTitle").textContent = item.label || "Item FAQ";
+      document.getElementById("cmsFaqLabel").value = item.label || "";
+      document.getElementById("cmsFaqKeywords").value = item.keywords || "";
+      document.getElementById("cmsFaqAnswer").value = item.answer || "";
+      if (!skipRerender) renderFaqList();
+    }
+
+    function addNewFaqItem() {
+      if (!currentSession || (currentSession.role !== "admin" && currentSession.role !== "staf")) return;
+      if (!cmsState.chatbotFaqs) cmsState.chatbotFaqs = JSON.parse(JSON.stringify(DEFAULT_CMS.chatbotFaqs));
+      cmsState.chatbotFaqs.push({
+        id: "faq-" + Date.now(),
+        label: "Pertanyaan Baru",
+        keywords: "kata1, kata2",
+        answer: "Tulis jawaban chatbot di sini."
+      });
+      selectedFaqIdx = cmsState.chatbotFaqs.length - 1;
+      renderFaqList();
+    }
+
+    function applyFaqEditorChanges() {
+      if (!currentSession || (currentSession.role !== "admin" && currentSession.role !== "staf")) return;
+      if (!cmsState.chatbotFaqs) cmsState.chatbotFaqs = JSON.parse(JSON.stringify(DEFAULT_CMS.chatbotFaqs));
+      if (cmsState.chatbotFaqs[selectedFaqIdx]) {
+        cmsState.chatbotFaqs[selectedFaqIdx].label = document.getElementById("cmsFaqLabel").value.trim() || "Topik";
+        cmsState.chatbotFaqs[selectedFaqIdx].keywords = document.getElementById("cmsFaqKeywords").value.trim();
+        cmsState.chatbotFaqs[selectedFaqIdx].answer = document.getElementById("cmsFaqAnswer").value.trim();
+      }
+      renderFaqList();
+      publishCmsToServer();
+    }
+
+    function deleteSelectedFaq() {
+      if (!currentSession || (currentSession.role !== "admin" && currentSession.role !== "staf")) return;
+      const faqs = cmsState.chatbotFaqs || [];
+      if (faqs.length <= 1) { showToast("Minimal harus ada 1 item FAQ."); return; }
+      faqs.splice(selectedFaqIdx, 1);
+      selectedFaqIdx = Math.max(0, selectedFaqIdx - 1);
+      renderFaqList();
+      publishCmsToServer();
     }
 
     function applyMajorEditorChanges() {
@@ -1508,6 +1676,10 @@
           ? `<button class="px-2.5 py-1.5 rounded bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container inline-flex items-center gap-1" onclick="openEditModal('${code}')" type="button">
                <span class="material-symbols-outlined text-sm">edit_square</span>
                <span>Verifikasi / Edit</span>
+             </button>
+             <button class="px-2.5 py-1.5 rounded bg-error-container text-error text-xs font-semibold hover:bg-error hover:text-on-primary inline-flex items-center gap-1 transition-colors" onclick="openDeleteModal('${code}')" type="button">
+               <span class="material-symbols-outlined text-sm">delete</span>
+               <span>Hapus</span>
              </button>`
           : "";
         return `
@@ -1621,6 +1793,57 @@
         showToast("Error: " + (err.message || "Gagal menyimpan."));
       } finally {
         btn.disabled = false; txt.textContent = "Simpan Perubahan";
+      }
+    }
+
+    function openDeleteModal(regCode) {
+      if (!currentSession || currentSession.role !== "admin") {
+        showToast("Akses ditolak: hanya Admin yang dapat menghapus data.");
+        return;
+      }
+      const item = allApplicants.find((a) => a.regCode === regCode);
+      if (!item) return;
+      document.getElementById("deleteTargetRegCode").value = item.regCode;
+      document.getElementById("deleteRegCodeText").textContent = item.regCode;
+      document.getElementById("deleteStudentNameText").textContent = item.nama_siswa || "Calon Siswa";
+      const m = document.getElementById("deleteConfirmModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    async function confirmDeleteApplicant() {
+      if (!currentSession || currentSession.role !== "admin") return;
+      const regCode = document.getElementById("deleteTargetRegCode").value;
+      const btn = document.getElementById("confirmDeleteBtn");
+      const txt = document.getElementById("confirmDeleteText");
+      btn.disabled = true;
+      txt.textContent = "Menghapus...";
+
+      try {
+        if (isLiveMode()) {
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "delete",
+              username: currentSession.username,
+              password: currentSession.password,
+              regCode: regCode
+            })
+          });
+          const data = await res.json();
+          if (data.status !== "success") throw new Error(data.message || "Gagal menghapus data.");
+        }
+        allApplicants = allApplicants.filter((a) => a.regCode !== regCode);
+        updateStats();
+        applyFilters();
+        closeModal("deleteConfirmModal");
+        showToast(`Data ${regCode} berhasil dihapus.`);
+      } catch (err) {
+        showToast("Error: " + (err.message || "Gagal menghapus."));
+      } finally {
+        btn.disabled = false;
+        txt.textContent = "Ya, Hapus Data";
       }
     }
 

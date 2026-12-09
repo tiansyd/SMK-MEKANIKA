@@ -273,6 +273,34 @@ function doPost(e) {
     }
 
     // 4. SIMPAN & PUBLIKASIKAN KONTEN CMS WEBSITE (ADMIN & STAF)
+    // 3B. HAPUS DATA PENDAFTAR (KHUSUS ADMIN)
+    if (action === "delete") {
+      const user = authenticateUser(data.username, data.password);
+      if (!user) {
+        return jsonResponse({ status: "error", message: "Sesi tidak valid." });
+      }
+      if (user.role !== "admin") {
+        return jsonResponse({ status: "error", message: "Akses ditolak: Akun Staf tidak diizinkan menghapus data." });
+      }
+
+      const sheet = getOrCreateSheet();
+      const values = sheet.getDataRange().getValues();
+      const targetCode = String(data.regCode || "").trim();
+      let targetRow = -1;
+      for (let i = 1; i < values.length; i++) {
+        if (String(values[i][1]).trim() === targetCode) {
+          targetRow = i + 1;
+          break;
+        }
+      }
+      if (targetRow === -1) {
+        return jsonResponse({ status: "error", message: "Data pendaftar tidak ditemukan." });
+      }
+
+      sheet.deleteRow(targetRow);
+      return jsonResponse({ status: "success", message: "Data pendaftar berhasil dihapus." });
+    }
+
     if (action === "save_cms") {
       const user = authenticateUser(data.username, data.password);
       if (!user) {
