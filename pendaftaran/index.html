@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta content="web_standard" name="shell-type" />
+  <title>Portal SPMB Online SMK MEKANIKA 2025/2026</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; scroll-behavior: smooth; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    html { scrollbar-width: auto; scrollbar-color: #94a3b8 #eef0ff; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #eef0ff; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; border: 2px solid #eef0ff; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    @media print {
+      header, footer, aside, #spmbRegistrationForm, #top-banner-section, #draftToast, #infoModal {
+        display: none !important;
+      }
+      #successModal {
+        position: static !important;
+        background: white !important;
+        display: block !important;
+      }
+      #successModal .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    if (typeof tailwind !== 'undefined') { tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-lowest": "#ffffff",
+            "outline": "#757684",
+            "on-tertiary-fixed-variant": "#005049",
+            "secondary-fixed": "#ffdbce",
+            "surface": "#faf8ff",
+            "surface-bright": "#faf8ff",
+            "on-error": "#ffffff",
+            "primary-container": "#1e40af",
+            "on-primary-container": "#a8b8ff",
+            "primary-fixed-dim": "#b8c4ff",
+            "error-container": "#ffdad6",
+            "inverse-surface": "#283044",
+            "on-secondary-container": "#571a00",
+            "tertiary-fixed-dim": "#6bd8cb",
+            "on-surface": "#131b2e",
+            "on-surface-variant": "#444653",
+            "secondary-container": "#fd651e",
+            "on-tertiary-fixed": "#00201d",
+            "surface-container": "#eaedff",
+            "secondary": "#a73a00",
+            "background": "#faf8ff",
+            "on-primary-fixed": "#001453",
+            "tertiary-container": "#00554e",
+            "surface-dim": "#d2d9f4",
+            "surface-container-low": "#f2f3ff",
+            "outline-variant": "#c4c5d5",
+            "on-tertiary": "#ffffff",
+            "primary-fixed": "#dde1ff",
+            "secondary-fixed-dim": "#ffb599",
+            "tertiary-fixed": "#89f5e7",
+            "error": "#ba1a1a",
+            "surface-tint": "#3755c3",
+            "surface-container-highest": "#dae2fd",
+            "primary": "#00288e",
+            "on-secondary": "#ffffff",
+            "surface-container-high": "#e2e7ff",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#370e00",
+            "on-secondary-fixed-variant": "#7f2b00",
+            "inverse-on-surface": "#eef0ff",
+            "surface-variant": "#dae2fd",
+            "on-error-container": "#93000a",
+            "on-tertiary-container": "#5fcdbf",
+            "inverse-primary": "#b8c4ff",
+            "on-primary-fixed-variant": "#173bab",
+            "on-background": "#131b2e",
+            "tertiary": "#003c36"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          spacing: {
+            "space-lg": "1.5rem",
+            "space-2xl": "4rem",
+            "space-sm": "0.5rem",
+            "margin-mobile": "1rem",
+            "gutter-mobile": "1rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "margin": "2.5rem",
+            "space-xl": "2.5rem"
+          },
+          fontFamily: {
+            "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+            "display-hero-mobile": ["Plus Jakarta Sans", "sans-serif"],
+            "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
+            "body-sm": ["Plus Jakarta Sans", "sans-serif"],
+            "headline-sm": ["Plus Jakarta Sans", "sans-serif"],
+            "body-md": ["Plus Jakarta Sans", "sans-serif"],
+            "headline-md": ["Plus Jakarta Sans", "sans-serif"],
+            "action-label": ["Plus Jakarta Sans", "sans-serif"],
+            "label-status": ["JetBrains Mono", "monospace"],
+            "headline-lg-mobile": ["Plus Jakarta Sans", "sans-serif"],
+            "display-hero": ["Plus Jakarta Sans", "sans-serif"],
+            "label-code": ["JetBrains Mono", "monospace"]
+          },
+          fontSize: {
+            "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+            "display-hero-mobile": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "800" }],
+            "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.015em", fontWeight: "700" }],
+            "body-sm": ["13px", { lineHeight: "20px", fontWeight: "400" }],
+            "headline-sm": ["18px", { lineHeight: "26px", letterSpacing: "-0.005em", fontWeight: "600" }],
+            "body-md": ["15px", { lineHeight: "24px", fontWeight: "400" }],
+            "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "700" }],
+            "action-label": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600" }],
+            "label-status": ["11px", { lineHeight: "14px", letterSpacing: "0.06em", fontWeight: "700" }],
+            "headline-lg-mobile": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "700" }],
+            "display-hero": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "800" }],
+            "label-code": ["12px", { lineHeight: "16px", letterSpacing: "0.04em", fontWeight: "600" }]
+          }
+        }
+      }
+    }; }
+  </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased">
+  <header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="h-20 max-w-7xl mx-auto px-4 md:px-margin flex items-center justify-between gap-4">
+      <div class="flex items-center gap-space-md shrink-0">
+        <img alt="Logo SMK MEKANIKA" class="h-8 w-auto object-contain" src="../Asset/Logo/Logo.jpg" />
+        <div class="flex flex-col">
+          <div class="flex items-center gap-space-sm">
+            <span class="font-headline-sm text-headline-sm text-primary tracking-tight">SMK MEKANIKA</span>
+            <!-- <span class="hidden xl:inline-flex items-center px-space-xs py-0.5 rounded-lg bg-secondary-fixed text-on-secondary-fixed-variant font-label-status text-label-status uppercase border border-secondary-fixed-dim">Gelombang 1 Dibuka</span> -->
+          </div>
+          <span class="hidden lg:block font-body-sm text-body-sm text-on-surface-variant">Sekolah Kejuruan Unggulan Berbasis Industri 4.0</span>
+        </div>
+      </div>
+
+      <nav class="hidden xl:flex items-center gap-1 p-1 whitespace-nowrap">
+        <a class="px-space-md py-space-sm rounded-lg font-action-label text-action-label bg-surface-container-high text-primary transition-colors" href="#top-banner-section">Beranda</a>
+        <button class="px-space-md py-space-sm rounded-lg font-action-label text-action-label text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" onclick="openInfoModal('jurusan')" type="button">Jurusan &amp; Keahlian</button>
+        <button class="px-space-md py-space-sm rounded-lg font-action-label text-action-label text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" onclick="openInfoModal('alur')" type="button">Alur Pendaftaran</button>
+        <button class="px-space-md py-space-sm rounded-lg font-action-label text-action-label text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" onclick="openInfoModal('syarat')" type="button">Syarat &amp; Biaya</button>
+        <button class="px-space-md py-space-sm rounded-lg font-action-label text-action-label text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" onclick="openInfoModal('jadwal')" type="button">Jadwal Gelombang</button>
+        <a class="px-space-md py-space-sm rounded-lg font-action-label text-action-label text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" href="#pusat-bantuan">Kontak &amp; Bantuan</a>
+      </nav>
+
+      <div class="flex items-center gap-space-sm shrink-0">
+        <button class="hidden sm:inline-flex items-center px-space-md py-space-sm rounded-lg border border-outline-variant font-action-label text-action-label text-on-surface hover:bg-surface-container-low transition-colors" onclick="openInfoModal('cek-status')" type="button">Cek Status</button>
+        <a class="inline-flex items-center px-space-md py-space-sm rounded-lg bg-secondary-container text-surface-container-lowest font-action-label text-action-label hover:bg-secondary transition-colors shadow-sm" href="#spmbRegistrationForm">Daftar Sekarang</a>
+        <div class="flex items-center pl-space-xs border-l border-outline-variant">
+          <img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-container-high" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcrw0Yoi2VjYU_gBGTDPTTzZErnsoH7Pxc3CRffvDCNLJAnqNmeEUPUPBd1nW_EX4jVVKXjyuLfbhmzub95GUua16x1g5urOZJmN7js11cjDR8PPajyIw_wPRANzNNuYO8disdqaU-gQVndnhY3xTcrYpgiKalDIdhHTNOzgX7b8v6evd1Ov8drxekGBkdizzb3j2z10md2X0nylau33vGO9euJT6NcWomLnsMTtDK" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="w-full pt-20 bg-surface min-h-[calc(100vh-80px)]">
+    <div class="flex flex-col w-full">
+      <!-- Top Registration Header Strip -->
+      <section class="w-full bg-surface-container-high py-space-xl px-4 md:px-margin" id="top-banner-section">
+        <div class="max-w-7xl mx-auto flex flex-col gap-space-lg">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+            <div class="flex flex-col gap-space-xs">
+              <!-- <div class="flex items-center gap-space-sm flex-wrap">
+                <span class="px-space-sm py-0.5 rounded bg-primary text-on-primary font-label-code text-label-code">REG-2025/2026</span>
+                <span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-status text-label-status uppercase">
+                  <span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+                  Gelombang 1 Dibuka (Early Bird Sisa 28 Kuota)
+                </span>
+              </div> -->
+              <h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Formulir Pendaftaran Siswa Baru SMK MEKANIKA</h1>
+              <p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+                Sistem Penerimaan Peserta Didik Baru (SPMB). Silakan lengkapi formulir pendaftaran di bawah ini secara akurat sesuai data resmi kependudukan dan ijazah sekolah asal.
+              </p>
+            </div>
+
+            <!-- <div class="flex items-center gap-space-md bg-surface-container-lowest p-space-md rounded-xl shadow-sm self-start lg:self-auto shrink-0">
+              <div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-2xl">verified_user</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-label-code text-label-code text-on-surface-variant uppercase">Sistem Akreditasi</span>
+                <span class="font-headline-sm text-headline-sm text-primary">BAN-SM Unggul "A"</span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant">DSP Subsidi Industri s.d. 30%</span>
+              </div>
+            </div> -->
+          </div>
+
+          <!-- Stepper Progress Bar -->
+          <div class="w-full bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-space-md">
+              <a class="flex items-center gap-space-sm group stepper-link" data-section="section-1" href="#section-1">
+                <div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center font-label-code text-label-code shrink-0 stepper-badge">01</div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label-code text-label-code text-primary uppercase">Bagian 1</span>
+                  <span class="font-action-label text-action-label text-on-surface truncate group-hover:text-primary transition-colors">Data Siswa</span>
+                </div>
+              </a>
+              <a class="flex items-center gap-space-sm group stepper-link" data-section="section-2" href="#section-2">
+                <div class="w-9 h-9 rounded-lg bg-surface-container text-primary flex items-center justify-center font-label-code text-label-code shrink-0 stepper-badge">02</div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label-code text-label-code text-on-surface-variant uppercase">Bagian 2</span>
+                  <span class="font-action-label text-action-label text-on-surface truncate group-hover:text-primary transition-colors">Data Orang Tua</span>
+                </div>
+              </a>
+              <a class="flex items-center gap-space-sm group stepper-link" data-section="section-3" href="#section-3">
+                <div class="w-9 h-9 rounded-lg bg-surface-container text-primary flex items-center justify-center font-label-code text-label-code shrink-0 stepper-badge">03</div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label-code text-label-code text-on-surface-variant uppercase">Bagian 3</span>
+                  <span class="font-action-label text-action-label text-on-surface truncate group-hover:text-primary transition-colors">Data Asal Sekolah</span>
+                </div>
+              </a>
+              <a class="flex items-center gap-space-sm group stepper-link" data-section="section-4" href="#section-4">
+                <div class="w-9 h-9 rounded-lg bg-surface-container text-primary flex items-center justify-center font-label-code text-label-code shrink-0 stepper-badge">04</div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label-code text-label-code text-on-surface-variant uppercase">Bagian 4</span>
+                  <span class="font-action-label text-action-label text-on-surface truncate group-hover:text-primary transition-colors">Data Pendukung</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Grid Workspace -->
+      <section class="w-full max-w-7xl mx-auto px-4 md:px-margin py-space-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+          <!-- LEFT COLUMN: The Master Form -->
+          <form class="lg:col-span-8 flex flex-col gap-space-lg" id="spmbRegistrationForm">
+            <!-- 1. DATA SISWA -->
+            <div class="bg-surface-container-lowest p-space-lg md:p-space-xl rounded-xl shadow-sm flex flex-col gap-space-lg relative overflow-hidden" id="section-1">
+              <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary"></div>
+              <div class="flex items-start justify-between flex-wrap gap-space-sm border-b border-surface-container pb-space-sm">
+                <div class="flex items-center gap-space-sm">
+                  <span class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-label-code text-label-code font-bold">1</span>
+                  <div>
+                    <h2 class="font-headline-md text-headline-md text-primary tracking-tight">DATA SISWA</h2>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Identitas lengkap calon siswa sesuai dokumen resmi kependudukan (Akta/KK/Ijazah).</p>
+                  </div>
+                </div>
+                <span class="font-label-code text-label-code text-secondary-container uppercase bg-secondary-fixed/50 px-space-sm py-1 rounded">Wajib Dilengkapi</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+                <div class="flex flex-col gap-space-xs">
+                  <label class="font-action-label text-action-label text-on-surface flex items-center gap-1" for="nisn">
+                    NISN (Nomor Induk Siswa Nasional) <span class="text-secondary font-bold">*</span>
+                  </label>
+                  <div class="relative">
+                    <input class="w-full h-11 px-space-md font-label-code text-label-code rounded bg-surface text-on-surface focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-outline border border-outline-variant/30" id="nisn" maxlength="10" name="nisn" pattern="[0-9]{10}" placeholder="Contoh: 0078921455" required="" type="text" />
+                    <span class="absolute right-3 top-3 material-symbols-outlined text-outline text-lg">badge</span>
+                  </div>
+                  <span class="font-body-sm text-body-sm text-on-surface-variant">10 digit angka resmi dari Dapodik Kemdikbud.</span>
+                </div>
+
+                <div class="flex flex-col gap-space-xs">
+                  <label class="font-action-label text-action-label text-on-surface flex items-center gap-1" for="nik_siswa">
+                    NIK (Nomor Induk Kependudukan) <span class="text-secondary font-bold">*</span>
+                  </label>
+                  <div class="relative">
+                    <input class="w-full h-11 px-space-md font-label-code text-label-code rounded bg-surface text-on-surface focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-outline border border-outline-variant/30" id="nik_siswa" maxlength="16" name="nik_siswa" pattern="[0-9]{16}" placeholder="16 Digit Angka NIK KTP / KK" required="" type="text" />
+                    <span class="absolute right-3 top-3 material-symbols-outlined text-outline text-lg">pin</span>
+                  </div>
+                  <span class="font-body-sm text-body-sm text-on-surface-variant">Sesuai baris data calon siswa di Kartu Keluarga.</span>
+                </div>
+
+                <div class="flex flex-col gap-space-xs md:col-span-2">
+                  <label class="font-action-label text-action-label text-on-surface flex items-center gap-1" for="nama_siswa">
+                    Nama Lengkap Siswa <span class="text-secondary font-bold">*</span>
+                  </label>
+                  <input class="w-full h-11 px-space-md rounded bg-surface text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-outline border border-outline-variant/30" id="nama_siswa" name="nama_siswa" placeholder="Sesuai Ijazah SMP/MTs atau Akta Kelahiran" required="" type="text" />
+                </div>
+
+                <div class="flex flex-col gap-space-xs">
+                  <label class="font-action-label text-action-label text-on-surface flex items-center gap-1">
+                    Jenis Kelamin <span class="text-secondary font-bold">*</span>
+                  </label>
+                  <div class="grid grid-cols-2 gap-space-sm">
+                    <label class="flex items-center gap-2 p-2.5 rounded bg-surface hover:bg-surface-container-low cursor-pointer transition-colors border border-outline-variant/30">
+                      <input checked="" class="w-4 h-4 text-primary focus:ring-primary" name="gender" type="radio" value="Laki-laki" />
+                      <span class="font-body-md text-body-md text-on-surface">Laki-laki</span>
+                    </label>
+                    <label class="flex items-center gap-2 p-2.5 rounded bg-surface hover:bg-surface-container-low cursor-pointer transition-colors border border-outline-variant/30">
+                      <input class="w-4 h-4 text-primary focus:ring-primary" name="gender" type="radio" value="Perempuan" />
+                      <span class="font-body-md text-body-md text-on-surface">Perempuan</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-space-xs">
+                  <label class="font-action-label text-action-label text-on-surface flex items-center gap-1">
+                    Tempat &amp; Tanggal Lahir <span class="text-secondary font-bold">*</span>
+                  </label>
+                  <div class="grid grid-cols-2 gap-2">
+                    <input class="w-full h-11 px-space-md rounded bg-surface text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-outline border border-outline-variant/30" name="tempat_lahir" placeholder="Kota Lahir" required="" type="text" />
+                    <input class="w-full h-11 px-2.5 rounded bg-surface text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all border border-outline-variant/30" name="tanggal_lahir" required="" type="date" />
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-space-xs">
+                  <label class="font-action-label text-action-label text-on-surface flex items-center gap-1">
+                    Status Dalam Keluarga <span class="text-secondary font-bold">*</span>
+                  </label>
+                  <div class="grid grid-cols-2 gap-space-sm">
+                    <label class="flex items-center gap-2 p-2.5 rounded bg-surface hover:bg-surface-container-low cursor-pointer transition-colors border border-outline-variant/30">
+                      <input checked="" class="w-4 h-4 text-primary focus:ring-primary" name="family_status" type="radio" value="Anak Kandung" />
+                      <span class="font-body-md text-body-md text-on-surface">Anak Kandung</span>
+                    </label>
+                    <label class="flex items-center gap-2 p-2.5 rounded bg-surface hover:bg-surface-container-low cursor-pointer transition-colors border border-outline-variant/30">
+                      <input class="w-4 h-4 text-primary focus:ring-primary" name="family_status" type="radio" value="Anak Angkat" />
+                      <span class="font-body-md text-body-md text-on-surface">Anak Angkat</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-space-xs">
+                  <label class="font-action-label text-action-label text-on-surface flex items-center gap-1">
+                    Anak Keberapa <span class="text-secondary font-bold">*</span>
+                  </label>
+                  <div class="flex items-center gap-2">
+                    <span class="text-body-sm text-on-surface-variant whitespace-nowrap">Anak Ke-</span>
+                    <input class="w-20 h-11 px-space-sm text-center font-label-code text-label-code rounded bg-surface text-on-surface focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" min="1" name="anak_ke" placeholder="1" required="" type="number" />
+                    <span class="text-body-sm text-on-surface-variant whitespace-nowrap">Dari</span>
+                    <input class="w-20 h-11 px-space-sm text-center font-label-code text-label-code rounded bg-surface text-on-surface focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" min="1" name="jumlah_saudara" placeholder="3" required="" type="number" />
+                    <span class="text-body-sm text-on-surface-variant whitespace-nowrap">Saudara</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-space-xs">
+                  <label class="font-action-label text-action-label text-on-surface flex items-center gap-1">
+                    Tinggi Badan (cm) <span class="text-secondary font-bold">*</span>
+                  </label>
+                  <div class="relative">
+                    <input class="w-full h-11 px-space-md font-label-code text-label-code rounded bg-surface text-on-surface focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-outline border border-outline-variant/30" max="220" min="120" name="tinggi_badan" placeholder="Contoh: 165" required="" type="number" />
+                    <span class="absolute right-3 top-3 text-body-sm font-label-code text-outline">cm</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-space-xs">
+                  <label class="font-action-label text-action-label text-on-surface">Hobi</label>
+                  <input class="w-full h-11 px-space-md rounded bg-surface text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-outline border border-outline-variant/30" name="hobi" placeholder="Contoh: Otomotif, Robotik, Desain, Futsal" type="text" />
+                </div>
+
+                <div class="flex flex-col gap-space-xs">
+                  <label class="font-action-label text-action-label text-on-surface">Cita-Cita</label>
+                  <input class="w-full h-11 px-space-md rounded bg-surface text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-outline border border-outline-variant/30" name="cita_cita" placeholder="Contoh: Teknisi Ahli, Wirausahawan, Engineer" type="text" />
+                </div>
+
+                <div class="flex flex-col gap-space-xs">
+                  <label class="font-action-label text-action-label text-on-surface flex items-center gap-1">
+                    Pernah Sekolah PAUD/TK <span class="text-secondary font-bold">*</span>
+                  </label>
+                  <div class="flex items-center gap-2">
+                    <select class="w-28 h-11 px-2 rounded bg-surface text-on-surface font-body-sm text-body-sm focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" id="paudSelect" name="pernah_paud" onchange="togglePaudName(this.value)">
+                      <option value="Ya">Ya</option>
+                      <option value="Tidak">Tidak</option>
+                    </select>
+                    <input class="flex-1 h-11 px-space-md rounded bg-surface text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-outline border border-outline-variant/30" id="paudNameInput" name="nama_paud" placeholder="Nama PAUD / TK (Jika Ya)" type="text" />
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-space-xs">
+                  <label class="font-action-label text-action-label text-on-surface flex items-center gap-1">
+                    Email Aktif Calon Siswa <span class="text-secondary font-bold">*</span>
+                  </label>
+                  <div class="relative">
+                    <input class="w-full h-11 px-space-md rounded bg-surface text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-outline border border-outline-variant/30" name="email_siswa" placeholder="contoh@gmail.com" required="" type="email" />
+                    <span class="absolute right-3 top-3 material-symbols-outlined text-outline text-lg">mail</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-space-xs">
+                  <label class="font-action-label text-action-label text-on-surface flex items-center gap-1">
+                    No. HandPhone / WA Aktif <span class="text-secondary font-bold">*</span>
+                  </label>
+                  <div class="flex">
+                    <span class="inline-flex items-center px-3 bg-surface-container text-on-surface-variant font-label-code text-label-code rounded-l border border-r-0 border-outline-variant/30">+62</span>
+                    <input class="w-full h-11 px-space-md rounded-r bg-surface text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-outline border border-outline-variant/30" name="hp_siswa" placeholder="81234567890" required="" type="tel" />
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-space-xs md:col-span-2">
+                  <label class="font-action-label text-action-label text-on-surface flex items-center gap-1">
+                    Nomor Kartu Indonesia Pintar (KIP) <span class="text-on-surface-variant font-normal text-xs">(Opsional jika memiliki)</span>
+                  </label>
+                  <div class="relative">
+                    <input class="w-full h-11 px-space-md font-label-code text-label-code rounded bg-surface text-on-surface focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-outline border border-outline-variant/30" name="nomor_kip" placeholder="Kosongkan bila tidak memiliki KIP / Program Indonesia Pintar" type="text" />
+                    <span class="absolute right-3 top-3 material-symbols-outlined text-outline text-lg">credit_card</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-space-xs md:col-span-2">
+                  <label class="font-action-label text-action-label text-on-surface flex items-center gap-1">
+                    Alamat Sesuai Dengan KK <span class="text-secondary font-bold">*</span>
+                  </label>
+                  <textarea class="w-full p-space-md rounded bg-surface text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-outline border border-outline-variant/30" name="alamat_kk" placeholder="Nama Jalan, No. Rumah, RT/RW, Dusun/Kelurahan, Kecamatan, Kota/Kabupaten, Kode Pos" required="" rows="3"></textarea>
+                  <span class="font-body-sm text-body-sm text-on-surface-variant">Tuliskan rincian domisili persis seperti yang tertera di lembar Kartu Keluarga.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. DATA ORANG TUA -->
+            <div class="bg-surface-container-lowest p-space-lg md:p-space-xl rounded-xl shadow-sm flex flex-col gap-space-lg relative overflow-hidden" id="section-2">
+              <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary"></div>
+              <div class="flex items-start justify-between flex-wrap gap-space-sm border-b border-surface-container pb-space-sm">
+                <div class="flex items-center gap-space-sm">
+                  <span class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-label-code text-label-code font-bold">2</span>
+                  <div>
+                    <h2 class="font-headline-md text-headline-md text-primary tracking-tight">DATA ORANG TUA / WALI</h2>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Informasi lengkap data Ayah, Ibu, dan Wali murid calon siswa.</p>
+                  </div>
+                </div>
+                <span class="font-label-code text-label-code text-primary bg-surface-container px-space-sm py-1 rounded">3 Sub-Bagian</span>
+              </div>
+
+              <!-- Sub A: Data Ayah -->
+              <div class="bg-surface p-space-md rounded-lg flex flex-col gap-space-md border border-outline-variant/30">
+                <div class="flex items-center gap-2 border-b border-outline-variant/20 pb-2">
+                  <span class="w-6 h-6 rounded bg-primary text-on-primary text-xs font-bold flex items-center justify-center font-label-code">A</span>
+                  <h3 class="font-action-label text-action-label text-primary uppercase font-bold tracking-wider">Data Ayah</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+                  <div class="flex flex-col gap-space-xs md:col-span-2">
+                    <label class="font-action-label text-action-label text-on-surface">Nama Lengkap Ayah <span class="text-secondary font-bold">*</span></label>
+                    <input class="w-full h-11 px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" name="nama_ayah" placeholder="Nama Ayah sesuai KTP/KK" required="" type="text" />
+                  </div>
+                  <div class="flex flex-col gap-space-xs">
+                    <label class="font-action-label text-action-label text-on-surface">Pendidikan Terakhir <span class="text-secondary font-bold">*</span></label>
+                    <select class="w-full h-11 px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" name="pendidikan_ayah" required="">
+                      <option disabled="" selected="" value="">Pilih Pendidikan</option>
+                      <option value="SD / Sederajat">SD / Sederajat</option>
+                      <option value="SMP / Sederajat">SMP / Sederajat</option>
+                      <option value="SMA / SMK / MA">SMA / SMK / MA</option>
+                      <option value="D1 / D2 / D3">D1 / D2 / D3</option>
+                      <option value="D4 / S1">D4 / S1</option>
+                      <option value="S2 / S3">S2 / S3</option>
+                      <option value="Tidak Sekolah">Tidak Sekolah</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-space-xs">
+                    <label class="font-action-label text-action-label text-on-surface">Pekerjaan <span class="text-secondary font-bold">*</span></label>
+                    <input class="w-full h-11 px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" name="pekerjaan_ayah" placeholder="Contoh: Karyawan Swasta, Wiraswasta, PNS, Petani" required="" type="text" />
+                  </div>
+                  <div class="flex flex-col gap-space-xs">
+                    <label class="font-action-label text-action-label text-on-surface">Penghasilan Per Bulan <span class="text-secondary font-bold">*</span></label>
+                    <select class="w-full h-11 px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" name="penghasilan_ayah" required="">
+                      <option disabled="" selected="" value="">Pilih Rentang Penghasilan</option>
+                      <option value="Kurang dari Rp 1.000.000">&lt; Rp 1.000.000</option>
+                      <option value="Rp 1.000.000 - Rp 2.500.000">Rp 1.000.000 - Rp 2.500.000</option>
+                      <option value="Rp 2.500.000 - Rp 5.000.000">Rp 2.500.000 - Rp 5.000.000</option>
+                      <option value="Rp 5.000.000 - Rp 10.000.000">Rp 5.000.000 - Rp 10.000.000</option>
+                      <option value="Lebih dari Rp 10.000.000">&gt; Rp 10.000.000</option>
+                      <option value="Tidak Berpenghasilan">Tidak Berpenghasilan</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-space-xs">
+                    <label class="font-action-label text-action-label text-on-surface">No. HP / WhatsApp Ayah <span class="text-secondary font-bold">*</span></label>
+                    <div class="flex">
+                      <span class="inline-flex items-center px-3 bg-surface-container text-on-surface-variant font-label-code text-label-code rounded-l border border-r-0 border-outline-variant/30">+62</span>
+                      <input class="w-full h-11 px-space-md rounded-r bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" name="hp_ayah" placeholder="8123456789" required="" type="tel" />
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-space-xs">
+                    <label class="font-action-label text-action-label text-on-surface flex items-center gap-1">
+                      NIK Ayah (16 Digit) <span class="text-secondary font-bold">*</span>
+                    </label>
+                    <div class="relative">
+                      <input class="w-full h-11 px-space-md font-label-code text-label-code rounded bg-surface-container-lowest text-on-surface focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" maxlength="16" name="nik_ayah" pattern="[0-9]{16}" placeholder="16 Digit NIK KTP Ayah" required="" type="text" />
+                      <span class="absolute right-3 top-3 material-symbols-outlined text-outline text-lg">pin</span>
+                    </div>
+                    <span class="font-body-sm text-body-sm text-on-surface-variant">Sesuai NIK di KTP/Kartu Keluarga.</span>
+                  </div>
+                  <div class="flex flex-col gap-space-xs">
+                    <label class="font-action-label text-action-label text-on-surface flex items-center gap-1">
+                      Unggah Foto/Scan KTP Ayah <span class="text-secondary font-bold">*</span>
+                    </label>
+                    <div class="flex items-center gap-space-sm p-2 rounded bg-surface-container-lowest border border-dashed border-outline-variant/60 hover:border-primary transition-colors">
+                      <label class="px-space-md py-2 rounded bg-primary text-on-primary font-action-label text-xs cursor-pointer hover:bg-primary-container transition-colors inline-flex items-center gap-1 shrink-0 shadow-sm">
+                        <span class="material-symbols-outlined text-sm">upload_file</span>
+                        <span>Pilih Berkas</span>
+                        <input accept=".jpg,.jpeg,.png,.pdf" class="hidden" id="ktpAyahInput" onchange="handleDocUpload(this, 'ktpAyahLabel')" required="" type="file" />
+                      </label>
+                      <div class="flex flex-col min-w-0">
+                        <span class="font-body-sm text-body-sm text-on-surface truncate" id="ktpAyahLabel">Belum ada file dipilih</span>
+                        <span class="text-xs text-on-surface-variant">JPG, PNG, PDF (Maks. 2MB)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub B: Data Ibu -->
+              <div class="bg-surface p-space-md rounded-lg flex flex-col gap-space-md border border-outline-variant/30">
+                <div class="flex items-center gap-2 border-b border-outline-variant/20 pb-2">
+                  <span class="w-6 h-6 rounded bg-primary text-on-primary text-xs font-bold flex items-center justify-center font-label-code">B</span>
+                  <h3 class="font-action-label text-action-label text-primary uppercase font-bold tracking-wider">Data Ibu</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+                  <div class="flex flex-col gap-space-xs md:col-span-2">
+                    <label class="font-action-label text-action-label text-on-surface">Nama Lengkap Ibu <span class="text-secondary font-bold">*</span></label>
+                    <input class="w-full h-11 px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" name="nama_ibu" placeholder="Nama Ibu Kandung sesuai Akta / KTP" required="" type="text" />
+                  </div>
+                  <div class="flex flex-col gap-space-xs">
+                    <label class="font-action-label text-action-label text-on-surface">Pendidikan Terakhir <span class="text-secondary font-bold">*</span></label>
+                    <select class="w-full h-11 px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" name="pendidikan_ibu" required="">
+                      <option disabled="" selected="" value="">Pilih Pendidikan</option>
+                      <option value="SD / Sederajat">SD / Sederajat</option>
+                      <option value="SMP / Sederajat">SMP / Sederajat</option>
+                      <option value="SMA / SMK / MA">SMA / SMK / MA</option>
+                      <option value="D1 / D2 / D3">D1 / D2 / D3</option>
+                      <option value="D4 / S1">D4 / S1</option>
+                      <option value="S2 / S3">S2 / S3</option>
+                      <option value="Tidak Sekolah">Tidak Sekolah</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-space-xs">
+                    <label class="font-action-label text-action-label text-on-surface">Pekerjaan <span class="text-secondary font-bold">*</span></label>
+                    <input class="w-full h-11 px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" name="pekerjaan_ibu" placeholder="Contoh: Ibu Rumah Tangga, Karyawan Swasta, Wiraswasta, Guru" required="" type="text" />
+                  </div>
+                  <div class="flex flex-col gap-space-xs">
+                    <label class="font-action-label text-action-label text-on-surface">Penghasilan Per Bulan <span class="text-secondary font-bold">*</span></label>
+                    <select class="w-full h-11 px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" name="penghasilan_ibu" required="">
+                      <option disabled="" selected="" value="">Pilih Rentang Penghasilan</option>
+                      <option value="Tidak Berpenghasilan / IRT">Tidak Berpenghasilan / IRT</option>
+                      <option value="Kurang dari Rp 1.000.000">&lt; Rp 1.000.000</option>
+                      <option value="Rp 1.000.000 - Rp 2.500.000">Rp 1.000.000 - Rp 2.500.000</option>
+                      <option value="Rp 2.500.000 - Rp 5.000.000">Rp 2.500.000 - Rp 5.000.000</option>
+                      <option value="Rp 5.000.000 - Rp 10.000.000">Rp 5.000.000 - Rp 10.000.000</option>
+                      <option value="Lebih dari Rp 10.000.000">&gt; Rp 10.000.000</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-space-xs">
+                    <label class="font-action-label text-action-label text-on-surface">No. HP / WhatsApp Ibu <span class="text-secondary font-bold">*</span></label>
+                    <div class="flex">
+                      <span class="inline-flex items-center px-3 bg-surface-container text-on-surface-variant font-label-code text-label-code rounded-l border border-r-0 border-outline-variant/30">+62</span>
+                      <input class="w-full h-11 px-space-md rounded-r bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" name="hp_ibu" placeholder="8129876543" required="" type="tel" />
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-space-xs">
+                    <label class="font-action-label text-action-label text-on-surface flex items-center gap-1">
+                      NIK Ibu (16 Digit) <span class="text-secondary font-bold">*</span>
+                    </label>
+                    <div class="relative">
+                      <input class="w-full h-11 px-space-md font-label-code text-label-code rounded bg-surface-container-lowest text-on-surface focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" maxlength="16" name="nik_ibu" pattern="[0-9]{16}" placeholder="16 Digit NIK KTP Ibu" required="" type="text" />
+                      <span class="absolute right-3 top-3 material-symbols-outlined text-outline text-lg">pin</span>
+                    </div>
+                    <span class="font-body-sm text-body-sm text-on-surface-variant">Sesuai NIK di KTP/Kartu Keluarga.</span>
+                  </div>
+                  <div class="flex flex-col gap-space-xs">
+                    <label class="font-action-label text-action-label text-on-surface flex items-center gap-1">
+                      Unggah Foto/Scan KTP Ibu <span class="text-secondary font-bold">*</span>
+                    </label>
+                    <div class="flex items-center gap-space-sm p-2 rounded bg-surface-container-lowest border border-dashed border-outline-variant/60 hover:border-primary transition-colors">
+                      <label class="px-space-md py-2 rounded bg-primary text-on-primary font-action-label text-xs cursor-pointer hover:bg-primary-container transition-colors inline-flex items-center gap-1 shrink-0 shadow-sm">
+                        <span class="material-symbols-outlined text-sm">upload_file</span>
+                        <span>Pilih Berkas</span>
+                        <input accept=".jpg,.jpeg,.png,.pdf" class="hidden" id="ktpIbuInput" onchange="handleDocUpload(this, 'ktpIbuLabel')" required="" type="file" />
+                      </label>
+                      <div class="flex flex-col min-w-0">
+                        <span class="font-body-sm text-body-sm text-on-surface truncate" id="ktpIbuLabel">Belum ada file dipilih</span>
+                        <span class="text-xs text-on-surface-variant">JPG, PNG, PDF (Maks. 2MB)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub C: Data Wali -->
+              <div class="bg-surface p-space-md rounded-lg flex flex-col gap-space-md border border-outline-variant/30">
+                <div class="flex items-center justify-between border-b border-outline-variant/20 pb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded bg-surface-container-high text-primary text-xs font-bold flex items-center justify-center font-label-code">C</span>
+                    <h3 class="font-action-label text-action-label text-primary uppercase font-bold tracking-wider">Data Wali (Jika Ada)</h3>
+                  </div>
+                  <span class="text-xs font-body-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">Opsional</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+                  <div class="flex flex-col gap-space-xs md:col-span-2">
+                    <label class="font-action-label text-action-label text-on-surface">Nama Lengkap Wali</label>
+                    <input class="w-full h-11 px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" name="nama_wali" placeholder="Kosongkan jika tinggal bersama orang tua kandung" type="text" />
+                  </div>
+                  <div class="flex flex-col gap-space-xs">
+                    <label class="font-action-label text-action-label text-on-surface">Pendidikan</label>
+                    <select class="w-full h-11 px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" name="pendidikan_wali">
+                      <option selected="" value="">Pilih Pendidikan (Opsional)</option>
+                      <option value="SD / Sederajat">SD / Sederajat</option>
+                      <option value="SMP / Sederajat">SMP / Sederajat</option>
+                      <option value="SMA / SMK / MA">SMA / SMK / MA</option>
+                      <option value="D1 / D2 / D3">D1 / D2 / D3</option>
+                      <option value="D4 / S1">D4 / S1</option>
+                      <option value="S2 / S3">S2 / S3</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-space-xs">
+                    <label class="font-action-label text-action-label text-on-surface">Pekerjaan</label>
+                    <input class="w-full h-11 px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" name="pekerjaan_wali" placeholder="Pekerjaan Wali" type="text" />
+                  </div>
+                  <div class="flex flex-col gap-space-xs">
+                    <label class="font-action-label text-action-label text-on-surface">Penghasilan</label>
+                    <select class="w-full h-11 px-space-md rounded bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" name="penghasilan_wali">
+                      <option selected="" value="">Pilih Penghasilan (Opsional)</option>
+                      <option value="Kurang dari Rp 1.000.000">&lt; Rp 1.000.000</option>
+                      <option value="Rp 1.000.000 - Rp 2.500.000">Rp 1.000.000 - Rp 2.500.000</option>
+                      <option value="Rp 2.500.000 - Rp 5.000.000">Rp 2.500.000 - Rp 5.000.000</option>
+                      <option value="Lebih dari Rp 5.000.000">&gt; Rp 5.000.000</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-space-xs">
+                    <label class="font-action-label text-action-label text-on-surface">No. HP / WhatsApp Wali</label>
+                    <div class="flex">
+                      <span class="inline-flex items-center px-3 bg-surface-container text-on-surface-variant font-label-code text-label-code rounded-l border border-r-0 border-outline-variant/30">+62</span>
+                      <input class="w-full h-11 px-space-md rounded-r bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" name="hp_wali" placeholder="81xxxxxxxxx" type="tel" />
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-space-xs">
+                    <label class="font-action-label text-action-label text-on-surface flex items-center gap-1">
+                      NIK Wali <span class="text-on-surface-variant font-normal text-xs">(Opsional)</span>
+                    </label>
+                    <div class="relative">
+                      <input class="w-full h-11 px-space-md font-label-code text-label-code rounded bg-surface-container-lowest text-on-surface focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" maxlength="16" name="nik_wali" pattern="[0-9]{16}" placeholder="16 Digit NIK KTP Wali" type="text" />
+                      <span class="absolute right-3 top-3 material-symbols-outlined text-outline text-lg">pin</span>
+                    </div>
+                    <span class="font-body-sm text-body-sm text-on-surface-variant">Opsional jika diasuh wali.</span>
+                  </div>
+                  <div class="flex flex-col gap-space-xs">
+                    <label class="font-action-label text-action-label text-on-surface flex items-center gap-1">
+                      Unggah Foto/Scan KTP Wali <span class="text-on-surface-variant font-normal text-xs">(Opsional)</span>
+                    </label>
+                    <div class="flex items-center gap-space-sm p-2 rounded bg-surface-container-lowest border border-dashed border-outline-variant/60 hover:border-primary transition-colors">
+                      <label class="px-space-md py-2 rounded bg-surface-container-high text-primary font-action-label text-xs cursor-pointer hover:bg-surface-container transition-colors inline-flex items-center gap-1 shrink-0 shadow-sm">
+                        <span class="material-symbols-outlined text-sm">upload_file</span>
+                        <span>Pilih Berkas</span>
+                        <input accept=".jpg,.jpeg,.png,.pdf" class="hidden" id="ktpWaliInput" onchange="handleDocUpload(this, 'ktpWaliLabel')" type="file" />
+                      </label>
+                      <div class="flex flex-col min-w-0">
+                        <span class="font-body-sm text-body-sm text-on-surface truncate" id="ktpWaliLabel">Belum ada file dipilih</span>
+                        <span class="text-xs text-on-surface-variant">JPG, PNG, PDF (Maks. 2MB)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. DATA ASAL SEKOLAH -->
+            <div class="bg-surface-container-lowest p-space-lg md:p-space-xl rounded-xl shadow-sm flex flex-col gap-space-lg relative overflow-hidden" id="section-3">
+              <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary"></div>
+              <div class="flex items-start justify-between flex-wrap gap-space-sm border-b border-surface-container pb-space-sm">
+                <div class="flex items-center gap-space-sm">
+                  <span class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-label-code text-label-code font-bold">3</span>
+                  <div>
+                    <h2 class="font-headline-md text-headline-md text-primary tracking-tight">DATA ASAL SEKOLAH (SMP/MTs)</h2>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Rincian sekolah asal tingkat SMP/MTs sederajat.</p>
+                  </div>
+                </div>
+                <span class="font-label-code text-label-code text-secondary-container uppercase bg-secondary-fixed/50 px-space-sm py-1 rounded">Wajib Dilengkapi</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+                <div class="flex flex-col gap-space-xs">
+                  <label class="font-action-label text-action-label text-on-surface flex items-center gap-1">
+                    NPSN Sekolah <span class="text-secondary font-bold">*</span>
+                  </label>
+                  <div class="relative">
+                    <input class="w-full h-11 px-space-md font-label-code text-label-code rounded bg-surface text-on-surface focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-outline border border-outline-variant/30" maxlength="8" name="npsn_asal" pattern="[0-9]{8}" placeholder="8 Digit Nomor Pokok Sekolah Nasional" required="" type="text" />
+                    <span class="absolute right-3 top-3 material-symbols-outlined text-outline text-lg">domain</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-space-xs">
+                  <label class="font-action-label text-action-label text-on-surface flex items-center gap-1">
+                    Nama Sekolah (SMP / MTs Asal) <span class="text-secondary font-bold">*</span>
+                  </label>
+                  <input class="w-full h-11 px-space-md rounded bg-surface text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-outline border border-outline-variant/30" name="nama_sekolah_asal" placeholder="Contoh: SMP Negeri 1 Cimahi / MTs Al-Falah" required="" type="text" />
+                </div>
+
+                <div class="flex flex-col gap-space-xs">
+                  <label class="font-action-label text-action-label text-on-surface flex items-center gap-1">
+                    Status Sekolah <span class="text-secondary font-bold">*</span>
+                  </label>
+                  <div class="grid grid-cols-2 gap-space-sm">
+                    <label class="flex items-center gap-2 p-2.5 rounded bg-surface hover:bg-surface-container-low cursor-pointer transition-colors border border-outline-variant/30">
+                      <input checked="" class="w-4 h-4 text-primary focus:ring-primary" name="school_status" type="radio" value="Negeri" />
+                      <span class="font-body-md text-body-md text-on-surface">Negeri</span>
+                    </label>
+                    <label class="flex items-center gap-2 p-2.5 rounded bg-surface hover:bg-surface-container-low cursor-pointer transition-colors border border-outline-variant/30">
+                      <input class="w-4 h-4 text-primary focus:ring-primary" name="school_status" type="radio" value="Swasta" />
+                      <span class="font-body-md text-body-md text-on-surface">Swasta</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-space-xs">
+                  <label class="font-action-label text-action-label text-on-surface flex items-center gap-1">
+                    Tahun Lulus <span class="text-secondary font-bold">*</span>
+                  </label>
+                  <select class="w-full h-11 px-space-md rounded bg-surface text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all border border-outline-variant/30" name="tahun_lulus" required="">
+                    <option selected="" value="2025">2025 (Tahun Ini)</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                    <option value="Sebelumnya">Sebelum 2022</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. DATA PENDUKUNG -->
+            <div class="bg-surface-container-lowest p-space-lg md:p-space-xl rounded-xl shadow-sm flex flex-col gap-space-lg relative overflow-hidden" id="section-4">
+              <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary-container"></div>
+              <div class="flex items-start justify-between flex-wrap gap-space-sm border-b border-surface-container pb-space-sm">
+                <div class="flex items-center gap-space-sm">
+                  <span class="w-8 h-8 rounded-lg bg-secondary-container text-surface-container-lowest flex items-center justify-center font-label-code text-label-code font-bold">4</span>
+                  <div>
+                    <h2 class="font-headline-md text-headline-md text-primary tracking-tight">DATA PENDUKUNG</h2>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Pilihan kompetensi keahlian/jurusan, status pondok pesantren, dan pas foto calon siswa.</p>
+                  </div>
+                </div>
+                <span class="font-label-code text-label-code text-primary bg-surface-container px-space-sm py-1 rounded">Peminatan &amp; Foto</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+                <div class="p-space-md rounded-lg bg-surface border border-outline-variant/30 flex flex-col gap-space-sm">
+                  <div class="flex items-center justify-between pb-1 border-b border-outline-variant/20">
+                    <h3 class="font-action-label text-action-label text-primary font-bold">Jurusan Pilihan Satu <span class="text-secondary">*</span></h3>
+                    <span class="text-xs font-label-code text-on-surface-variant">Prioritas 1</span>
+                  </div>
+                  <div class="flex flex-col gap-2 mt-1">
+                    <label class="flex items-center gap-2.5 p-2 rounded bg-surface-container-lowest hover:bg-surface-container-high/40 cursor-pointer transition-colors border border-outline-variant/20">
+                      <input checked="" class="w-4 h-4 text-primary focus:ring-primary" name="jurusan_satu" type="radio" value="Teknik Kendaraan Ringan (TKR)" />
+                      <span class="font-body-sm text-body-sm font-semibold text-on-surface">Teknik Kendaraan Ringan (TKR)</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-2 rounded bg-surface-container-lowest hover:bg-surface-container-high/40 cursor-pointer transition-colors border border-outline-variant/20">
+                      <input class="w-4 h-4 text-primary focus:ring-primary" name="jurusan_satu" type="radio" value="Teknik Sepeda Motor (TSM)" />
+                      <span class="font-body-sm text-body-sm font-semibold text-on-surface">Teknik Sepeda Motor (TSM)</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-2 rounded bg-surface-container-lowest hover:bg-surface-container-high/40 cursor-pointer transition-colors border border-outline-variant/20">
+                      <input class="w-4 h-4 text-primary focus:ring-primary" name="jurusan_satu" type="radio" value="Desain Komunikasi Visual (DKV)" />
+                      <span class="font-body-sm text-body-sm font-semibold text-on-surface">Desain Komunikasi Visual (DKV)</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-2 rounded bg-surface-container-lowest hover:bg-surface-container-high/40 cursor-pointer transition-colors border border-outline-variant/20">
+                      <input class="w-4 h-4 text-primary focus:ring-primary" name="jurusan_satu" type="radio" value="Akuntansi dan Keuangan Lembaga (AKL)" />
+                      <span class="font-body-sm text-body-sm font-semibold text-on-surface">Akuntansi dan Keuangan Lembaga (AKL)</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-2 rounded bg-surface-container-lowest hover:bg-surface-container-high/40 cursor-pointer transition-colors border border-outline-variant/20">
+                      <input class="w-4 h-4 text-primary focus:ring-primary" name="jurusan_satu" type="radio" value="Asisten Keperawatan dan Caregiver (AKC)" />
+                      <span class="font-body-sm text-body-sm font-semibold text-on-surface">Asisten Keperawatan dan Caregiver (AKC)</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="p-space-md rounded-lg bg-surface border border-outline-variant/30 flex flex-col gap-space-sm justify-between">
+                  <div>
+                    <div class="flex items-center justify-between pb-1 border-b border-outline-variant/20">
+                      <h3 class="font-action-label text-action-label text-primary font-bold">Jurusan Pilihan Dua <span class="text-secondary">*</span></h3>
+                      <span class="text-xs font-label-code text-on-surface-variant">Alternatif Cadangan</span>
+                    </div>
+                    <div class="flex flex-col gap-2 mt-2">
+                      <label class="flex items-center gap-2.5 p-2 rounded bg-surface-container-lowest hover:bg-surface-container-high/40 cursor-pointer transition-colors border border-outline-variant/20">
+                        <input checked="" class="w-4 h-4 text-primary focus:ring-primary" name="jurusan_dua" type="radio" value="Teknik Sepeda Motor (TSM)" />
+                        <span class="font-body-sm text-body-sm font-semibold text-on-surface">Teknik Sepeda Motor (TSM)</span>
+                      </label>
+                      <label class="flex items-center gap-2.5 p-2 rounded bg-surface-container-lowest hover:bg-surface-container-high/40 cursor-pointer transition-colors border border-outline-variant/20">
+                        <input class="w-4 h-4 text-primary focus:ring-primary" name="jurusan_dua" type="radio" value="Teknik Kendaraan Ringan (TKR)" />
+                        <span class="font-body-sm text-body-sm font-semibold text-on-surface">Teknik Kendaraan Ringan (TKR)</span>
+                      </label>
+                      <label class="flex items-center gap-2.5 p-2 rounded bg-surface-container-lowest hover:bg-surface-container-high/40 cursor-pointer transition-colors border border-outline-variant/20">
+                        <input class="w-4 h-4 text-primary focus:ring-primary" name="jurusan_dua" type="radio" value="Desain Komunikasi Visual (DKV)" />
+                        <span class="font-body-sm text-body-sm font-semibold text-on-surface">Desain Komunikasi Visual (DKV)</span>
+                      </label>
+                      <label class="flex items-center gap-2.5 p-2 rounded bg-surface-container-lowest hover:bg-surface-container-high/40 cursor-pointer transition-colors border border-outline-variant/20">
+                        <input class="w-4 h-4 text-primary focus:ring-primary" name="jurusan_dua" type="radio" value="Akuntansi dan Keuangan Lembaga (AKL)" />
+                        <span class="font-body-sm text-body-sm font-semibold text-on-surface">Akuntansi dan Keuangan Lembaga (AKL)</span>
+                      </label>
+                      <label class="flex items-center gap-2.5 p-2 rounded bg-surface-container-lowest hover:bg-surface-container-high/40 cursor-pointer transition-colors border border-outline-variant/20">
+                        <input class="w-4 h-4 text-primary focus:ring-primary" name="jurusan_dua" type="radio" value="Asisten Keperawatan dan Caregiver (AKC)" />
+                        <span class="font-body-sm text-body-sm font-semibold text-on-surface">Asisten Keperawatan dan Caregiver (AKC)</span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="p-2.5 rounded bg-surface-container text-xs text-on-surface-variant flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm text-primary">info</span>
+                    <span>Dipilih jika kuota jurusan utama telah terpenuhi.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pondok Pesantren & Foto 3x4 Area -->
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-space-md items-start">
+                <div class="md:col-span-8 flex flex-col gap-space-sm p-space-md rounded-lg bg-surface border border-outline-variant/30">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-outline-variant/20">
+                    <label class="font-action-label text-action-label text-on-surface font-semibold">
+                      Apakah Mondok di Pondok Pesantren? <span class="text-secondary font-bold">*</span>
+                    </label>
+                    <div class="flex items-center gap-space-md">
+                      <label class="flex items-center gap-1.5 cursor-pointer">
+                        <input class="w-4 h-4 text-primary focus:ring-primary" name="mondok" onchange="togglePondokFields(this.value)" type="radio" value="Ya" />
+                        <span class="font-body-sm text-body-sm text-on-surface font-medium">Ya</span>
+                      </label>
+                      <label class="flex items-center gap-1.5 cursor-pointer">
+                        <input checked="" class="w-4 h-4 text-primary focus:ring-primary" name="mondok" onchange="togglePondokFields(this.value)" type="radio" value="Tidak" />
+                        <span class="font-body-sm text-body-sm text-on-surface font-medium">Tidak</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col gap-space-xs hidden" id="pondokDetailsContainer">
+                    <div class="flex flex-col gap-1">
+                      <label class="font-body-sm text-body-sm text-on-surface">Nama Pondok Pesantren</label>
+                      <input class="w-full h-10 px-space-md rounded bg-surface-container-lowest text-on-surface font-body-sm text-body-sm focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" id="namaPondokInput" name="nama_pondok" placeholder="Contoh: Ponpes Darul Falah" type="text" />
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1">
+                      <div class="flex flex-col gap-1">
+                        <label class="font-body-sm text-body-sm text-on-surface">Nama Kyai / Penanggung Jawab</label>
+                        <input class="w-full h-10 px-space-md rounded bg-surface-container-lowest text-on-surface font-body-sm text-body-sm focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" name="nama_kyai" placeholder="Kyai / Ustadz Pengasuh" type="text" />
+                      </div>
+                      <div class="flex flex-col gap-1">
+                        <label class="font-body-sm text-body-sm text-on-surface">Nomor HP/Telp Kyai / Penanggung Jawab</label>
+                        <input class="w-full h-10 px-space-md rounded bg-surface-container-lowest text-on-surface font-body-sm text-body-sm focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" name="hp_kyai" placeholder="08xxxxxxxxxx" type="tel" />
+                      </div>
+                    </div>
+                    <div class="flex flex-col gap-1 mt-1">
+                      <label class="font-body-sm text-body-sm text-on-surface">Alamat Pondok Pesantren</label>
+                      <input class="w-full h-10 px-space-md rounded bg-surface-container-lowest text-on-surface font-body-sm text-body-sm focus:ring-2 focus:ring-primary/20 outline-none border border-outline-variant/30" name="alamat_pondok" placeholder="Alamat lengkap lokasi pondok pesantren" type="text" />
+                    </div>
+                  </div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant text-xs" id="mondokNote">Pilih 'Ya' jika calon siswa berasrama di pondok pesantren mitra atau mandiri selama menempuh studi.</p>
+                </div>
+
+                <div class="md:col-span-4 flex flex-col items-center justify-center p-space-md rounded-lg bg-surface border-2 border-dashed border-outline-variant/60 text-center relative group min-h-[220px]">
+                  <div class="w-24 h-32 rounded border-2 border-primary/40 bg-surface-container-lowest flex flex-col items-center justify-center p-2 mb-2 relative overflow-hidden group-hover:border-primary transition-all">
+                    <span class="material-symbols-outlined text-3xl text-outline mb-1">account_box</span>
+                    <span class="font-label-code text-label-code text-on-surface-variant font-bold">FOTO</span>
+                    <span class="font-label-code text-xs text-primary font-bold">3 X 4</span>
+                    <img alt="Preview Pas Foto" class="absolute inset-0 w-full h-full object-cover hidden" id="photoPreview" />
+                  </div>
+                  <label class="px-space-md py-1.5 rounded bg-primary text-on-primary font-action-label text-xs cursor-pointer hover:bg-primary-container transition-colors inline-flex items-center gap-1 shadow-sm">
+                    <span class="material-symbols-outlined text-sm">upload_file</span>
+                    <span id="photoBtnLabel">Unggah Pas Foto 3x4</span>
+                    <input accept=".jpg,.jpeg,.png" class="hidden" id="photoInput" onchange="handlePhotoUpload(this)" type="file" />
+                  </label>
+                  <span class="text-xs text-on-surface-variant mt-1.5">Format JPG/PNG, Maks. 2MB</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Persetujuan & Deklarasi Keabsahan -->
+            <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+              <label class="flex items-start gap-space-sm cursor-pointer">
+                <input class="w-5 h-5 mt-0.5 text-primary rounded focus:ring-primary" id="declarationCheckbox" required="" type="checkbox" />
+                <span class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+                  Saya menyatakan dengan sadar dan sesungguhnya bahwa seluruh rincian identitas, asal sekolah, rekam orang tua, dan pilihan jurusan yang saya cantumkan pada formulir ini adalah benar, sah, dan dapat dipertanggungjawabkan menurut hukum. Jika di kemudian hari ditemukan data tidak valid, saya bersedia menerima sanksi pembatalan status pendaftaran calon siswa di <strong>SMK MEKANIKA</strong>.
+                </span>
+              </label>
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-sm border-t border-surface-container">
+                <button class="w-full sm:w-auto px-space-lg py-3 rounded bg-surface-container-high text-primary font-action-label text-action-label hover:bg-surface-container transition-colors flex items-center justify-center gap-2" onclick="saveDraft()" type="button">
+                  <span class="material-symbols-outlined text-lg">bookmark</span>
+                  Simpan Sebagai Draf
+                </button>
+                <button class="w-full sm:w-auto px-space-xl py-3 rounded bg-secondary-container text-surface-container-lowest font-action-label text-action-label hover:bg-secondary transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed" id="submitBtn" type="submit">
+                  <span class="material-symbols-outlined text-lg" id="submitBtnIcon">how_to_reg</span>
+                  <span id="submitBtnText">Kirim Formulir Pendaftaran</span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- RIGHT COLUMN: Sidebar Summary & Helpdesk -->
+          <aside class="lg:col-span-4 flex flex-col gap-space-lg">
+            <!-- Status Gelombang & Biaya -->
+            <!-- <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+              <div class="flex items-center justify-between">
+                <span class="font-label-code text-label-code uppercase text-on-surface-variant">Ringkasan Seleksi</span>
+                <span class="px-2 py-0.5 rounded bg-surface-container-high font-label-code text-label-code text-primary">Tahun Ajaran 25/26</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-body-sm text-body-sm text-on-surface-variant">Status Pendaftaran:</span>
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-secondary-container"></span>
+                  <span class="font-headline-sm text-headline-sm text-primary">Gelombang 1 Reguler</span>
+                </div>
+                <span class="font-label-code text-label-code text-secondary-container mt-1">Batas Akhir: 15 Juli 2025</span>
+              </div>
+              <div class="w-full h-px bg-surface-container"></div>
+              <div class="flex flex-col gap-space-xs">
+                <span class="font-body-sm text-body-sm text-on-surface-variant">Biaya Administrasi &amp; Uji Diagnostik:</span>
+                <div class="flex items-baseline gap-2">
+                  <span class="font-headline-lg text-headline-lg text-primary">Rp 200.000</span>
+                  <span class="font-body-sm text-body-sm text-outline line-through">Rp 350.000</span>
+                </div>
+                <span class="font-body-sm text-body-sm text-secondary font-medium">Diskon Biaya DSP Rp 1.500.000 bagi pendaftar Gelombang 1.</span>
+              </div>
+              <div class="bg-surface-container p-space-md rounded-lg flex flex-col gap-space-xs">
+                <span class="font-label-code text-label-code text-primary uppercase">Biaya Mencakup:</span>
+                <ul class="flex flex-col gap-1.5 font-body-sm text-body-sm text-on-surface-variant">
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm text-primary">check_circle</span>
+                    <span>Uji Minat Bakat Keteknikan (Online CBT)</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm text-primary">check_circle</span>
+                    <span>Pemeriksaan Buta Warna Standar Dokter</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm text-primary">check_circle</span>
+                    <span>Kartu Peserta &amp; Wearpack Praktik Awal</span>
+                  </li>
+                </ul>
+              </div>
+            </div> -->
+
+            <!-- Visual Fasilitas Bengkel Mekanika -->
+            <!-- <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+              <div class="relative h-44 w-full">
+                <img alt="Smart Factory Teaching Lab 4.0 SMK MEKANIKA" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmmMGI1mQzWo0uut1s3X9TwChLCOufZK981DhBxXz77QKXi5cPmlq2IMHLQVW-wF6WTTaZMEtbCIJGXeLLYXNE5qtmmmZ-26hso0D5EQMv8aZjO40pZX7ByZFXcct_mhy9PHWQcM7Yeoq5PNg5QzVq-cwaOupQhq-hKPArdXuABZ4tLS6vlxXdkq96gehTyaxhuh67pAH7cGZtkpXLRgIUsCG-MdvJMzEHHCS2_Kdf" />
+                <div class="absolute inset-0 bg-primary/30 mix-blend-multiply"></div>
+                <div class="absolute bottom-3 left-3 right-3 text-surface-container-lowest">
+                  <span class="font-label-code text-label-code uppercase tracking-wider bg-primary/80 px-2 py-0.5 rounded">Fasilitas Workshop</span>
+                  <h3 class="font-headline-sm text-headline-sm leading-tight text-surface-container-lowest mt-1">Smart Factory Teaching Lab 4.0</h3>
+                </div>
+              </div>
+              <div class="p-space-md flex flex-col gap-space-xs bg-surface-container-lowest">
+                <p class="font-body-sm text-body-sm text-on-surface-variant">
+                  SMK MEKANIKA bermitra dengan lebih dari 45 industri manufaktur nasional dan multinasional untuk penjaminan rekrutmen kerja lulusan.
+                </p>
+              </div>
+            </div> -->
+
+            <!-- Bantuan & Live Helpdesk SPMB -->
+            <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md" id="pusat-bantuan">
+              <div class="flex items-center gap-space-sm">
+                <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-xl">support_agent</span>
+                </div>
+                <div class="flex flex-col">
+                  <h4 class="font-headline-sm text-headline-sm text-primary">Pusat Bantuan Panitia</h4>
+                  <span class="font-body-sm text-body-sm text-on-surface-variant">Senin - Sabtu (08:00 - 16:00 WIB)</span>
+                </div>
+              </div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">
+                Mengalami kendala pengecekan NISN, pemilihan jurusan, atau informasi pondok pesantren?
+              </p>
+              <div class="flex flex-col gap-space-xs">
+                <a class="w-full py-2.5 px-space-md rounded bg-surface hover:bg-surface-container-low transition-colors flex items-center justify-between text-on-surface font-action-label text-action-label" href="https://wa.me/6281234567890" rel="noopener noreferrer" target="_blank">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-secondary-container">chat</span>
+                    <span>WhatsApp SPMB (Admin 1)</span>
+                  </div>
+                  <span class="font-label-code text-label-code text-outline">+62 812-3456</span>
+                </a>
+                <a class="w-full py-2.5 px-space-md rounded bg-surface hover:bg-surface-container-low transition-colors flex items-center justify-between text-on-surface font-action-label text-action-label" href="tel:02287654321">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">call</span>
+                    <span>Hotline Sekolah Terpadu</span>
+                  </div>
+                  <span class="font-label-code text-label-code text-outline">(022) 8765</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Checklist Berkas Fisik Ujian -->
+            <div class="bg-surface-container p-space-lg rounded-xl flex flex-col gap-space-sm">
+              <div class="flex items-center gap-2 text-primary">
+                <span class="material-symbols-outlined text-lg">checklist</span>
+                <span class="font-action-label text-action-label uppercase font-bold">Checklist Berkas Fisik Ujian</span>
+              </div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">
+                Saat pelaksanaan tes peminatan langsung di kampus SMK MEKANIKA, harap membawa:
+              </p>
+              <ul class="flex flex-col gap-1.5 font-body-sm text-body-sm text-on-surface">
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-xs text-primary mt-1">check</span>
+                  <span>Cetak Kartu Ujian (Diunduh setelah submit formulir)</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-xs text-primary mt-1">check</span>
+                  <span>Fotokopi KK dan Akta Kelahiran</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-xs text-primary mt-1">check</span>
+                  <span>Surat Keterangan Lulus / Ijazah SMP/MTs</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-xs text-primary mt-1">check</span>
+                  <span>Pas foto fisik 3x4 (2 lembar)</span>
+                </li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Modal Sukses Pendaftaran & Nomor Tes -->
+      <div class="fixed inset-0 z-50 bg-inverse-surface/60 backdrop-blur-sm hidden items-center justify-center p-4" id="successModal">
+        <div class="bg-surface-container-lowest max-w-lg w-full rounded-xl p-space-xl shadow-2xl flex flex-col gap-space-md">
+          <div class="w-14 h-14 rounded-full bg-surface-container-high text-primary flex items-center justify-center mx-auto">
+            <span class="material-symbols-outlined text-3xl">task_alt</span>
+          </div>
+          <div class="text-center flex flex-col gap-1">
+            <span class="font-label-code text-label-code text-secondary uppercase font-bold">Pendaftaran Terkirim Berhasil</span>
+            <h3 class="font-headline-md text-headline-md text-primary">Nomor Antrean Tes Diagnostik</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">
+              Data pendaftaran telah tersimpan di sistem SPMB SMK MEKANIKA. Silakan simpan nomor pendaftaran di bawah ini untuk tahapan verifikasi lanjutan.
+            </p>
+          </div>
+
+          <div class="bg-surface-container p-space-md rounded-lg flex flex-col gap-2 relative overflow-hidden border border-outline-variant/30">
+            <div class="flex justify-between items-center">
+              <span class="font-label-code text-label-code text-on-surface-variant">KODE REGISTRASI:</span>
+              <span class="px-2 py-0.5 rounded bg-primary text-on-primary font-label-code text-label-code">GELOMBANG 1</span>
+            </div>
+            <div class="text-center py-2">
+              <span class="font-headline-lg text-headline-lg tracking-wider text-primary font-bold" id="modalRegCode">MEK-2025-0894</span>
+            </div>
+            <div class="grid grid-cols-1 gap-1 text-body-sm font-body-sm text-on-surface-variant border-t border-outline-variant/20 pt-2">
+              <div class="flex justify-between">
+                <span>Nama Calon Siswa:</span>
+                <span class="text-on-surface font-semibold" id="modalStudentName">-</span>
+              </div>
+              <div class="flex justify-between">
+                <span>NISN:</span>
+                <span class="text-on-surface font-label-code text-label-code" id="modalStudentNisn">-</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Pilihan Jurusan 1:</span>
+                <span class="text-on-surface font-semibold text-right" id="modalMajorOne">-</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Jadwal Uji Fisik &amp; Teori:</span>
+                <span class="text-on-surface font-semibold">18 Juli 2025 (08:30 WIB)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-space-sm pt-space-xs no-print">
+            <button class="flex-1 py-2.5 px-space-md rounded bg-primary text-on-primary font-action-label text-action-label hover:bg-primary-container transition-colors flex items-center justify-center gap-1.5" onclick="printTicket()" type="button">
+              <span class="material-symbols-outlined text-lg">print</span>
+              Cetak Bukti Pendaftaran
+            </button>
+            <button class="py-2.5 px-space-md rounded bg-surface-container-high text-on-surface font-action-label text-action-label hover:bg-surface-container transition-colors" onclick="closeRegistrationModal()" type="button">
+              Selesai &amp; Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Informasi & Cek Status -->
+      <div class="fixed inset-0 z-50 bg-inverse-surface/60 backdrop-blur-sm hidden items-center justify-center p-4" id="infoModal">
+        <div class="bg-surface-container-lowest max-w-xl w-full rounded-xl p-space-lg md:p-space-xl shadow-2xl flex flex-col gap-space-md max-h-[85vh] overflow-y-auto">
+          <div class="flex items-center justify-between border-b border-surface-container pb-space-sm">
+            <h3 class="font-headline-md text-headline-md text-primary" id="infoModalTitle">Informasi</h3>
+            <button class="w-8 h-8 rounded-lg bg-surface-container text-on-surface-variant hover:text-primary flex items-center justify-center" onclick="closeInfoModal()" type="button">
+              <span class="material-symbols-outlined text-lg">close</span>
+            </button>
+          </div>
+          <div class="font-body-md text-body-md text-on-surface-variant flex flex-col gap-space-sm" id="infoModalBody"></div>
+        </div>
+      </div>
+
+      <!-- Toast Notifikasi -->
+      <div class="fixed bottom-6 left-6 z-50 bg-inverse-surface text-inverse-on-surface px-space-md py-space-sm rounded-lg shadow-xl hidden items-center gap-3" id="draftToast">
+        <span class="material-symbols-outlined text-tertiary-fixed text-lg">check_circle</span>
+        <span class="font-body-sm text-body-sm" id="toastMessage">Draf formulir berhasil disimpan di peramban Anda.</span>
+      </div>
+
+      <!-- Floating Simple Chatbot SPMB -->
+      <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3 no-print" id="spmbChatbotRoot">
+        <!-- Chat Window -->
+        <div class="hidden w-[340px] sm:w-[370px] max-w-[calc(100vw-2.5rem)] bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/40 overflow-hidden flex-col" id="chatbotWindow">
+          <div class="bg-primary text-on-primary px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-lg bg-surface-container-lowest/15 flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl">smart_toy</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-action-label text-action-label leading-tight">Asisten SPMB</span>
+                <span class="text-xs text-primary-fixed flex items-center gap-1">
+                  <span class="w-2 h-2 rounded-full bg-tertiary-fixed inline-block"></span>
+                  Online · Siap Membantu
+                </span>
+              </div>
+            </div>
+            <button aria-label="Tutup Chat" class="w-8 h-8 rounded-lg hover:bg-surface-container-lowest/15 flex items-center justify-center transition-colors" onclick="toggleChatbot()" type="button">
+              <span class="material-symbols-outlined text-lg">close</span>
+            </button>
+          </div>
+
+          <!-- Messages Area -->
+          <div class="p-3.5 h-72 overflow-y-auto flex flex-col gap-2.5 bg-surface text-sm" id="chatbotMessages">
+            <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl rounded-tl-none p-3 text-on-surface shadow-sm max-w-[90%] self-start">
+              Halo! Saya <strong>Asisten SPMB SMK MEKANIKA</strong>. Ada yang bisa saya bantu seputar pendaftaran, jurusan, biaya, atau jadwal tes?
+            </div>
+          </div>
+
+          <!-- Quick Replies -->
+          <div class="px-3 py-2 bg-surface-container-low border-t border-outline-variant/20 flex flex-wrap gap-1.5" id="chatbotQuickReplies">
+            <button class="px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant/40 text-xs font-medium text-primary hover:bg-surface-container transition-colors" onclick="sendQuickChat('Info Jurusan')" type="button">Info Jurusan</button>
+            <button class="px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant/40 text-xs font-medium text-primary hover:bg-surface-container transition-colors" onclick="sendQuickChat('Biaya & Diskon')" type="button">Biaya &amp; Diskon</button>
+            <button class="px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant/40 text-xs font-medium text-primary hover:bg-surface-container transition-colors" onclick="sendQuickChat('Syarat Berkas')" type="button">Syarat Berkas</button>
+            <button class="px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant/40 text-xs font-medium text-primary hover:bg-surface-container transition-colors" onclick="sendQuickChat('Jadwal Tes')" type="button">Jadwal Tes</button>
+            <button class="px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant/40 text-xs font-medium text-primary hover:bg-surface-container transition-colors" onclick="sendQuickChat('Kontak Panitia')" type="button">Kontak Panitia</button>
+          </div>
+
+          <!-- Input Bar -->
+          <form class="p-2.5 bg-surface-container-lowest border-t border-outline-variant/30 flex items-center gap-2" id="chatbotForm">
+            <input autocomplete="off" class="flex-1 h-10 px-3 rounded-lg bg-surface border border-outline-variant/30 text-sm text-on-surface outline-none focus:ring-2 focus:ring-primary/20" id="chatbotInput" placeholder="Tulis pertanyaan Anda..." type="text" />
+            <button aria-label="Kirim Pesan" class="w-10 h-10 rounded-lg bg-secondary-container text-surface-container-lowest hover:bg-secondary flex items-center justify-center transition-colors shrink-0" type="submit">
+              <span class="material-symbols-outlined text-lg">send</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Floating Button -->
+        <button aria-label="Buka Asisten SPMB" class="h-13 px-4 py-3 rounded-full bg-primary text-on-primary shadow-xl hover:bg-primary-container transition-all flex items-center gap-2 border border-primary-fixed/30" id="chatbotToggleBtn" onclick="toggleChatbot()" type="button">
+          <span class="material-symbols-outlined text-xl">chat</span>
+          <span class="font-action-label text-action-label hidden sm:inline">Tanya Panitia</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="w-full bg-surface-container-lowest border-t border-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 md:px-margin py-space-2xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+      <div class="flex flex-col gap-space-md">
+        <div class="flex items-center gap-space-sm">
+          <img alt="Logo SMK MEKANIKA" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVcL5yeSfilva2HLJTGVIBFbs8uj_bSXdmQDYcQPvpquX9FHsk2e4Pbqkk_d9HezwvPXxSKYJy_2vkzFIt3I53KJE8XYYdX-EWBgYVkSiDTitYyuZTEiPjYutt-mR0-CG0cQwvKCBm2ru3w-pK9dds5f-bSJlJHCsj9eZeFQIgxOWskXdtY_iuFwQGYrH6RDcwbWxTD28hm1wDtPzafDZ5tbOXGf4oCl3kf9SYLXbf" />
+          <span class="font-headline-sm text-headline-sm text-primary">SMK MEKANIKA</span>
+        </div>
+        <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          Lembaga Pendidikan Vokasi Terakreditasi Unggul berbasis Industri 4.0. Membentuk tenaga teknisi siap kerja dengan standar sertifikasi internasional BNSP dan mitra industri global.
+        </p>
+        <div class="inline-flex items-center gap-space-sm px-space-sm py-1 rounded bg-inverse-surface text-inverse-on-surface w-fit">
+          <span class="material-symbols-outlined text-sm text-tertiary-fixed">verified</span>
+          <span class="font-label-status text-label-status tracking-wide uppercase">Akreditasi "A" BAN-SM</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-space-sm">
+        <h4 class="font-headline-sm text-headline-sm text-on-surface">Kampus Terpadu</h4>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">Jl. Raya Presisi Industri No. 42, Kompleks Teknologi Terpadu, Jawa Barat, Indonesia 40153</p>
+        <div class="flex flex-col gap-1 mt-space-xs">
+          <span class="font-body-sm text-body-sm text-on-surface"><strong class="text-primary">Telepon:</strong> (022) 8765-4321</span>
+          <span class="font-body-sm text-body-sm text-on-surface"><strong class="text-primary">Email:</strong> spmb@smkmekanika.sch.id</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-space-sm">
+        <h4 class="font-headline-sm text-headline-sm text-on-surface">Layanan Helpdesk SPMB</h4>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">Hubungi panitia seleksi untuk konsultasi penjurusan, berkas beasiswa, atau verifikasi biaya:</p>
+        <div class="p-space-sm rounded-lg bg-surface-container-low border border-outline-variant">
+          <div class="flex items-center gap-space-xs font-label-code text-label-code text-on-surface">
+            <span class="material-symbols-outlined text-base text-tertiary-container">forum</span>
+            <span>WhatsApp SPMB: +62 812-3456-7890</span>
+          </div>
+          <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Senin - Sabtu: 08.00 - 16.00 WIB</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-space-sm">
+        <h4 class="font-headline-sm text-headline-sm text-on-surface">Tautan Navigasi Cepat</h4>
+        <ul class="flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+          <li><button class="hover:text-primary transition-colors text-left" onclick="openInfoModal('jurusan')" type="button">Teknik Kendaraan Ringan (TKR)</button></li>
+          <li><button class="hover:text-primary transition-colors text-left" onclick="openInfoModal('jurusan')" type="button">Teknik Sepeda Motor (TSM)</button></li>
+          <li><button class="hover:text-primary transition-colors text-left" onclick="openInfoModal('jurusan')" type="button">Desain Komunikasi Visual (DKV)</button></li>
+          <li><button class="hover:text-primary transition-colors text-left" onclick="openInfoModal('jurusan')" type="button">Akuntansi &amp; Keuangan (AKL)</button></li>
+          <li><button class="hover:text-primary transition-colors text-left" onclick="openInfoModal('jurusan')" type="button">Asisten Keperawatan &amp; Caregiver</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bg-surface-container-low border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 md:px-margin py-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm font-body-sm text-body-sm text-on-surface-variant">
+        <span>© 2025 Panitia SPMB SMK MEKANIKA. Seluruh Hak Cipta Dilindungi Undang-Undang.</span>
+        <!-- <div class="flex items-center gap-space-md font-label-code text-label-code">
+          <span>Sistem Verifikasi Terpadu v2.5</span>
+          <span>NPSN: 20219800</span>
+        </div> -->
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI GOOGLE APPS SCRIPT WEB APP
+    // Tempel URL deployment Web App Google Apps Script Anda di bawah ini.
+    // Contoh: "https://script.google.com/macros/s/AKfycb.../exec"
+    // =========================================================================
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxl4hVII4tMEKn__WSPn78EJ1xSJOa345ZERrMsFgcK1gKL3cVJ6x2tXcFbzAr9Mu8l/exec";
+
+    const DRAFT_KEY = "spmb_smk_mekanika_draft_v1";
+    const SUBMISSIONS_KEY = "spmb_smk_mekanika_submissions_v1";
+
+    function showToast(msg) {
+      const toast = document.getElementById("draftToast");
+      const toastMsg = document.getElementById("toastMessage");
+      toastMsg.textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 3500);
+    }
+
+    function togglePaudName(val) {
+      const input = document.getElementById("paudNameInput");
+      if (val === "Tidak") {
+        input.value = "-";
+        input.disabled = true;
+        input.classList.add("opacity-50");
+      } else {
+        if (input.value === "-") input.value = "";
+        input.disabled = false;
+        input.classList.remove("opacity-50");
+      }
+    }
+
+    function togglePondokFields(val) {
+      const container = document.getElementById("pondokDetailsContainer");
+      const note = document.getElementById("mondokNote");
+      if (val === "Ya") {
+        container.classList.remove("hidden");
+        note.classList.add("hidden");
+      } else {
+        container.classList.add("hidden");
+        note.classList.remove("hidden");
+      }
+    }
+
+    function handlePhotoUpload(input) {
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        if (file.size > 2 * 1024 * 1024) {
+          showToast("Ukuran pas foto maksimal 2MB.");
+          input.value = "";
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const preview = document.getElementById("photoPreview");
+          preview.src = e.target.result;
+          preview.classList.remove("hidden");
+          document.getElementById("photoBtnLabel").textContent = "Ubah Foto";
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function handleDocUpload(input, labelId) {
+      const label = document.getElementById(labelId);
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        if (file.size > 2 * 1024 * 1024) {
+          showToast("Ukuran berkas maksimal 2MB.");
+          input.value = "";
+          label.textContent = "Belum ada file dipilih";
+          return;
+        }
+        const kb = Math.round(file.size / 1024);
+        label.textContent = `${file.name} (${kb} KB)`;
+      } else {
+        label.textContent = "Belum ada file dipilih";
+      }
+    }
+
+    function fileToBase64Obj(inputId) {
+      return new Promise((resolve) => {
+        const input = document.getElementById(inputId);
+        if (!input || !input.files || !input.files[0]) {
+          resolve(null);
+          return;
+        }
+        const file = input.files[0];
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const result = String(e.target.result || "");
+          const base64 = result.includes(",") ? result.split(",")[1] : result;
+          resolve({
+            name: file.name,
+            type: file.type || "application/octet-stream",
+            base64: base64
+          });
+        };
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function collectFormData() {
+      const form = document.getElementById("spmbRegistrationForm");
+      const data = {};
+      const elements = form.querySelectorAll("input, select, textarea");
+      elements.forEach((el) => {
+        if (!el.name || el.type === "file") return;
+        if (el.type === "radio") {
+          if (el.checked) data[el.name] = el.value;
+        } else if (el.type === "checkbox") {
+          data[el.name] = el.checked;
+        } else {
+          data[el.name] = el.value.trim();
+        }
+      });
+      return data;
+    }
+
+    function saveDraft() {
+      const data = collectFormData();
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+        showToast("Draf formulir berhasil disimpan di peramban Anda.");
+      } catch (err) {
+        showToast("Draf tersimpan untuk sesi ini.");
+      }
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        const form = document.getElementById("spmbRegistrationForm");
+        Object.keys(data).forEach((name) => {
+          const els = form.querySelectorAll(`[name="${name}"]`);
+          els.forEach((el) => {
+            if (el.type === "radio") {
+              el.checked = el.value === data[name];
+            } else if (el.type === "checkbox") {
+              el.checked = Boolean(data[name]);
+            } else {
+              el.value = data[name];
+            }
+          });
+        });
+        if (data.pernah_paud) togglePaudName(data.pernah_paud);
+        if (data.mondok) togglePondokFields(data.mondok);
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    function getSubmissions() {
+      try {
+        const raw = localStorage.getItem(SUBMISSIONS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveSubmissionLocal(record) {
+      try {
+        const list = getSubmissions();
+        list.unshift(record);
+        localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(list.slice(0, 10)));
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    function setSubmitLoading(isLoading) {
+      const btn = document.getElementById("submitBtn");
+      const icon = document.getElementById("submitBtnIcon");
+      const text = document.getElementById("submitBtnText");
+      if (!btn) return;
+      btn.disabled = isLoading;
+      icon.textContent = isLoading ? "hourglass_top" : "how_to_reg";
+      text.textContent = isLoading ? "Mengirim ke Google Sheets..." : "Kirim Formulir Pendaftaran";
+    }
+
+    function showSuccessModal(result) {
+      document.getElementById("modalRegCode").textContent = result.regCode;
+      document.getElementById("modalStudentName").textContent = result.studentName;
+      document.getElementById("modalStudentNisn").textContent = result.nisn;
+      document.getElementById("modalMajorOne").textContent = result.majorOne;
+
+      const modal = document.getElementById("successModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      const payload = collectFormData();
+      setSubmitLoading(true);
+
+      try {
+        const [fileAyah, fileIbu, fileWali, fileFoto] = await Promise.all([
+          fileToBase64Obj("ktpAyahInput"),
+          fileToBase64Obj("ktpIbuInput"),
+          fileToBase64Obj("ktpWaliInput"),
+          fileToBase64Obj("photoInput")
+        ]);
+
+        payload.file_ktp_ayah = fileAyah;
+        payload.file_ktp_ibu = fileIbu;
+        payload.file_ktp_wali = fileWali;
+        payload.file_pas_foto = fileFoto;
+
+        if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith("https://")) {
+          const response = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          const resJson = await response.json();
+          if (resJson.status !== "success") {
+            throw new Error(resJson.message || "Gagal menyimpan ke Google Sheets.");
+          }
+          saveSubmissionLocal({
+            regCode: resJson.regCode,
+            studentName: resJson.studentName,
+            nisn: resJson.nisn,
+            majorOne: resJson.majorOne,
+            status: resJson.selectionStatus,
+            schedule: resJson.schedule
+          });
+          try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
+          showSuccessModal(resJson);
+        } else {
+          const localCode = "MEK-2025-" + String(Math.floor(1000 + Math.random() * 9000));
+          const fallbackRecord = {
+            regCode: localCode,
+            studentName: payload.nama_siswa || "Calon Siswa",
+            nisn: payload.nisn || "-",
+            majorOne: payload.jurusan_satu || "-",
+            status: "Simulasi Lokal (APPS_SCRIPT_URL belum diisi)",
+            schedule: "18 Juli 2025 (08:30 WIB)"
+          };
+          saveSubmissionLocal(fallbackRecord);
+          showSuccessModal(fallbackRecord);
+          showToast("Mode pratinjau: isi APPS_SCRIPT_URL untuk simpan ke Google Sheets.");
+        }
+      } catch (err) {
+        showToast("Gagal mengirim: " + (err.message || "Periksa koneksi atau URL Apps Script."));
+      } finally {
+        setSubmitLoading(false);
+      }
+    }
+
+    function closeRegistrationModal() {
+      const modal = document.getElementById("successModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function printTicket() {
+      window.print();
+      showToast("Menyiapkan tampilan cetak bukti pendaftaran.");
+    }
+
+    const INFO_CONTENT = {
+      jurusan: {
+        title: "Kompetensi Keahlian SMK MEKANIKA",
+        html: `
+          <div class="flex flex-col gap-3">
+            <div class="p-3 rounded-lg bg-surface border border-outline-variant/30">
+              <div class="font-bold text-primary">Teknik Kendaraan Ringan (TKR)</div>
+              <p class="text-sm text-on-surface-variant mt-1">Fokus pada perawatan, diagnosa sistem EFI, sasis, dan kelistrikan kendaraan roda empat standar industri otomotif.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-surface border border-outline-variant/30">
+              <div class="font-bold text-primary">Teknik Sepeda Motor (TSM)</div>
+              <p class="text-sm text-on-surface-variant mt-1">Keahlian servis injeksi, kelistrikan, dan manajemen bengkel resmi sepeda motor.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-surface border border-outline-variant/30">
+              <div class="font-bold text-primary">Desain Komunikasi Visual (DKV)</div>
+              <p class="text-sm text-on-surface-variant mt-1">Desain grafis, fotografi komersial, videografi, dan produksi media digital kreatif.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-surface border border-outline-variant/30">
+              <div class="font-bold text-primary">Akuntansi dan Keuangan Lembaga (AKL)</div>
+              <p class="text-sm text-on-surface-variant mt-1">Pengelolaan pembukuan perusahaan, perpajakan, dan aplikasi akuntansi digital.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-surface border border-outline-variant/30">
+              <div class="font-bold text-primary">Asisten Keperawatan dan Caregiver (AKC)</div>
+              <p class="text-sm text-on-surface-variant mt-1">Kompetensi layanan keperawatan dasar, pendampingan lansia, dan kesehatan keluarga.</p>
+            </div>
+          </div>
+        `
+      },
+      alur: {
+        title: "Alur Pendaftaran SPMB 2025/2026",
+        html: `
+          <ol class="list-decimal pl-5 flex flex-col gap-2 text-sm text-on-surface">
+            <li><strong>Isi Formulir Online:</strong> Lengkapi Data Siswa, Orang Tua, Asal Sekolah, dan Jurusan lalu unggah berkas KTP &amp; Pas Foto 3x4.</li>
+            <li><strong>Simpan Nomor Registrasi:</strong> Unduh atau cetak bukti pendaftaran setelah formulir berhasil dikirim.</li>
+            <li><strong>Pembayaran Biaya Administrasi:</strong> Selesaikan biaya uji diagnostik Rp 200.000 melalui loket panitia atau transfer resmi sekolah.</li>
+            <li><strong>Uji Minat Bakat &amp; Kesehatan:</strong> Ikuti tes CBT keteknikan dan pemeriksaan buta warna sesuai jadwal gelombang.</li>
+            <li><strong>Pengumuman &amp; Daftar Ulang:</strong> Cek hasil kelulusan pada menu Cek Status dan lakukan daftar ulang.</li>
+          </ol>
+        `
+      },
+      syarat: {
+        title: "Syarat & Biaya Pendaftaran",
+        html: `
+          <div class="flex flex-col gap-3 text-sm">
+            <div class="p-3 rounded-lg bg-surface-container">
+              <div class="font-bold text-primary mb-1">Biaya Gelombang 1</div>
+              <p>Biaya Formulir &amp; Uji Diagnostik: <strong>Rp 200.000</strong> (normal Rp 350.000). Termasuk diskon DSP Rp 1.500.000 untuk pendaftar Gelombang 1.</p>
+            </div>
+            <div>
+              <div class="font-bold text-primary mb-1">Persyaratan Berkas</div>
+              <ul class="list-disc pl-5 flex flex-col gap-1 text-on-surface-variant">
+                <li>Lulusan SMP/MTs sederajat (memiliki NISN valid).</li>
+                <li>Fotokopi Kartu Keluarga &amp; Akta Kelahiran.</li>
+                <li>Scan KTP Ayah &amp; Ibu (atau Wali).</li>
+                <li>Pas foto berwarna 3x4 sebanyak 2 lembar saat verifikasi fisik.</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      jadwal: {
+        title: "Jadwal Gelombang SPMB",
+        html: `
+          <div class="flex flex-col gap-3 text-sm">
+            <div class="p-3 rounded-lg bg-secondary-fixed/40 border border-secondary-fixed-dim">
+              <div class="font-bold text-secondary">Gelombang 1 (Sedang Dibuka)</div>
+              <p class="text-on-surface mt-1">Pendaftaran hingga <strong>15 Juli 2025</strong> · Uji Diagnostik: <strong>18 Juli 2025 (08:30 WIB)</strong>.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-surface border border-outline-variant/30">
+              <div class="font-bold text-primary">Gelombang 2 (Reguler)</div>
+              <p class="text-on-surface-variant mt-1">Dibuka apabila kuota jurusan masih tersedia setelah penutupan Gelombang 1.</p>
+            </div>
+          </div>
+        `
+      },
+      "cek-status": {
+        title: "Cek Status Pendaftaran",
+        html: `
+          <div class="flex flex-col gap-3 text-sm">
+            <p class="text-on-surface-variant">Masukkan NISN (10 digit) atau Kode Registrasi (contoh: <span class="font-label-code text-primary">MEK-2025-0001</span>) untuk melihat status berkas Anda.</p>
+            <div class="flex gap-2">
+              <input id="statusLookupInput" type="text" placeholder="Masukkan NISN atau Kode Registrasi" class="flex-1 h-10 px-3 rounded bg-surface border border-outline-variant/40 text-on-surface outline-none focus:ring-2 focus:ring-primary/20" />
+              <button type="button" onclick="lookupRegistrationStatus()" class="px-4 h-10 rounded bg-primary text-on-primary font-action-label hover:bg-primary-container">Cari</button>
+            </div>
+            <div id="statusLookupResult" class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/30 text-on-surface-variant">
+              Belum ada pencarian. Masukkan NISN atau kode pendaftaran Anda.
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function openInfoModal(key) {
+      const item = INFO_CONTENT[key];
+      if (!item) return;
+      document.getElementById("infoModalTitle").textContent = item.title;
+      document.getElementById("infoModalBody").innerHTML = item.html;
+      const modal = document.getElementById("infoModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeInfoModal() {
+      const modal = document.getElementById("infoModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    async function lookupRegistrationStatus() {
+      const query = (document.getElementById("statusLookupInput").value || "").trim();
+      const resultEl = document.getElementById("statusLookupResult");
+      if (!query) {
+        resultEl.textContent = "Silakan masukkan NISN atau Kode Registrasi terlebih dahulu.";
+        return;
+      }
+
+      if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith("https://")) {
+        resultEl.textContent = "Mencari data di Google Sheets...";
+        try {
+          const url = `${APPS_SCRIPT_URL}?action=check&q=${encodeURIComponent(query)}`;
+          const res = await fetch(url);
+          const data = await res.json();
+          if (data.status === "found") {
+            resultEl.innerHTML = `
+              <div class="flex flex-col gap-1 text-on-surface">
+                <div class="font-bold text-primary">${data.regCode} — ${data.studentName}</div>
+                <div>NISN: <span class="font-label-code">${data.nisn}</span></div>
+                <div>Jurusan Pilihan 1: <strong>${data.majorOne}</strong></div>
+                <div>Status: <span class="text-secondary font-semibold">${data.selectionStatus}</span></div>
+                <div>Jadwal Tes: ${data.schedule}</div>
+              </div>
+            `;
+          } else {
+            resultEl.textContent = "Data tidak ditemukan di Google Sheets. Pastikan NISN atau Kode Registrasi sudah benar.";
+          }
+          return;
+        } catch (err) {
+          resultEl.textContent = "Gagal terhubung ke server Google Sheets.";
+          return;
+        }
+      }
+
+      const list = getSubmissions();
+      const qLower = query.toLowerCase();
+      const match = list.find(
+        (item) => item.nisn.toLowerCase() === qLower || item.regCode.toLowerCase() === qLower
+      );
+      if (match) {
+        resultEl.innerHTML = `
+          <div class="flex flex-col gap-1 text-on-surface">
+            <div class="font-bold text-primary">${match.regCode} — ${match.studentName}</div>
+            <div>NISN: <span class="font-label-code">${match.nisn}</span></div>
+            <div>Jurusan Pilihan 1: <strong>${match.majorOne}</strong></div>
+            <div>Status: <span class="text-secondary font-semibold">${match.status}</span></div>
+            <div>Jadwal Tes: ${match.schedule}</div>
+          </div>
+        `;
+      } else {
+        resultEl.textContent = "Data tidak ditemukan di sesi peramban ini. Pastikan NISN atau Kode Registrasi sudah benar.";
+      }
+    }
+
+    document.getElementById("spmbRegistrationForm").addEventListener("submit", handleFormSubmit);
+
+    document.querySelectorAll(".stepper-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        document.querySelectorAll(".stepper-badge").forEach((b) => {
+          b.classList.remove("bg-primary", "text-on-primary");
+          b.classList.add("bg-surface-container", "text-primary");
+        });
+        const badge = link.querySelector(".stepper-badge");
+        if (badge) {
+          badge.classList.remove("bg-surface-container", "text-primary");
+          badge.classList.add("bg-primary", "text-on-primary");
+        }
+      });
+    });
+
+
+    function toggleChatbot() {
+      const win = document.getElementById("chatbotWindow");
+      const isHidden = win.classList.contains("hidden");
+      if (isHidden) {
+        win.classList.remove("hidden");
+        win.classList.add("flex");
+        const input = document.getElementById("chatbotInput");
+        if (input) input.focus();
+      } else {
+        win.classList.add("hidden");
+        win.classList.remove("flex");
+      }
+    }
+
+    function appendChatMessage(htmlText, sender) {
+      const box = document.getElementById("chatbotMessages");
+      const div = document.createElement("div");
+      if (sender === "user") {
+        div.className = "bg-primary text-on-primary rounded-xl rounded-tr-none p-2.5 max-w-[85%] self-end shadow-sm";
+        div.textContent = htmlText;
+      } else {
+        div.className = "bg-surface-container-lowest border border-outline-variant/30 rounded-xl rounded-tl-none p-3 text-on-surface shadow-sm max-w-[90%] self-start leading-relaxed";
+        div.innerHTML = htmlText;
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function getChatbotReply(rawText) {
+      const q = rawText.toLowerCase();
+      if (/^(halo|hai|hi|hello|assalamualaikum|pagi|siang|sore|malam)/.test(q)) {
+        return "Halo! Selamat datang di Portal SPMB <strong>SMK MEKANIKA 2025/2026</strong>. Silakan tanyakan seputar jurusan, biaya, syarat berkas, atau jadwal tes.";
+      }
+      if (q.includes("jurusan") || q.includes("prodi") || q.includes("keahlian") || q.includes("tkr") || q.includes("tsm") || q.includes("dkv") || q.includes("akl") || q.includes("akc")) {
+        return "SMK MEKANIKA memiliki 5 kompetensi keahlian:<br>• <strong>TKR</strong> (Teknik Kendaraan Ringan)<br>• <strong>TSM</strong> (Teknik Sepeda Motor)<br>• <strong>DKV</strong> (Desain Komunikasi Visual)<br>• <strong>AKL</strong> (Akuntansi & Keuangan Lembaga)<br>• <strong>AKC</strong> (Asisten Keperawatan & Caregiver)";
+      }
+      if (q.includes("biaya") || q.includes("bayar") || q.includes("harga") || q.includes("dsp") || q.includes("diskon") || q.includes("uang") || q.includes("kip")) {
+        return "Biaya formulir &amp; uji diagnostik Gelombang 1 sebesar <strong>Rp 200.000</strong> (normal Rp 350.000), sudah termasuk CBT minat bakat, tes buta warna, kartu peserta &amp; wearpack awal. Pendaftar Gelombang 1 juga mendapat <strong>diskon DSP Rp 1.500.000</strong>. Jika punya KIP, silakan isi nomornya di Bagian 1.";
+      }
+      if (q.includes("syarat") || q.includes("berkas") || q.includes("dokumen") || q.includes("ktp") || q.includes("foto") || q.includes("ijazah") || q.includes("kk")) {
+        return "Berkas yang perlu disiapkan:<br>• Scan/foto KTP Ayah &amp; Ibu (atau Wali)<br>• Pas foto 3x4 (JPG/PNG maks. 2MB)<br>• Saat tes fisik membawa: Cetak Kartu Ujian, fotokopi KK &amp; Akta, SKL/Ijazah SMP/MTs, dan 2 lembar pas foto 3x4.";
+      }
+      if (q.includes("jadwal") || q.includes("kapan") || q.includes("gelombang") || q.includes("tes") || q.includes("ujian") || q.includes("batas")) {
+        return "Saat ini dibuka <strong>Gelombang 1 (Early Bird)</strong> hingga <strong>15 Juli 2025</strong>. Jadwal Uji Fisik &amp; Teori dilaksanakan pada <strong>18 Juli 2025 pukul 08:30 WIB</strong> di kampus SMK MEKANIKA.";
+      }
+      if (q.includes("pondok") || q.includes("pesantren") || q.includes("asrama") || q.includes("mondok")) {
+        return "Jika calon siswa berencana mondok di pesantren mitra atau mandiri, pilih <strong>Ya</strong> pada bagian <em>Apakah Mondok di Pondok Pesantren</em> di Bagian 4 lalu lengkapi nama pondok dan kontak pengasuhnya.";
+      }
+      if (q.includes("status") || q.includes("cek") || q.includes("kode") || q.includes("nisn")) {
+        return "Untuk mengecek status pendaftaran, klik tombol <strong>Cek Status</strong> di kanan atas lalu masukkan 10 digit NISN atau Kode Registrasi (contoh: <code>MEK-2025-0001</code>).";
+      }
+      if (q.includes("kontak") || q.includes("wa") || q.includes("whatsapp") || q.includes("panitia") || q.includes("alamat") || q.includes("lokasi") || q.includes("telepon")) {
+        return "Panitia SPMB aktif Senin–Sabtu (08:00–16:00 WIB):<br>• WhatsApp: <a class='text-primary underline font-semibold' href='https://wa.me/6281234567890' target='_blank' rel='noopener noreferrer'>+62 812-3456-7890</a><br>• Telepon: (022) 8765-4321<br>• Alamat: Jl. Raya Presisi Industri No. 42, Jawa Barat.";
+      }
+      if (q.includes("terima kasih") || q.includes("makasih") || q.includes("thanks")) {
+        return "Sama-sama! Semoga lancar proses pendaftarannya di SMK MEKANIKA.";
+      }
+      return "Maaf, saya belum memahami pertanyaan tersebut. Anda bisa memilih topik cepat di bawah atau langsung menghubungi <a class='text-primary underline font-semibold' href='https://wa.me/6281234567890' target='_blank' rel='noopener noreferrer'>WhatsApp Panitia SPMB</a>.";
+    }
+
+    function sendQuickChat(text) {
+      appendChatMessage(text, "user");
+      setTimeout(() => {
+        appendChatMessage(getChatbotReply(text), "bot");
+      }, 220);
+    }
+
+    document.getElementById("chatbotForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const input = document.getElementById("chatbotInput");
+      const text = (input.value || "").trim();
+      if (!text) return;
+      input.value = "";
+      sendQuickChat(text);
+    });
+
+    loadDraft();
+
+  </script>
+</body>
+</html>

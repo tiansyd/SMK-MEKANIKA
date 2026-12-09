@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Portal Admin, Staf &amp; CMS Website SMK MEKANIKA 2025/2026</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+    }
+    html { scrollbar-width: auto; scrollbar-color: #94a3b8 #eef0ff; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #eef0ff; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    if (typeof tailwind !== "undefined") {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-lowest": "#ffffff",
+              "outline": "#757684",
+              "secondary-fixed": "#ffdbce",
+              "surface": "#faf8ff",
+              "primary-container": "#1e40af",
+              "error-container": "#ffdad6",
+              "inverse-surface": "#283044",
+              "on-surface": "#131b2e",
+              "on-surface-variant": "#444653",
+              "secondary-container": "#fd651e",
+              "surface-container": "#eaedff",
+              "secondary": "#a73a00",
+              "primary-fixed": "#dde1ff",
+              "secondary-fixed-dim": "#ffb599",
+              "tertiary-fixed": "#89f5e7",
+              "error": "#ba1a1a",
+              "surface-container-low": "#f2f3ff",
+              "outline-variant": "#c4c5d5",
+              "primary": "#00288e",
+              "on-primary": "#ffffff",
+              "surface-container-high": "#e2e7ff",
+              "on-secondary-fixed-variant": "#7f2b00",
+              "inverse-on-surface": "#eef0ff",
+              "tertiary": "#003c36"
+            },
+            fontFamily: {
+              "sans": ["Plus Jakarta Sans", "sans-serif"],
+              "mono": ["JetBrains Mono", "monospace"]
+            }
+          }
+        }
+      };
+    }
+  </script>
+</head>
+<body class="bg-surface font-sans text-on-surface antialiased min-h-screen">
+
+  <!-- LOGIN VIEW -->
+  <section class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-surface via-surface-container-low to-surface-container-high" id="loginView">
+    <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl shadow-xl border border-outline-variant/40 p-6 sm:p-8 flex flex-col gap-6">
+      <div class="flex flex-col items-center text-center gap-2">
+        <img alt="Logo SMK MEKANIKA" class="h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVcL5yeSfilva2HLJTGVIBFbs8uj_bSXdmQDYcQPvpquX9FHsk2e4Pbqkk_d9HezwvPXxSKYJy_2vkzFIt3I53KJE8XYYdX-EWBgYVkSiDTitYyuZTEiPjYutt-mR0-CG0cQwvKCBm2ru3w-pK9dds5f-bSJlJHCsj9eZeFQIgxOWskXdtY_iuFwQGYrH6RDcwbWxTD28hm1wDtPzafDZ5tbOXGf4oCl3kf9SYLXbf" />
+        <span class="px-2.5 py-0.5 rounded bg-primary text-on-primary font-mono text-xs font-bold">CMS PORTAL v2.4 &amp; SPMB</span>
+        <h1 class="text-2xl font-bold text-primary tracking-tight">Masuk Panel SMK MEKANIKA</h1>
+        <p class="text-sm text-on-surface-variant">Kelola Konten Website, Blog &amp; Data Pendaftar SPMB</p>
+      </div>
+
+      <div class="hidden p-3 rounded-lg bg-error-container text-error text-sm font-medium flex items-center gap-2" id="loginError">
+        <span class="material-symbols-outlined text-lg">error</span>
+        <span id="loginErrorText">Username atau password salah.</span>
+      </div>
+
+      <form class="flex flex-col gap-4" id="loginForm">
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-semibold text-on-surface" for="loginUsername">Username</label>
+          <div class="relative">
+            <input autocomplete="username" class="w-full h-11 pl-10 pr-4 rounded-lg bg-surface border border-outline-variant/50 text-sm focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none" id="loginUsername" placeholder="Masukkan username" required="" type="text" />
+            <span class="material-symbols-outlined text-outline text-lg absolute left-3 top-3">person</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-semibold text-on-surface" for="loginPassword">Password</label>
+          <div class="relative">
+            <input autocomplete="current-password" class="w-full h-11 pl-10 pr-11 rounded-lg bg-surface border border-outline-variant/50 text-sm focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none" id="loginPassword" placeholder="Masukkan password" required="" type="password" />
+            <span class="material-symbols-outlined text-outline text-lg absolute left-3 top-3">lock</span>
+            <button aria-label="Tampilkan Password" class="absolute right-3 top-2.5 text-outline hover:text-primary" onclick="togglePasswordVisibility()" type="button">
+              <span class="material-symbols-outlined text-lg" id="pwdEyeIcon">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="w-full h-11 rounded-lg bg-primary text-on-primary font-semibold text-sm hover:bg-primary-container transition-colors flex items-center justify-center gap-2 shadow-sm disabled:opacity-60" id="loginBtn" type="submit">
+          <span class="material-symbols-outlined text-lg">login</span>
+          <span id="loginBtnText">Masuk ke Dashboard</span>
+        </button>
+      </form>
+
+      <div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/30 text-xs text-on-surface-variant flex flex-col gap-1.5">
+        <div class="font-bold text-primary uppercase font-mono">Level Akses Akun (Tab Users):</div>
+        <div class="flex justify-between">
+          <span><strong>Admin</strong> (Full CMS, Blog &amp; Verifikasi SPMB):</span>
+          <code class="font-mono text-primary font-bold">admin / admin123</code>
+        </div>
+        <div class="flex justify-between">
+          <span><strong>Staf</strong> (Hanya View &amp; Tarik Data CSV):</span>
+          <code class="font-mono text-primary font-bold">staf / staf123</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD SHELL -->
+  <div class="hidden min-h-screen flex-col lg:flex-row" id="dashboardView">
+    <!-- SIDEBAR LENGKAP SESUAI IMAGE_0729A3 -->
+    <aside class="w-full lg:w-64 bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant/40 flex flex-col justify-between shrink-0">
+      <div>
+        <div class="p-5 border-b border-outline-variant/30 flex items-center gap-3">
+          <img alt="Logo SMK MEKANIKA" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVcL5yeSfilva2HLJTGVIBFbs8uj_bSXdmQDYcQPvpquX9FHsk2e4Pbqkk_d9HezwvPXxSKYJy_2vkzFIt3I53KJE8XYYdX-EWBgYVkSiDTitYyuZTEiPjYutt-mR0-CG0cQwvKCBm2ru3w-pK9dds5f-bSJlJHCsj9eZeFQIgxOWskXdtY_iuFwQGYrH6RDcwbWxTD28hm1wDtPzafDZ5tbOXGf4oCl3kf9SYLXbf" />
+          <div>
+            <div class="font-extrabold text-primary text-sm leading-tight">SMK MEKANIKA</div>
+            <div class="font-mono text-[10px] text-on-surface-variant">CMS PORTAL v2.4</div>
+          </div>
+        </div>
+
+        <div class="p-3 flex flex-col gap-1">
+          <div class="px-3 py-1.5 font-mono text-[10px] font-bold uppercase text-outline">Manajemen Konten</div>
+
+          <button class="sidebar-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-2.5 bg-surface-container text-primary" data-panel="overviewPanel" onclick="switchPanel('overviewPanel', this)" type="button">
+            <span class="material-symbols-outlined text-lg">grid_view</span>
+            <span>Ringkasan CMS</span>
+          </button>
+
+          <button class="sidebar-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-2.5 text-on-surface-variant hover:bg-surface-container-low" data-panel="heroPanel" onclick="switchPanel('heroPanel', this)" type="button">
+            <span class="material-symbols-outlined text-lg">home</span>
+            <span>Halaman Beranda</span>
+          </button>
+
+          <button class="sidebar-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-2.5 text-on-surface-variant hover:bg-surface-container-low" data-panel="profilPanel" onclick="switchPanel('profilPanel', this)" type="button">
+            <span class="material-symbols-outlined text-lg">account_balance</span>
+            <span>Profil &amp; Visi Misi</span>
+          </button>
+
+          <button class="sidebar-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-2.5 text-on-surface-variant hover:bg-surface-container-low" data-panel="majorsPanel" onclick="switchPanel('majorsPanel', this)" type="button">
+            <span class="material-symbols-outlined text-lg">engineering</span>
+            <span>Program Keahlian</span>
+          </button>
+
+          <button class="sidebar-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-2.5 text-on-surface-variant hover:bg-surface-container-low" data-panel="galeriPanel" onclick="switchPanel('galeriPanel', this)" type="button">
+            <span class="material-symbols-outlined text-lg">photo_library</span>
+            <span>Galeri &amp; Dokumentasi</span>
+          </button>
+
+          <button class="sidebar-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold flex items-center justify-between text-on-surface-variant hover:bg-surface-container-low" data-panel="blogPanel" onclick="switchPanel('blogPanel', this)" type="button">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-lg">article</span>
+              <span>Berita &amp; Blog</span>
+            </span>
+            <span class="px-1.5 py-0.5 rounded bg-primary text-on-primary font-mono text-[10px] font-bold" id="sidebarBlogCount">3</span>
+          </button>
+
+          <div class="px-3 pt-3 pb-1 font-mono text-[10px] font-bold uppercase text-outline">Sistem &amp; Tampilan</div>
+
+          <button class="sidebar-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-2.5 text-on-surface-variant hover:bg-surface-container-low" data-panel="settingsPanel" onclick="switchPanel('settingsPanel', this)" type="button">
+            <span class="material-symbols-outlined text-lg">tune</span>
+            <span>Pengaturan Navbar &amp; Footer</span>
+          </button>
+
+          <div class="px-3 pt-3 pb-1 font-mono text-[10px] font-bold uppercase text-outline">Penerimaan Siswa</div>
+
+          <button class="sidebar-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold flex items-center justify-between text-on-surface-variant hover:bg-surface-container-low" data-panel="spmbPanel" onclick="switchPanel('spmbPanel', this)" type="button">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-lg">groups</span>
+              <span>Data Pendaftar SPMB</span>
+            </span>
+            <span class="px-1.5 py-0.5 rounded bg-secondary-container text-on-primary font-mono text-[10px] font-bold" id="sidebarSpmbCount">0</span>
+          </button>
+
+          <div class="admin-only-block">
+            <div class="px-3 pt-3 pb-1 font-mono text-[10px] font-bold uppercase text-outline">Akses &amp; User</div>
+            <button class="sidebar-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-2.5 text-on-surface-variant hover:bg-surface-container-low" data-panel="usersPanel" onclick="switchPanel('usersPanel', this)" type="button">
+              <span class="material-symbols-outlined text-lg">manage_accounts</span>
+              <span>Manajemen User CMS</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-outline-variant/30 hidden lg:flex items-center justify-between text-[11px] font-mono">
+        <span class="flex items-center gap-1.5 text-tertiary font-bold">
+          <span class="w-2 h-2 rounded-full bg-tertiary-fixed inline-block"></span>
+          SERVER: ONLINE
+        </span>
+        <span class="text-on-surface-variant">AKREDITASI A</span>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Topbar -->
+      <header class="sticky top-0 z-30 bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant/40 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded font-mono text-[11px] font-bold uppercase" id="roleBadge">ADMIN</span>
+          <span class="text-xs sm:text-sm text-on-surface-variant font-medium" id="userGreeting">Humas &amp; IT SMK Mekanika</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button class="px-3 py-2 rounded-lg border border-outline-variant/60 text-xs font-semibold text-primary hover:bg-surface-container-low flex items-center gap-1.5" onclick="openPublicSite()" type="button">
+            <span class="material-symbols-outlined text-base">open_in_new</span>
+            <span class="hidden sm:inline">Lihat Website</span>
+          </button>
+          <button class="px-3 py-2 rounded-lg bg-surface-container text-primary text-xs font-semibold hover:bg-surface-container-high flex items-center gap-1.5" onclick="refreshAllData()" type="button">
+            <span class="material-symbols-outlined text-base">refresh</span>
+            <span class="hidden sm:inline">Muat Ulang</span>
+          </button>
+          <button class="px-3.5 py-2 rounded-lg bg-secondary-container text-on-primary text-xs font-bold hover:bg-secondary flex items-center gap-1.5 shadow-sm disabled:opacity-50" id="globalPublishBtn" onclick="publishCmsToServer()" type="button">
+            <span class="material-symbols-outlined text-base">cloud_upload</span>
+            <span id="globalPublishText">Publikasikan</span>
+          </button>
+          <button class="px-3 py-2 rounded-lg border border-outline-variant/60 text-on-surface text-xs font-semibold hover:bg-error-container hover:text-error flex items-center gap-1.5" onclick="logout()" type="button">
+            <span class="material-symbols-outlined text-base">logout</span>
+            <span>Keluar</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Role Notice for Staf -->
+      <div class="hidden mx-4 sm:mx-6 mt-4 p-3.5 rounded-xl bg-surface-container border border-primary/20 text-sm text-primary flex items-center gap-2.5" id="staffNotice">
+        <span class="material-symbols-outlined text-xl">visibility</span>
+        <span>Anda masuk dengan level akses <strong>Staf</strong>. Anda dapat <strong>mengedit, menambah, dan mempublikasikan konten CMS Website</strong>, serta melihat &amp; menarik data pendaftar (CSV). Verifikasi/edit data siswa baru dan Manajemen User khusus untuk <strong>Admin</strong>.</span>
+      </div>
+
+      <!-- 1. RINGKASAN CMS -->
+      <section class="p-4 sm:p-6 flex flex-col gap-5" id="overviewPanel">
+        <div class="bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/30 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-surface-container font-mono text-[11px] font-bold text-primary uppercase">CMS-PORTAL / OVERVIEW</span>
+            <h1 class="text-2xl font-extrabold text-on-surface tracking-tight mt-1">Ringkasan CMS Website SMK MEKANIKA</h1>
+          </div>
+          <span class="text-xs font-mono text-on-surface-variant" id="cmsLastSavedLabel">Status: Terpublikasi</span>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 shadow-sm">
+            <span class="text-xs font-mono uppercase text-on-surface-variant">Program Keahlian</span>
+            <div class="text-3xl font-extrabold text-primary mt-1" id="ovMajorsCount">5</div>
+            <div class="text-xs text-on-surface-variant mt-0.5">TKR, TSM, DKV, AKL, AKC</div>
+          </div>
+          <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 shadow-sm">
+            <span class="text-xs font-mono uppercase text-on-surface-variant">Artikel Berita &amp; Blog</span>
+            <div class="text-3xl font-extrabold text-secondary-container mt-1" id="ovBlogCount">3</div>
+            <div class="text-xs text-on-surface-variant mt-0.5">Terbit &amp; Draf Redaksi</div>
+          </div>
+          <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 shadow-sm">
+            <span class="text-xs font-mono uppercase text-on-surface-variant">Galeri &amp; Lab</span>
+            <div class="text-3xl font-extrabold text-tertiary mt-1" id="ovGalleryCount">3</div>
+            <div class="text-xs text-on-surface-variant mt-0.5">Dokumentasi Fasilitas</div>
+          </div>
+          <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 shadow-sm">
+            <span class="text-xs font-mono uppercase text-on-surface-variant">Pendaftar SPMB</span>
+            <div class="text-3xl font-extrabold text-primary mt-1" id="ovSpmbCount">0</div>
+            <div class="text-xs text-on-surface-variant mt-0.5">Tersimpan di Google Sheets</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/30 shadow-sm text-left hover:border-primary/50 transition-colors" onclick="jumpToMenu('majorsPanel')" type="button">
+            <div class="font-bold text-primary mb-1">Kelola 5 Program Keahlian</div>
+            <p class="text-xs text-on-surface-variant">Atur kuota jurusan, deskripsi kurikulum, dan prospek karier.</p>
+          </button>
+          <button class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/30 shadow-sm text-left hover:border-primary/50 transition-colors" onclick="jumpToMenu('blogPanel')" type="button">
+            <div class="font-bold text-primary mb-1">Tulis Berita &amp; Artikel Blog</div>
+            <p class="text-xs text-on-surface-variant">Publikasikan berita prestasi siswa, agenda sekolah, dan pengumuman SPMB.</p>
+          </button>
+          <button class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/30 shadow-sm text-left hover:border-primary/50 transition-colors" onclick="jumpToMenu('spmbPanel')" type="button">
+            <div class="font-bold text-primary mb-1">Verifikasi &amp; Tarik Data SPMB</div>
+            <p class="text-xs text-on-surface-variant">Periksa berkas calon siswa, ubah status seleksi, atau unduh CSV.</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. HALAMAN BERANDA -->
+      <section class="hidden p-4 sm:p-6 flex flex-col gap-5" id="heroPanel">
+        <div class="bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/30 shadow-sm">
+          <span class="px-2 py-0.5 rounded bg-surface-container font-mono text-[11px] font-bold text-primary uppercase">/beranda</span>
+          <h1 class="text-2xl font-extrabold text-on-surface mt-1">Pengaturan Halaman Beranda (Hero &amp; Statistik)</h1>
+        </div>
+        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/30 shadow-sm flex flex-col gap-4 max-w-4xl">
+          <div class="flex flex-col gap-1">
+            <label class="text-sm font-semibold">Badge Gelombang Hero</label>
+            <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 text-sm" id="cmsHeroBadge" type="text" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-sm font-semibold">Judul Utama Hero</label>
+            <textarea class="cms-editable p-3 rounded-lg bg-surface border border-outline-variant/50 text-sm" id="cmsHeroTitle" rows="2"></textarea>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-sm font-semibold">Subjudul / Deskripsi Hero</label>
+            <textarea class="cms-editable p-3 rounded-lg bg-surface border border-outline-variant/50 text-sm" id="cmsHeroSubtitle" rows="3"></textarea>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2" id="cmsStatsInputs"></div>
+        </div>
+      </section>
+
+      <!-- 3. PROFIL & VISI MISI -->
+      <section class="hidden p-4 sm:p-6 flex flex-col gap-5" id="profilPanel">
+        <div class="bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/30 shadow-sm">
+          <span class="px-2 py-0.5 rounded bg-surface-container font-mono text-[11px] font-bold text-primary uppercase">/profil-visi-misi</span>
+          <h1 class="text-2xl font-extrabold text-on-surface mt-1">Profil Institusi, Visi &amp; Misi Sekolah</h1>
+        </div>
+        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/30 shadow-sm flex flex-col gap-4 max-w-4xl">
+          <div class="flex flex-col gap-1">
+            <label class="text-sm font-semibold">Visi SMK MEKANIKA</label>
+            <textarea class="cms-editable p-3 rounded-lg bg-surface border border-outline-variant/50 text-sm" id="cmsVisiInput" rows="3"></textarea>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-sm font-semibold">Misi Utama (1 baris = 1 poin)</label>
+            <textarea class="cms-editable p-3 rounded-lg bg-surface border border-outline-variant/50 text-sm" id="cmsMisiInput" rows="4"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PROGRAM KEAHLIAN -->
+      <section class="hidden p-4 sm:p-6 flex flex-col gap-5" id="majorsPanel">
+        <div class="bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/30 shadow-sm">
+          <span class="px-2 py-0.5 rounded bg-surface-container font-mono text-[11px] font-bold text-primary uppercase">/program-keahlian</span>
+          <h1 class="text-2xl font-extrabold text-on-surface mt-1">Manajemen Program Keahlian (5 Jurusan)</h1>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 flex flex-col gap-3" id="cmsMajorsList"></div>
+
+          <div class="lg:col-span-5 bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/40 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-surface-container pb-3">
+              <div>
+                <span class="font-mono text-[11px] font-bold text-primary uppercase">Editor Cepat</span>
+                <h3 class="font-bold text-base text-on-surface" id="cmsEditorMajorTitle">Pilih Jurusan</h3>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-surface-container font-mono text-xs font-bold text-primary" id="cmsEditorMajorCodeBadge">TKR-01</span>
+            </div>
+
+            <div class="flex flex-col gap-3 text-sm">
+              <div class="flex flex-col gap-1">
+                <label class="font-semibold text-on-surface">Nama Jurusan</label>
+                <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="cmsMajorName" type="text" />
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="flex flex-col gap-1">
+                  <label class="font-semibold text-on-surface">Kode</label>
+                  <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 font-mono outline-none" id="cmsMajorCode" type="text" />
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label class="font-semibold text-on-surface">Total Kuota</label>
+                  <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 font-mono outline-none" id="cmsMajorQuotaTotal" type="number" />
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label class="font-semibold text-on-surface">Sisa Kuota</label>
+                  <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 font-mono outline-none" id="cmsMajorQuotaLeft" type="number" />
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="font-semibold text-on-surface">Deskripsi Singkat Program</label>
+                <textarea class="cms-editable p-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="cmsMajorDesc" rows="3"></textarea>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="font-semibold text-on-surface">Prospek Karier (pisahkan koma)</label>
+                <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="cmsMajorProspects" type="text" />
+              </div>
+            </div>
+
+            <div class="flex gap-2 pt-2 border-t border-surface-container cms-edit-block">
+              <button class="flex-1 py-2.5 px-4 rounded-lg bg-primary text-on-primary font-semibold text-sm hover:bg-primary-container" onclick="applyMajorEditorChanges()" type="button">Terapkan &amp; Publikasikan</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. GALERI & DOKUMENTASI -->
+      <section class="hidden p-4 sm:p-6 flex flex-col gap-5" id="galeriPanel">
+        <div class="bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/30 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-surface-container font-mono text-[11px] font-bold text-primary uppercase">/galeri-dokumentasi</span>
+            <h1 class="text-2xl font-extrabold text-on-surface mt-1">Galeri &amp; Dokumentasi Praktik</h1>
+            <p class="text-xs text-on-surface-variant mt-0.5">Tambahkan, unggah foto baru, atau edit keterangan foto dokumentasi praktik.</p>
+          </div>
+          <div class="flex items-center gap-2 cms-edit-block">
+            <button class="px-4 py-2.5 rounded-lg bg-primary text-on-primary text-sm font-semibold hover:bg-primary-container flex items-center gap-1.5 shadow-sm" onclick="addGallerySlot()" type="button">
+              <span class="material-symbols-outlined text-base">add_photo_alternate</span>
+              <span>+ Tambah Foto Dokumentasi</span>
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="cmsGalleryGrid"></div>
+      </section>
+
+      <!-- 6. BERITA & BLOG (SESUAI IMAGE_0729A3) -->
+      <section class="hidden p-4 sm:p-6 flex flex-col gap-5" id="blogPanel">
+        <div class="bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/30 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-surface-container font-mono text-[11px] font-bold text-primary uppercase">MODUL REDAKSI &nbsp; /berita-blog</span>
+            <h1 class="text-2xl font-extrabold text-on-surface mt-1">Manajemen &amp; Buat Artikel Blog</h1>
+          </div>
+          <div class="flex items-center gap-2 cms-edit-block">
+            <button class="px-4 py-2 rounded-lg border border-outline-variant/60 text-sm font-semibold text-on-surface hover:bg-surface-container-low" onclick="resetBlogEditor()" type="button">+ Artikel Baru</button>
+          </div>
+        </div>
+
+        <!-- 3 KPI Cards Blog -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 shadow-sm flex items-center justify-between">
+            <div>
+              <span class="text-xs font-mono uppercase text-on-surface-variant">Total Artikel</span>
+              <div class="text-3xl font-extrabold text-on-surface mt-1" id="blogTotalCount">0</div>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-surface-container text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined">article</span>
+            </div>
+          </div>
+          <div class="bg-surface-container-lowest p-4 rounded-xl border-b-4 border-tertiary-fixed shadow-sm flex items-center justify-between">
+            <div>
+              <span class="text-xs font-mono uppercase text-on-surface-variant">Terpublikasi</span>
+              <div class="text-3xl font-extrabold text-tertiary mt-1" id="blogPublishedCount">0</div>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-tertiary-fixed/40 text-tertiary flex items-center justify-center">
+              <span class="material-symbols-outlined">check_circle</span>
+            </div>
+          </div>
+          <div class="bg-surface-container-lowest p-4 rounded-xl border-b-4 border-secondary-container shadow-sm flex items-center justify-between">
+            <div>
+              <span class="text-xs font-mono uppercase text-on-surface-variant">Draf</span>
+              <div class="text-3xl font-extrabold text-secondary mt-1" id="blogDraftCount">0</div>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-secondary-fixed text-secondary flex items-center justify-center">
+              <span class="material-symbols-outlined">edit_note</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editor + Daftar Artikel Terbaru -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/30 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-surface-container pb-3">
+              <div class="flex items-center gap-2 font-bold text-on-surface">
+                <span class="material-symbols-outlined text-primary">edit_square</span>
+                <span>Editor Artikel Blog</span>
+              </div>
+              <span class="font-mono text-xs text-on-surface-variant" id="blogEditorStatus">STATUS: SIAP MENULIS</span>
+            </div>
+
+            <input id="blogEditId" type="hidden" />
+            <div class="flex flex-col gap-3 text-sm">
+              <div class="flex flex-col gap-1">
+                <label class="font-semibold">Judul Artikel <span class="text-secondary">*</span></label>
+                <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="blogTitleInput" oninput="autoFillSlug()" placeholder="Contoh: Tim Robotik SMK Mekanika Raih Juara 1 LKS Tingkat Provinsi" type="text" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="flex flex-col gap-1">
+                  <label class="font-semibold">Slug URL Otomatis</label>
+                  <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 font-mono text-xs outline-none" id="blogSlugInput" placeholder="tim-robotik-juara-lks" type="text" />
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label class="font-semibold">Kategori</label>
+                  <select class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="blogCategoryInput">
+                    <option value="PRESTASI SISWA">PRESTASI SISWA</option>
+                    <option value="INFO SPMB">INFO SPMB</option>
+                    <option value="KERJASAMA INDUSTRI">KERJASAMA INDUSTRI</option>
+                    <option value="KEGIATAN SEKOLAH">KEGIATAN SEKOLAH</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="flex flex-col gap-1">
+                  <label class="font-semibold">Tanggal Terbit</label>
+                  <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="blogDateInput" type="date" />
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label class="font-semibold">Status Publikasi</label>
+                  <select class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="blogStatusInput">
+                    <option value="TERBIT">TERBIT (Tampil di Website)</option>
+                    <option value="DRAF">DRAF (Disimpan Sementara)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="font-semibold">Isi Ringkas Artikel</label>
+                <textarea class="cms-editable p-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="blogContentInput" placeholder="Tulis ringkasan atau isi berita di sini..." rows="4"></textarea>
+              </div>
+            </div>
+
+            <div class="flex gap-2 pt-2 border-t border-surface-container cms-edit-block">
+              <button class="px-4 py-2.5 rounded-lg border border-outline-variant/60 text-sm font-semibold text-on-surface hover:bg-surface-container-low" onclick="saveBlogArticle('DRAF')" type="button">Simpan Draf</button>
+              <button class="flex-1 py-2.5 px-4 rounded-lg bg-primary text-on-primary text-sm font-bold hover:bg-primary-container" onclick="saveBlogArticle('TERBIT')" type="button">Simpan &amp; Terbitkan Artikel</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/30 shadow-sm flex flex-col gap-3">
+            <div class="flex items-center justify-between border-b border-surface-container pb-3">
+              <div class="flex items-center gap-2 font-bold text-on-surface">
+                <span class="material-symbols-outlined text-primary">history</span>
+                <span>Daftar Artikel Terbaru</span>
+              </div>
+              <span class="font-mono text-xs text-on-surface-variant" id="blogListCountLabel">0 ARTIKEL</span>
+            </div>
+            <div class="flex flex-col gap-2.5" id="blogArticlesList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. PENGATURAN NAVBAR & FOOTER -->
+      <section class="hidden p-4 sm:p-6 flex flex-col gap-5" id="settingsPanel">
+        <div class="bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/30 shadow-sm">
+          <span class="px-2 py-0.5 rounded bg-surface-container font-mono text-[11px] font-bold text-primary uppercase">/pengaturan-navbar-footer</span>
+          <h1 class="text-2xl font-extrabold text-on-surface mt-1">Pengaturan Navbar &amp; Footer Website</h1>
+        </div>
+        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/30 shadow-sm flex flex-col gap-4 max-w-4xl">
+          <div class="flex flex-col gap-1">
+            <label class="text-sm font-semibold">Nama Sekolah di Navbar</label>
+            <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 text-sm" id="cmsSiteNameInput" type="text" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-sm font-semibold">Alamat Kampus (Footer)</label>
+            <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 text-sm" id="cmsFooterAddress" type="text" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-sm font-semibold">Telepon / WhatsApp (Footer)</label>
+            <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 text-sm" id="cmsFooterContact" type="text" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. DATA PENDAFTAR SPMB -->
+      <section class="hidden p-4 sm:p-6 flex flex-col gap-5" id="spmbPanel">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="text-2xl font-extrabold text-primary tracking-tight">Data Pendaftar SPMB 2025/2026</h1>
+            <p class="text-sm text-on-surface-variant">Verifikasi berkas calon siswa, ubah data, atau tarik data ke CSV.</p>
+          </div>
+          <button class="px-4 py-2.5 rounded-lg bg-tertiary text-on-primary text-sm font-semibold hover:opacity-90 flex items-center gap-2 shadow-sm w-fit" onclick="exportToCSV()" type="button">
+            <span class="material-symbols-outlined text-base">download</span>
+            <span>Tarik Data (CSV)</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 shadow-sm">
+            <span class="text-xs font-mono uppercase text-on-surface-variant">Total Pendaftar</span>
+            <div class="text-2xl font-extrabold text-primary mt-1" id="statTotal">0</div>
+          </div>
+          <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 shadow-sm">
+            <span class="text-xs font-mono uppercase text-on-surface-variant">Menunggu Verifikasi</span>
+            <div class="text-2xl font-extrabold text-secondary-container mt-1" id="statPending">0</div>
+          </div>
+          <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 shadow-sm">
+            <span class="text-xs font-mono uppercase text-on-surface-variant">Terverifikasi / Lulus</span>
+            <div class="text-2xl font-extrabold text-tertiary mt-1" id="statVerified">0</div>
+          </div>
+          <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 shadow-sm">
+            <span class="text-xs font-mono uppercase text-on-surface-variant">Tidak Lolos</span>
+            <div class="text-2xl font-extrabold text-error mt-1" id="statRejected">0</div>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-5 relative">
+            <input class="w-full h-10 pl-9 pr-3 rounded-lg bg-surface border border-outline-variant/40 text-sm outline-none" id="searchInput" oninput="applyFilters()" placeholder="Cari Nama, NISN, Kode Registrasi, atau Sekolah..." type="text" />
+            <span class="material-symbols-outlined text-outline text-lg absolute left-2.5 top-2.5">search</span>
+          </div>
+          <div class="md:col-span-4">
+            <select class="w-full h-10 px-3 rounded-lg bg-surface border border-outline-variant/40 text-sm outline-none" id="filterMajor" onchange="applyFilters()">
+              <option value="">Semua Jurusan Pilihan 1</option>
+              <option value="Teknik Kendaraan Ringan (TKR)">Teknik Kendaraan Ringan (TKR)</option>
+              <option value="Teknik Sepeda Motor (TSM)">Teknik Sepeda Motor (TSM)</option>
+              <option value="Desain Komunikasi Visual (DKV)">Desain Komunikasi Visual (DKV)</option>
+              <option value="Akuntansi dan Keuangan Lembaga (AKL)">Akuntansi dan Keuangan Lembaga (AKL)</option>
+              <option value="Asisten Keperawatan dan Caregiver (AKC)">Asisten Keperawatan dan Caregiver (AKC)</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <select class="w-full h-10 px-3 rounded-lg bg-surface border border-outline-variant/40 text-sm outline-none" id="filterStatus" onchange="applyFilters()">
+              <option value="">Semua Status</option>
+              <option value="Menunggu Verifikasi &amp; Uji Diagnostik">Menunggu Verifikasi</option>
+              <option value="Terverifikasi - Siap Ujian">Terverifikasi - Siap Ujian</option>
+              <option value="Lulus Seleksi">Lulus Seleksi</option>
+              <option value="Cadangan">Cadangan</option>
+              <option value="Tidak Lolos">Tidak Lolos</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant/40 text-xs font-mono uppercase text-on-surface-variant">
+                  <th class="py-3 px-4">Kode</th>
+                  <th class="py-3 px-4">Calon Siswa &amp; NISN</th>
+                  <th class="py-3 px-4">Asal Sekolah</th>
+                  <th class="py-3 px-4">Pilihan Jurusan</th>
+                  <th class="py-3 px-4">Status Seleksi</th>
+                  <th class="py-3 px-4 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant/20 text-sm" id="applicantsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. MANAJEMEN USER CMS (KHUSUS ADMIN) -->
+      <section class="hidden p-4 sm:p-6 flex flex-col gap-5" id="usersPanel">
+        <div>
+          <span class="font-mono text-xs font-bold text-primary uppercase">ADMIN / MANAJEMEN AKSES</span>
+          <h1 class="text-2xl font-extrabold text-primary tracking-tight">Manajemen User CMS &amp; SPMB</h1>
+          <p class="text-sm text-on-surface-variant">Tambahkan akun Admin atau Staf beserta level aksesnya langsung ke tab Users Google Sheets.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <form class="lg:col-span-5 bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/40 shadow-sm flex flex-col gap-3.5 text-sm" id="addUserForm">
+            <h2 class="font-bold text-base text-primary border-b border-surface-container pb-2">Tambah User Baru</h2>
+            <div class="flex flex-col gap-1">
+              <label class="font-semibold">Nama Lengkap</label>
+              <input class="h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none focus:ring-2 focus:ring-primary/20" id="newUserFullName" placeholder="Contoh: Budi Santoso" required="" type="text" />
+            </div>
+            <div class="flex flex-col gap-1">
+              <label class="font-semibold">Username Login</label>
+              <input class="h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 font-mono outline-none focus:ring-2 focus:ring-primary/20" id="newUserUsername" placeholder="Contoh: staf_humas" required="" type="text" />
+            </div>
+            <div class="flex flex-col gap-1">
+              <label class="font-semibold">Password</label>
+              <input class="h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none focus:ring-2 focus:ring-primary/20" id="newUserPassword" placeholder="Minimal 6 karakter" required="" type="password" />
+            </div>
+            <div class="flex flex-col gap-1">
+              <label class="font-semibold">Level Akses</label>
+              <select class="h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none focus:ring-2 focus:ring-primary/20 font-semibold text-primary" id="newUserRole">
+                <option value="staf">Staf (Edit/Tambah CMS + View/Tarik Data SPMB)</option>
+                <option value="admin">Admin (Full Akses + Verifikasi Siswa + Kelola User)</option>
+              </select>
+            </div>
+            <button class="h-10 rounded-lg bg-primary text-on-primary font-semibold hover:bg-primary-container flex items-center justify-center gap-1.5 disabled:opacity-60" id="addUserBtn" type="submit">
+              <span class="material-symbols-outlined text-base">person_add</span>
+              <span id="addUserBtnText">Tambah User</span>
+            </button>
+          </form>
+
+          <div class="lg:col-span-7 bg-surface-container-lowest rounded-2xl border border-outline-variant/40 shadow-sm overflow-hidden">
+            <div class="p-4 border-b border-surface-container flex items-center justify-between">
+              <h2 class="font-bold text-base text-primary">Daftar User Terdaftar</h2>
+              <button class="text-xs font-semibold text-primary hover:underline flex items-center gap-1" onclick="fetchUsers()" type="button">
+                <span class="material-symbols-outlined text-sm">refresh</span>
+                <span>Segarkan</span>
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-surface-container-low border-b border-outline-variant/40 text-xs font-mono uppercase text-on-surface-variant">
+                    <th class="py-2.5 px-4">Username</th>
+                    <th class="py-2.5 px-4">Nama Lengkap</th>
+                    <th class="py-2.5 px-4">Level</th>
+                    <th class="py-2.5 px-4 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant/20" id="usersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL PENDAFTAR -->
+  <div class="fixed inset-0 z-50 bg-inverse-surface/60 backdrop-blur-sm hidden items-center justify-center p-4" id="detailModal">
+    <div class="bg-surface-container-lowest max-w-2xl w-full rounded-2xl p-6 shadow-2xl flex flex-col gap-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-surface-container pb-3">
+        <div>
+          <span class="font-mono text-xs text-primary font-bold" id="detailRegCode">MEK-2025-0001</span>
+          <h2 class="text-xl font-bold text-primary" id="detailName">Detail Calon Siswa</h2>
+        </div>
+        <button class="w-8 h-8 rounded-lg bg-surface-container text-on-surface-variant hover:text-primary flex items-center justify-center" onclick="closeModal('detailModal')" type="button">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm" id="detailBody"></div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-surface-container">
+        <button class="px-4 py-2 rounded-lg bg-surface-container text-primary font-semibold text-sm hover:bg-surface-container-high" onclick="closeModal('detailModal')" type="button">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL VERIFIKASI & EDIT (KHUSUS ADMIN) -->
+  <div class="fixed inset-0 z-50 bg-inverse-surface/60 backdrop-blur-sm hidden items-center justify-center p-4" id="editModal">
+    <div class="bg-surface-container-lowest max-w-xl w-full rounded-2xl p-6 shadow-2xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-surface-container pb-3">
+        <div>
+          <span class="font-mono text-xs text-secondary font-bold uppercase">Verifikasi &amp; Edit Data</span>
+          <h2 class="text-xl font-bold text-primary" id="editModalTitle">MEK-2025-0001</h2>
+        </div>
+        <button class="w-8 h-8 rounded-lg bg-surface-container text-on-surface-variant hover:text-primary flex items-center justify-center" onclick="closeModal('editModal')" type="button">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <form class="flex flex-col gap-3.5 text-sm" id="editForm">
+        <input id="editRegCode" type="hidden" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1 sm:col-span-2">
+            <label class="font-semibold text-on-surface">Status Verifikasi / Seleksi</label>
+            <select class="h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none font-semibold text-primary" id="editStatus">
+              <option value="Menunggu Verifikasi &amp; Uji Diagnostik">Menunggu Verifikasi &amp; Uji Diagnostik</option>
+              <option value="Terverifikasi - Siap Ujian">Terverifikasi - Siap Ujian</option>
+              <option value="Lulus Seleksi">Lulus Seleksi</option>
+              <option value="Cadangan">Cadangan</option>
+              <option value="Tidak Lolos">Tidak Lolos</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1 sm:col-span-2">
+            <label class="font-semibold text-on-surface">Jadwal Tes</label>
+            <input class="h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="editSchedule" required="" type="text" />
+          </div>
+          <div class="flex flex-col gap-1 sm:col-span-2">
+            <label class="font-semibold text-on-surface">Nama Lengkap Siswa</label>
+            <input class="h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="editNama" required="" type="text" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="font-semibold text-on-surface">NISN</label>
+            <input class="h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 font-mono outline-none" id="editNisn" maxlength="10" required="" type="text" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="font-semibold text-on-surface">NIK Siswa</label>
+            <input class="h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 font-mono outline-none" id="editNik" maxlength="16" type="text" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="font-semibold text-on-surface">No. HP / WA Siswa</label>
+            <input class="h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="editHp" type="text" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="font-semibold text-on-surface">Nama Asal Sekolah</label>
+            <input class="h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="editSekolah" type="text" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="font-semibold text-on-surface">Jurusan Pilihan 1</label>
+            <select class="h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="editJurusan1">
+              <option value="Teknik Kendaraan Ringan (TKR)">Teknik Kendaraan Ringan (TKR)</option>
+              <option value="Teknik Sepeda Motor (TSM)">Teknik Sepeda Motor (TSM)</option>
+              <option value="Desain Komunikasi Visual (DKV)">Desain Komunikasi Visual (DKV)</option>
+              <option value="Akuntansi dan Keuangan Lembaga (AKL)">Akuntansi dan Keuangan Lembaga (AKL)</option>
+              <option value="Asisten Keperawatan dan Caregiver (AKC)">Asisten Keperawatan dan Caregiver (AKC)</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="font-semibold text-on-surface">Jurusan Pilihan 2</label>
+            <select class="h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="editJurusan2">
+              <option value="Teknik Kendaraan Ringan (TKR)">Teknik Kendaraan Ringan (TKR)</option>
+              <option value="Teknik Sepeda Motor (TSM)">Teknik Sepeda Motor (TSM)</option>
+              <option value="Desain Komunikasi Visual (DKV)">Desain Komunikasi Visual (DKV)</option>
+              <option value="Akuntansi dan Keuangan Lembaga (AKL)">Akuntansi dan Keuangan Lembaga (AKL)</option>
+              <option value="Asisten Keperawatan dan Caregiver (AKC)">Asisten Keperawatan dan Caregiver (AKC)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-surface-container">
+          <button class="px-4 py-2 rounded-lg bg-surface-container text-on-surface font-semibold hover:bg-surface-container-high" onclick="closeModal('editModal')" type="button">Batal</button>
+          <button class="px-5 py-2 rounded-lg bg-primary text-on-primary font-semibold hover:bg-primary-container flex items-center gap-1.5 disabled:opacity-60" id="saveEditBtn" type="submit">
+            <span class="material-symbols-outlined text-base">save</span>
+            <span id="saveEditText">Simpan Perubahan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="fixed bottom-6 right-6 z-50 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-lg shadow-xl hidden items-center gap-2 text-sm" id="adminToast">
+    <span class="material-symbols-outlined text-tertiary-fixed text-lg">check_circle</span>
+    <span id="adminToastText">Berhasil.</span>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxl4hVII4tMEKn__WSPn78EJ1xSJOa345ZERrMsFgcK1gKL3cVJ6x2tXcFbzAr9Mu8l/exec";
+    const SESSION_KEY = "spmb_admin_session_v1";
+    const CMS_LOCAL_KEY = "spmb_cms_config_v1";
+    const DEMO_DATA_KEY = "spmb_admin_demo_applicants_v1";
+
+    const DEFAULT_CMS = {
+      siteName: "SMK MEKANIKA",
+      heroBadge: "SPMB GELOMBANG 1 • TAHUN AJARAN 2025/2026",
+      heroTitle: "Sekolah Kejuruan Unggulan Berbasis Industri 4.0, Otomasi Mesin, dan Rekayasa Presisi Terapan.",
+      heroSubtitle: "SMK MEKANIKA mencetak tenaga teknisi profesional yang siap kerja dengan kurikulum Teaching Factory standar industri, sertifikasi kompetensi resmi BNSP, dan kemitraan langsung dengan lebih dari 50 perusahaan nasional maupun multinasional.",
+      stats: [
+        { label: "NPSN RESMI", value: "20219800", sub: "Terdaftar Kemdikbud" },
+        { label: "SERAPAN INDUSTRI", value: "94%", sub: "Lulusan Bekerja/Kuliah" },
+        { label: "MITRA INDUSTRI", value: "50+", sub: "Perusahaan Nasional" },
+        { label: "SERTIFIKASI", value: "BNSP", sub: "LSP Pihak Pertama (LSP-P1)" }
+      ],
+      visi: "\"Menjadi Sekolah Menengah Kejuruan unggul di tingkat nasional dalam menghasilkan lulusan yang berkarakter disiplin, kompeten di bidang teknologi industri 4.0, dan berdaya saing global.\"",
+      misi: [
+        "Menyelenggarakan pendidikan berbasis proyek dan Teaching Factory.",
+        "Memperkuat link and match dengan 50+ perusahaan mitra industri.",
+        "Membentuk karakter teknisi siap kerja dan berintegritas tinggi."
+      ],
+      footerAddress: "Kampus Terpadu: Jl. Raya Presisi Industri No. 42, Kompleks Teknologi Terpadu",
+      footerContact: "Telepon / WhatsApp: (022) 8765-4321 / +62 812-3456-7890",
+      majors: [
+        { code: "TKR-01", name: "Teknik Kendaraan Ringan (TKR)", quotaTotal: 72, quotaLeft: 18, desc: "Mempelajari perawatan, perbaikan sistem mesin bensin/diesel, kelistrikan bodi, sasis, hingga diagnosa kendaraan listrik (EV) dan hybrid modern.", prospects: "Teknisi Dealer Resmi ATPM, Quality Control Otomotif, Service Advisor" },
+        { code: "TSM-02", name: "Teknik Sepeda Motor (TSM)", quotaTotal: 72, quotaLeft: 25, desc: "Fokus pada sistem injeksi elektronik (FI), diagnosa kerusakan sepeda motor berkapasitas mesin besar, dan manajemen bengkel resmi.", prospects: "Mekanik Ahli AHASS/YSS, Teknisi Perakitan Pabrik, Wirausaha Bengkel" },
+        { code: "DKV-03", name: "Desain Komunikasi Visual (DKV)", quotaTotal: 36, quotaLeft: 8, desc: "Menguasai desktop publishing, UI/UX design, videografi komersial, animasi 3D, dan branding digital menggunakan perangkat lunak standar studio.", prospects: "Graphic Designer, UI/UX Designer, Video Editor, Creative Agency Staff" },
+        { code: "AKL-04", name: "Akuntansi & Keuangan Lembaga (AKL)", quotaTotal: 36, quotaLeft: 16, desc: "Pembelajaran akuntansi perusahaan manufaktur, perpajakan digital, sistem ERP keuangan, serta audit internal berbasis komputerisasi.", prospects: "Staf Akuntansi, Tax Officer, Teller Perbankan, Admin Keuangan" },
+        { code: "AKC-05", name: "Asisten Keperawatan & Caregiver (AKC)", quotaTotal: 36, quotaLeft: 12, desc: "Membekali keterampilan keperawatan dasar, pemeriksaan tanda vital, penanganan kegawatdaruratan, serta layanan caregiver profesional standar rumah sakit dan penempatan luar negeri.", prospects: "Asisten Perawat RS/Klinik, Caregiver Profesional Domestik & Internasional" }
+      ],
+      gallery: [
+        { tag: "LAB OTOMOTIF", title: "Bengkel Otomotif Standar Industri", desc: "Dilengkapi hydraulic lift, scanner diagnosa komputerisasi, engine stand EFI, dan peralatan mekanik presisi." },
+        { tag: "LAB KOMPUTER & STUDIO", title: "Lab Komputer CBT & Studio DKV", desc: "Workstation spesifikasi tinggi untuk rendering 3D, desain UI/UX, serta ruang uji kompetensi berbasis komputer." },
+        { tag: "LAB KESEHATAN", title: "Ruang Praktik Keperawatan", desc: "Mini hospital dengan bed pasien elektrik, manekin anatomi klinis, alat cek tanda vital digital, dan simulasi caregiver." }
+      ],
+      articles: [
+        { id: "art-1", title: "Tim Robotik SMK Mekanika Raih Juara 1 LKS Provinsi", slug: "tim-robotik-smk-mekanika-raih-juara-1-lks-provinsi", category: "PRESTASI SISWA", date: "2025-05-12", status: "TERBIT", content: "Tim robotik otomasi SMK MEKANIKA berhasil meraih peringkat pertama Lomba Kompetensi Siswa (LKS) tingkat provinsi Jawa Barat." },
+        { id: "art-2", title: "Pembukaan SPMB Gelombang 1 Early Bird Tahun Ajaran 2025/2026", slug: "pembukaan-spmb-gelombang-1-2025-2026", category: "INFO SPMB", date: "2025-05-05", status: "TERBIT", content: "Pendaftaran gelombang 1 dibuka dengan potongan biaya pengembangan sebesar 30% bagi pendaftar awal." },
+        { id: "art-3", title: "Kunjungan Industri & Penandatanganan MoU Astra Daihatsu", slug: "kunjungan-industri-mou-astra-daihatsu", category: "KERJASAMA INDUSTRI", date: "2025-04-28", status: "DRAF", content: "Program magang guru dan penyaluran lulusan TKR ke jaringan bengkel resmi nasional." }
+      ]
+    };
+
+    let currentSession = null;
+    let allApplicants = [];
+    let filteredApplicants = [];
+    let cmsState = JSON.parse(JSON.stringify(DEFAULT_CMS));
+    let selectedMajorIdx = 0;
+
+    function showToast(msg) {
+      const toast = document.getElementById("adminToast");
+      document.getElementById("adminToastText").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function togglePasswordVisibility() {
+      const pwd = document.getElementById("loginPassword");
+      const icon = document.getElementById("pwdEyeIcon");
+      if (pwd.type === "password") {
+        pwd.type = "text"; icon.textContent = "visibility_off";
+      } else {
+        pwd.type = "password"; icon.textContent = "visibility";
+      }
+    }
+
+    function openPublicSite() {
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        window.open("../", "_blank");
+      } else {
+        showToast("Di hosting Anda, tombol ini membuka Halaman Utama (/).");
+      }
+    }
+
+    function isLiveMode() {
+      return Boolean(APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith("https://"));
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById("loginUsername").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+      const errBox = document.getElementById("loginError");
+      const errText = document.getElementById("loginErrorText");
+      const btn = document.getElementById("loginBtn");
+      const btnText = document.getElementById("loginBtnText");
+
+      errBox.classList.add("hidden");
+      btn.disabled = true;
+      btnText.textContent = "Memverifikasi...";
+
+      try {
+        if (isLiveMode()) {
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "login", username, password })
+          });
+          const data = await res.json();
+          if (data.status !== "success") throw new Error(data.message || "Username atau password salah.");
+          currentSession = { username: data.user.username, password, name: data.user.name, role: data.user.role };
+        } else {
+          if (username === "admin" && password === "admin123") {
+            currentSession = { username, password, name: "Humas & IT SMK Mekanika", role: "admin" };
+          } else if (username === "staf" && password === "staf123") {
+            currentSession = { username, password, name: "Staf Pelayanan SPMB", role: "staf" };
+          } else {
+            throw new Error("Username atau password salah.");
+          }
+        }
+        try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(currentSession)); } catch (_) {}
+        enterDashboard();
+      } catch (err) {
+        errText.textContent = err.message || "Gagal masuk.";
+        errBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = "Masuk ke Dashboard";
+      }
+    }
+
+    function enterDashboard() {
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("dashboardView").classList.remove("hidden");
+      document.getElementById("dashboardView").classList.add("flex");
+
+      const isAdmin = currentSession.role === "admin";
+      const canEditCms = currentSession.role === "admin" || currentSession.role === "staf";
+      const badge = document.getElementById("roleBadge");
+      const greeting = document.getElementById("userGreeting");
+      const staffNotice = document.getElementById("staffNotice");
+      const publishBtn = document.getElementById("globalPublishBtn");
+
+      if (isAdmin) {
+        badge.textContent = "ADMIN · AKSES PENUH";
+        badge.className = "px-2.5 py-1 rounded font-mono text-[11px] font-bold uppercase bg-primary text-on-primary";
+        staffNotice.classList.add("hidden");
+      } else {
+        badge.textContent = "STAF · CMS & TARIK DATA";
+        badge.className = "px-2.5 py-1 rounded font-mono text-[11px] font-bold uppercase bg-secondary-fixed text-on-secondary-fixed-variant";
+        staffNotice.classList.remove("hidden");
+      }
+
+      if (canEditCms) publishBtn.classList.remove("hidden");
+      else publishBtn.classList.add("hidden");
+
+      document.querySelectorAll(".admin-only-block").forEach((el) => {
+        if (isAdmin) el.classList.remove("hidden");
+        else el.classList.add("hidden");
+      });
+
+      document.querySelectorAll(".cms-edit-block").forEach((el) => {
+        if (canEditCms) el.classList.remove("hidden");
+        else el.classList.add("hidden");
+      });
+
+      document.querySelectorAll(".cms-editable").forEach((el) => {
+        el.disabled = !canEditCms;
+      });
+      greeting.textContent = `${currentSession.name} (${currentSession.username})`;
+
+      refreshAllData();
+      if (isAdmin) fetchUsers();
+    }
+
+    function logout() {
+      currentSession = null;
+      try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+      document.getElementById("dashboardView").classList.add("hidden");
+      document.getElementById("dashboardView").classList.remove("flex");
+      document.getElementById("loginView").classList.remove("hidden");
+      document.getElementById("loginPassword").value = "";
+    }
+
+    function switchPanel(panelId, btn) {
+      const panels = ["overviewPanel", "heroPanel", "profilPanel", "majorsPanel", "galeriPanel", "blogPanel", "settingsPanel", "spmbPanel", "usersPanel"];
+      panels.forEach((id) => document.getElementById(id).classList.add("hidden"));
+      document.getElementById(panelId).classList.remove("hidden");
+      document.querySelectorAll(".sidebar-nav-btn").forEach((b) => {
+        b.classList.remove("bg-surface-container", "text-primary");
+        b.classList.add("text-on-surface-variant");
+      });
+      if (btn) {
+        btn.classList.add("bg-surface-container", "text-primary");
+        btn.classList.remove("text-on-surface-variant");
+      }
+    }
+
+    function jumpToMenu(panelId) {
+      const btn = document.querySelector(`.sidebar-nav-btn[data-panel="${panelId}"]`);
+      switchPanel(panelId, btn);
+    }
+
+    function refreshAllData() {
+      fetchApplicants();
+      loadCmsState();
+    }
+
+    async function loadCmsState() {
+      try {
+        const localRaw = localStorage.getItem(CMS_LOCAL_KEY);
+        if (localRaw) cmsState = { ...DEFAULT_CMS, ...JSON.parse(localRaw) };
+      } catch (_) {}
+
+      if (isLiveMode()) {
+        try {
+          const res = await fetch(`${APPS_SCRIPT_URL}?action=get_cms`);
+          const data = await res.json();
+          if (data.status === "success" && data.cmsData) {
+            cmsState = { ...DEFAULT_CMS, ...data.cmsData };
+            if (data.updatedAt) {
+              document.getElementById("cmsLastSavedLabel").textContent = "Terakhir dipublikasikan: " + data.updatedAt;
+            }
+            try { localStorage.setItem(CMS_LOCAL_KEY, JSON.stringify(cmsState)); } catch (_) {}
+          }
+        } catch (_) {}
+      }
+      renderCmsUI();
+    }
+
+    function renderCmsUI() {
+      const isAdmin = currentSession && (currentSession.role === "admin" || currentSession.role === "staf");
+      const majors = cmsState.majors || DEFAULT_CMS.majors;
+      const articles = cmsState.articles || DEFAULT_CMS.articles;
+      const gallery = cmsState.gallery || DEFAULT_CMS.gallery;
+
+      document.getElementById("ovMajorsCount").textContent = majors.length;
+      document.getElementById("ovBlogCount").textContent = articles.length;
+      document.getElementById("sidebarBlogCount").textContent = articles.length;
+      document.getElementById("ovGalleryCount").textContent = gallery.length;
+
+      // Majors List
+      document.getElementById("cmsMajorsList").innerHTML = majors.map((m, idx) => `
+        <div class="bg-surface-container-lowest p-4 rounded-xl border ${idx === selectedMajorIdx ? "border-primary ring-2 ring-primary/15" : "border-outline-variant/30"} shadow-sm flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded bg-surface-container font-mono text-[11px] font-bold text-primary">${escapeHtml(m.code)}</span>
+              <span class="px-2 py-0.5 rounded bg-tertiary-fixed/40 text-tertiary font-mono text-[10px] font-bold">TERPUBLIKASI</span>
+            </div>
+            <div class="font-bold text-on-surface">${escapeHtml(m.name)}</div>
+            <div class="text-xs text-on-surface-variant mt-0.5">Sisa Kuota: ${escapeHtml(m.quotaLeft)} / ${escapeHtml(m.quotaTotal)} Siswa</div>
+          </div>
+          <button class="px-3 py-2 rounded-lg ${idx === selectedMajorIdx ? "bg-primary text-on-primary" : "bg-surface-container text-primary"} text-xs font-semibold hover:opacity-90 shrink-0" onclick="selectMajorForEdit(${idx})" type="button">
+            ${isAdmin ? "Edit Konten" : "Lihat Detail"}
+          </button>
+        </div>
+      `).join("");
+      selectMajorForEdit(selectedMajorIdx, true);
+
+      // Hero & Stats
+      document.getElementById("cmsHeroBadge").value = cmsState.heroBadge || "";
+      document.getElementById("cmsHeroTitle").value = cmsState.heroTitle || "";
+      document.getElementById("cmsHeroSubtitle").value = cmsState.heroSubtitle || "";
+      const stats = cmsState.stats || DEFAULT_CMS.stats;
+      document.getElementById("cmsStatsInputs").innerHTML = stats.map((st, idx) => `
+        <div class="p-3 rounded-lg bg-surface border border-outline-variant/30 flex flex-col gap-2">
+          <div class="font-mono text-xs font-bold text-primary">Statistik #${idx + 1}</div>
+          <input class="cms-editable h-9 px-2.5 rounded bg-surface-container-lowest border border-outline-variant/40 text-xs" data-stat-idx="${idx}" data-stat-field="label" value="${escapeHtml(st.label)}" ${isAdmin ? "" : "disabled"} />
+          <input class="cms-editable h-9 px-2.5 rounded bg-surface-container-lowest border border-outline-variant/40 text-sm font-bold" data-stat-idx="${idx}" data-stat-field="value" value="${escapeHtml(st.value)}" ${isAdmin ? "" : "disabled"} />
+          <input class="cms-editable h-9 px-2.5 rounded bg-surface-container-lowest border border-outline-variant/40 text-xs" data-stat-idx="${idx}" data-stat-field="sub" value="${escapeHtml(st.sub)}" ${isAdmin ? "" : "disabled"} />
+        </div>
+      `).join("");
+
+      // Profil & Visi Misi
+      document.getElementById("cmsVisiInput").value = cmsState.visi || "";
+      document.getElementById("cmsMisiInput").value = (cmsState.misi || []).join("\n");
+
+      // Settings Navbar & Footer
+      document.getElementById("cmsSiteNameInput").value = cmsState.siteName || "SMK MEKANIKA";
+      document.getElementById("cmsFooterAddress").value = cmsState.footerAddress || "";
+      document.getElementById("cmsFooterContact").value = cmsState.footerContact || "";
+
+      // Galeri & Dokumentasi
+      cmsState.gallery = gallery;
+      renderGalleryUI();
+
+      // Berita & Blog
+      renderBlogUI();
+    }
+
+    function renderGalleryUI() {
+      const isAdmin = currentSession && (currentSession.role === "admin" || currentSession.role === "staf");
+      const gallery = (cmsState.gallery && cmsState.gallery.length) ? cmsState.gallery : DEFAULT_CMS.gallery;
+      cmsState.gallery = gallery;
+      const grid = document.getElementById("cmsGalleryGrid");
+      if (!grid) return;
+
+      grid.innerHTML = gallery.map((g, idx) => {
+        const hasImg = Boolean(g.image && (g.image.startsWith("http") || g.image.startsWith("data:")));
+        const previewHtml = hasImg
+          ? `<img alt="Foto Galeri ${idx + 1}" class="w-full h-36 object-cover rounded-lg border border-outline-variant/40" src="${escapeHtml(g.image)}" />`
+          : `<div class="w-full h-36 rounded-lg border border-dashed border-outline-variant/60 bg-surface flex flex-col items-center justify-center text-on-surface-variant text-xs gap-1">
+               <span class="material-symbols-outlined text-2xl text-outline">image</span>
+               <span>Menggunakan foto bawaan</span>
+             </div>`;
+        const delBtn = (isAdmin && gallery.length > 1)
+          ? `<button class="text-xs text-error font-semibold hover:underline" onclick="removeGallerySlot(${idx})" type="button">Hapus</button>`
+          : "";
+        const uploadBtn = isAdmin
+          ? `<label class="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-semibold cursor-pointer hover:bg-primary-container inline-flex items-center gap-1.5 w-fit">
+               <span class="material-symbols-outlined text-sm">upload</span>
+               <span id="galUploadLabel-${idx}">Unggah / Ganti Foto</span>
+               <input accept=".jpg,.jpeg,.png,.webp" class="hidden" onchange="handleGalleryPhotoUpload(this, ${idx})" type="file" />
+             </label>`
+          : "";
+
+        return `
+          <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 shadow-sm flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <div class="font-mono text-xs font-bold text-primary">SLOT GALERI #${idx + 1}</div>
+              ${delBtn}
+            </div>
+            ${previewHtml}
+            ${uploadBtn}
+            <input class="cms-editable h-9 px-2.5 rounded bg-surface border border-outline-variant/40 text-xs font-mono" data-gal-idx="${idx}" data-gal-field="tag" placeholder="Label (mis: LAB OTOMOTIF)" value="${escapeHtml(g.tag)}" ${isAdmin ? "" : "disabled"} />
+            <input class="cms-editable h-9 px-2.5 rounded bg-surface border border-outline-variant/40 text-sm font-bold" data-gal-idx="${idx}" data-gal-field="title" placeholder="Judul Dokumentasi" value="${escapeHtml(g.title)}" ${isAdmin ? "" : "disabled"} />
+            <textarea class="cms-editable p-2.5 rounded bg-surface border border-outline-variant/40 text-xs" data-gal-idx="${idx}" data-gal-field="desc" placeholder="Deskripsi singkat..." rows="3" ${isAdmin ? "" : "disabled"}>${escapeHtml(g.desc)}</textarea>
+            <input class="cms-editable h-9 px-2.5 rounded bg-surface border border-outline-variant/40 text-xs" data-gal-idx="${idx}" data-gal-field="image" placeholder="URL Foto (otomatis terisi saat unggah, atau tempel URL)" type="url" value="${escapeHtml(g.image || "")}" ${isAdmin ? "" : "disabled"} />
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addGallerySlot() {
+      if (!currentSession || currentSession.role !== "admin") return;
+      collectCmsFromInputs();
+      if (!cmsState.gallery) cmsState.gallery = [];
+      cmsState.gallery.push({
+        tag: "DOKUMENTASI PRAKTIK",
+        title: "Kegiatan Praktik Baru",
+        desc: "Deskripsi kegiatan praktik siswa di bengkel/laboratorium SMK MEKANIKA.",
+        image: ""
+      });
+      renderGalleryUI();
+      showToast("Slot foto dokumentasi baru ditambahkan.");
+    }
+
+    function removeGallerySlot(idx) {
+      if (!currentSession || currentSession.role !== "admin") return;
+      collectCmsFromInputs();
+      if (cmsState.gallery && cmsState.gallery.length > 1) {
+        cmsState.gallery.splice(idx, 1);
+        renderGalleryUI();
+        showToast("Slot galeri dihapus.");
+      }
+    }
+
+    function compressGalleryImage(file, maxWidth = 1200, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            resolve({
+              dataUrl,
+              base64: dataUrl.split(",")[1],
+              name: file.name.replace(/\.[^.]+$/, "") + ".jpg",
+              type: "image/jpeg"
+            });
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleGalleryPhotoUpload(input, idx) {
+      if (!currentSession || currentSession.role !== "admin") return;
+      if (!input.files || !input.files[0]) return;
+      const lbl = document.getElementById(`galUploadLabel-${idx}`);
+      if (lbl) lbl.textContent = "Mengunggah...";
+      try {
+        const compressed = await compressGalleryImage(input.files[0]);
+        let finalUrl = compressed.dataUrl;
+        if (isLiveMode()) {
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "upload_cms_image",
+              username: currentSession.username,
+              password: currentSession.password,
+              file: {
+                name: compressed.name,
+                type: compressed.type,
+                base64: compressed.base64
+              }
+            })
+          });
+          const data = await res.json();
+          if (data.status !== "success") {
+            throw new Error(data.message || "Gagal mengunggah foto ke Drive.");
+          }
+          finalUrl = data.imageUrl;
+        }
+        collectCmsFromInputs();
+        if (cmsState.gallery && cmsState.gallery[idx]) {
+          cmsState.gallery[idx].image = finalUrl;
+        }
+        renderGalleryUI();
+        showToast("Foto berhasil diunggah! Klik Publikasikan Perubahan untuk menayangkan.");
+      } catch (err) {
+        showToast("Gagal unggah foto: " + (err.message || "Periksa koneksi."));
+        if (lbl) lbl.textContent = "Unggah / Ganti Foto";
+      }
+    }
+
+    function renderBlogUI() {
+      const isAdmin = currentSession && (currentSession.role === "admin" || currentSession.role === "staf");
+      const articles = cmsState.articles || [];
+      const pubCount = articles.filter((a) => a.status === "TERBIT").length;
+      const draftCount = articles.filter((a) => a.status !== "TERBIT").length;
+
+      document.getElementById("blogTotalCount").textContent = articles.length;
+      document.getElementById("blogPublishedCount").textContent = pubCount;
+      document.getElementById("blogDraftCount").textContent = draftCount;
+      document.getElementById("blogListCountLabel").textContent = `${articles.length} ARTIKEL`;
+      document.getElementById("ovBlogCount").textContent = articles.length;
+      document.getElementById("sidebarBlogCount").textContent = articles.length;
+
+      const listEl = document.getElementById("blogArticlesList");
+      if (!articles.length) {
+        listEl.innerHTML = '<div class="text-sm text-on-surface-variant py-4 text-center">Belum ada artikel.</div>';
+        return;
+      }
+
+      listEl.innerHTML = articles.map((a) => {
+        const badgeCls = a.status === "TERBIT" ? "bg-tertiary-fixed/50 text-tertiary" : "bg-secondary-fixed text-secondary";
+        const actionBtns = isAdmin ? `
+          <div class="flex items-center gap-1.5">
+            <button class="p-1.5 rounded bg-surface-container text-primary hover:bg-surface-container-high" onclick="editBlogArticle('${escapeHtml(a.id)}')" title="Edit Artikel" type="button">
+              <span class="material-symbols-outlined text-base">edit</span>
+            </button>
+            <button class="p-1.5 rounded bg-error-container text-error hover:opacity-80" onclick="deleteBlogArticle('${escapeHtml(a.id)}')" title="Hapus Artikel" type="button">
+              <span class="material-symbols-outlined text-base">delete</span>
+            </button>
+          </div>` : "";
+        return `
+          <div class="p-3.5 rounded-xl bg-surface border border-outline-variant/30 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded bg-surface-container font-mono text-[10px] font-bold text-primary">${escapeHtml(a.category)}</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold ${badgeCls}">${escapeHtml(a.status)}</span>
+            </div>
+            <div class="font-bold text-sm text-on-surface leading-snug">${escapeHtml(a.title)}</div>
+            <div class="flex items-center justify-between text-xs text-on-surface-variant pt-1">
+              <span>${escapeHtml(a.date)}</span>
+              ${actionBtns}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function autoFillSlug() {
+      const title = document.getElementById("blogTitleInput").value;
+      const slug = title.toLowerCase().replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-");
+      document.getElementById("blogSlugInput").value = slug;
+    }
+
+    function resetBlogEditor() {
+      document.getElementById("blogEditId").value = "";
+      document.getElementById("blogTitleInput").value = "";
+      document.getElementById("blogSlugInput").value = "";
+      document.getElementById("blogCategoryInput").value = "PRESTASI SISWA";
+      document.getElementById("blogDateInput").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("blogStatusInput").value = "TERBIT";
+      document.getElementById("blogContentInput").value = "";
+      document.getElementById("blogEditorStatus").textContent = "STATUS: ARTIKEL BARU";
+    }
+
+    function editBlogArticle(id) {
+      const a = (cmsState.articles || []).find((x) => x.id === id);
+      if (!a) return;
+      document.getElementById("blogEditId").value = a.id;
+      document.getElementById("blogTitleInput").value = a.title;
+      document.getElementById("blogSlugInput").value = a.slug;
+      document.getElementById("blogCategoryInput").value = a.category;
+      document.getElementById("blogDateInput").value = a.date;
+      document.getElementById("blogStatusInput").value = a.status;
+      document.getElementById("blogContentInput").value = a.content;
+      document.getElementById("blogEditorStatus").textContent = "STATUS: MENGEDIT ARTIKEL";
+    }
+
+    function saveBlogArticle(forcedStatus) {
+      if (!currentSession || currentSession.role !== "admin") {
+        showToast("Akses ditolak: hanya Admin yang dapat menulis atau menerbitkan artikel.");
+        return;
+      }
+      const title = document.getElementById("blogTitleInput").value.trim();
+      if (!title) {
+        showToast("Judul artikel wajib diisi.");
+        return;
+      }
+      const editId = document.getElementById("blogEditId").value;
+      const slug = document.getElementById("blogSlugInput").value.trim() || title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      const category = document.getElementById("blogCategoryInput").value;
+      const date = document.getElementById("blogDateInput").value || new Date().toISOString().slice(0, 10);
+      const status = forcedStatus || document.getElementById("blogStatusInput").value;
+      const content = document.getElementById("blogContentInput").value.trim();
+
+      if (!cmsState.articles) cmsState.articles = [];
+      if (editId) {
+        const idx = cmsState.articles.findIndex((x) => x.id === editId);
+        if (idx !== -1) {
+          cmsState.articles[idx] = { id: editId, title, slug, category, date, status, content };
+        }
+      } else {
+        cmsState.articles.unshift({ id: "art-" + Date.now(), title, slug, category, date, status, content });
+      }
+      resetBlogEditor();
+      renderBlogUI();
+      publishCmsToServer();
+    }
+
+    function deleteBlogArticle(id) {
+      if (!currentSession || currentSession.role !== "admin") return;
+      cmsState.articles = (cmsState.articles || []).filter((x) => x.id !== id);
+      renderBlogUI();
+      publishCmsToServer();
+    }
+
+    function selectMajorForEdit(idx, skipListRerender) {
+      selectedMajorIdx = idx;
+      const m = (cmsState.majors || DEFAULT_CMS.majors)[idx];
+      if (!m) return;
+      document.getElementById("cmsEditorMajorTitle").textContent = m.name;
+      document.getElementById("cmsEditorMajorCodeBadge").textContent = m.code;
+      document.getElementById("cmsMajorName").value = m.name || "";
+      document.getElementById("cmsMajorCode").value = m.code || "";
+      document.getElementById("cmsMajorQuotaTotal").value = m.quotaTotal || 36;
+      document.getElementById("cmsMajorQuotaLeft").value = m.quotaLeft || 0;
+      document.getElementById("cmsMajorDesc").value = m.desc || "";
+      document.getElementById("cmsMajorProspects").value = m.prospects || "";
+      if (!skipListRerender) renderCmsUI();
+    }
+
+    function collectCmsFromInputs() {
+      const majors = cmsState.majors || DEFAULT_CMS.majors;
+      if (majors[selectedMajorIdx]) {
+        majors[selectedMajorIdx].name = document.getElementById("cmsMajorName").value.trim();
+        majors[selectedMajorIdx].code = document.getElementById("cmsMajorCode").value.trim();
+        majors[selectedMajorIdx].quotaTotal = Number(document.getElementById("cmsMajorQuotaTotal").value) || 36;
+        majors[selectedMajorIdx].quotaLeft = Number(document.getElementById("cmsMajorQuotaLeft").value) || 0;
+        majors[selectedMajorIdx].desc = document.getElementById("cmsMajorDesc").value.trim();
+        majors[selectedMajorIdx].prospects = document.getElementById("cmsMajorProspects").value.trim();
+      }
+      cmsState.siteName = document.getElementById("cmsSiteNameInput").value.trim() || "SMK MEKANIKA";
+      cmsState.heroBadge = document.getElementById("cmsHeroBadge").value.trim();
+      cmsState.heroTitle = document.getElementById("cmsHeroTitle").value.trim();
+      cmsState.heroSubtitle = document.getElementById("cmsHeroSubtitle").value.trim();
+
+      document.querySelectorAll("[data-stat-idx]").forEach((inp) => {
+        const i = Number(inp.getAttribute("data-stat-idx"));
+        const f = inp.getAttribute("data-stat-field");
+        if (cmsState.stats && cmsState.stats[i]) cmsState.stats[i][f] = inp.value.trim();
+      });
+
+      document.querySelectorAll("[data-gal-idx]").forEach((inp) => {
+        const i = Number(inp.getAttribute("data-gal-idx"));
+        const f = inp.getAttribute("data-gal-field");
+        if (cmsState.gallery && cmsState.gallery[i]) cmsState.gallery[i][f] = inp.value.trim();
+      });
+
+      cmsState.visi = document.getElementById("cmsVisiInput").value.trim();
+      cmsState.misi = document.getElementById("cmsMisiInput").value.split("\n").map((s) => s.trim()).filter(Boolean);
+      cmsState.footerAddress = document.getElementById("cmsFooterAddress").value.trim();
+      cmsState.footerContact = document.getElementById("cmsFooterContact").value.trim();
+    }
+
+    function applyMajorEditorChanges() {
+      if (!currentSession || (currentSession.role !== "admin" && currentSession.role !== "staf")) return;
+      collectCmsFromInputs();
+      renderCmsUI();
+      publishCmsToServer();
+    }
+
+    async function publishCmsToServer() {
+      if (!currentSession || (currentSession.role !== "admin" && currentSession.role !== "staf")) {
+        showToast("Akses ditolak: hanya Admin yang bisa mempublikasikan CMS.");
+        return;
+      }
+      collectCmsFromInputs();
+      const btn = document.getElementById("globalPublishBtn");
+      const text = document.getElementById("globalPublishText");
+      btn.disabled = true;
+      text.textContent = "Menyimpan...";
+
+      try {
+        try { localStorage.setItem(CMS_LOCAL_KEY, JSON.stringify(cmsState)); } catch (_) {}
+        if (isLiveMode()) {
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "save_cms",
+              username: currentSession.username,
+              password: currentSession.password,
+              cmsData: cmsState
+            })
+          });
+          const data = await res.json();
+          if (data.status !== "success") throw new Error(data.message || "Gagal menyimpan CMS.");
+          if (data.updatedAt) {
+            document.getElementById("cmsLastSavedLabel").textContent = "Terakhir dipublikasikan: " + data.updatedAt;
+          }
+        }
+        showToast("Perubahan CMS berhasil dipublikasikan ke Google Sheets!");
+      } catch (err) {
+        showToast("Error CMS: " + (err.message || "Gagal menyimpan."));
+      } finally {
+        btn.disabled = false;
+        text.textContent = "Publikasikan";
+      }
+    }
+
+    async function fetchApplicants() {
+      const tbody = document.getElementById("applicantsTableBody");
+      tbody.innerHTML = '<tr><td class="py-8 text-center text-on-surface-variant" colspan="6">Memuat data pendaftar...</td></tr>';
+
+      try {
+        if (isLiveMode()) {
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "list",
+              username: currentSession.username,
+              password: currentSession.password
+            })
+          });
+          const data = await res.json();
+          if (data.status !== "success") throw new Error(data.message || "Gagal memuat data.");
+          allApplicants = data.items || [];
+        } else {
+          try {
+            const raw = localStorage.getItem(DEMO_DATA_KEY);
+            allApplicants = raw ? JSON.parse(raw) : [];
+          } catch (_) { allApplicants = []; }
+        }
+        updateStats();
+        applyFilters();
+      } catch (err) {
+        tbody.innerHTML = `<tr><td class="py-8 text-center text-error" colspan="6">${escapeHtml(err.message)}</td></tr>`;
+      }
+    }
+
+    function updateStats() {
+      const total = allApplicants.length;
+      const pending = allApplicants.filter((a) => (a.selectionStatus || "").includes("Menunggu")).length;
+      const verified = allApplicants.filter((a) => {
+        const st = a.selectionStatus || "";
+        return st.includes("Terverifikasi") || st.includes("Lulus");
+      }).length;
+      const rejected = allApplicants.filter((a) => (a.selectionStatus || "").includes("Tidak Lolos")).length;
+
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("ovSpmbCount").textContent = total;
+      document.getElementById("sidebarSpmbCount").textContent = total;
+      document.getElementById("statPending").textContent = pending;
+      document.getElementById("statVerified").textContent = verified;
+      document.getElementById("statRejected").textContent = rejected;
+    }
+
+    function applyFilters() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const major = document.getElementById("filterMajor").value;
+      const status = document.getElementById("filterStatus").value;
+
+      filteredApplicants = allApplicants.filter((item) => {
+        const matchQ =
+          !q ||
+          (item.nama_siswa || "").toLowerCase().includes(q) ||
+          (item.nisn || "").toLowerCase().includes(q) ||
+          (item.regCode || "").toLowerCase().includes(q) ||
+          (item.nama_sekolah_asal || "").toLowerCase().includes(q);
+        const matchMajor = !major || item.jurusan_satu === major;
+        const matchStatus = !status || (item.selectionStatus || "").includes(status);
+        return matchQ && matchMajor && matchStatus;
+      });
+      renderTable();
+    }
+
+    function statusBadgeClass(status) {
+      const s = status || "";
+      if (s.includes("Lulus") || s.includes("Terverifikasi")) return "bg-tertiary-fixed/40 text-tertiary border-tertiary/20";
+      if (s.includes("Tidak Lolos")) return "bg-error-container text-error border-error/20";
+      if (s.includes("Cadangan")) return "bg-surface-container-high text-primary border-primary/20";
+      return "bg-secondary-fixed text-on-secondary-fixed-variant border-secondary-fixed-dim";
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("applicantsTableBody");
+      if (filteredApplicants.length === 0) {
+        tbody.innerHTML = '<tr><td class="py-8 text-center text-on-surface-variant" colspan="6">Belum ada data pendaftar.</td></tr>';
+        return;
+      }
+      const isAdmin = currentSession && currentSession.role === "admin";
+      tbody.innerHTML = filteredApplicants.map((item) => {
+        const code = escapeHtml(item.regCode);
+        const editBtn = isAdmin
+          ? `<button class="px-2.5 py-1.5 rounded bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container inline-flex items-center gap-1" onclick="openEditModal('${code}')" type="button">
+               <span class="material-symbols-outlined text-sm">edit_square</span>
+               <span>Verifikasi / Edit</span>
+             </button>`
+          : "";
+        return `
+          <tr class="hover:bg-surface-container-low/50 transition-colors">
+            <td class="py-3 px-4 font-mono text-xs font-bold text-primary whitespace-nowrap">${code}</td>
+            <td class="py-3 px-4">
+              <div class="font-semibold text-on-surface">${escapeHtml(item.nama_siswa)}</div>
+              <div class="text-xs font-mono text-on-surface-variant">NISN: ${escapeHtml(item.nisn)}</div>
+            </td>
+            <td class="py-3 px-4 text-on-surface-variant">
+              <div>${escapeHtml(item.nama_sekolah_asal)}</div>
+              <div class="text-xs">${escapeHtml(item.school_status)}</div>
+            </td>
+            <td class="py-3 px-4">
+              <div class="font-medium text-on-surface">${escapeHtml(item.jurusan_satu)}</div>
+              <div class="text-xs text-on-surface-variant">Alt: ${escapeHtml(item.jurusan_dua)}</div>
+            </td>
+            <td class="py-3 px-4">
+              <span class="inline-flex px-2.5 py-1 rounded-full border text-xs font-semibold ${statusBadgeClass(item.selectionStatus)}">${escapeHtml(item.selectionStatus)}</span>
+            </td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                <button class="px-2.5 py-1.5 rounded bg-surface-container text-primary text-xs font-semibold hover:bg-surface-container-high inline-flex items-center gap-1" onclick="openDetailModal('${code}')" type="button">
+                  <span class="material-symbols-outlined text-sm">visibility</span>
+                  <span>Detail</span>
+                </button>
+                ${editBtn}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openDetailModal(regCode) {
+      const item = allApplicants.find((a) => a.regCode === regCode);
+      if (!item) return;
+      document.getElementById("detailRegCode").textContent = item.regCode;
+      document.getElementById("detailName").textContent = item.nama_siswa;
+      const linkHtml = (label, url) => (!url || url === "-" || !url.startsWith("http"))
+        ? `<div class="p-2.5 rounded bg-surface border border-outline-variant/30"><span class="text-xs text-on-surface-variant">${label}:</span><div class="font-medium text-on-surface-variant">Tidak ada</div></div>`
+        : `<div class="p-2.5 rounded bg-surface border border-outline-variant/30"><span class="text-xs text-on-surface-variant">${label}:</span><div><a class="text-primary font-semibold underline" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Buka di Drive</a></div></div>`;
+      const field = (label, val) => `<div class="p-2.5 rounded bg-surface border border-outline-variant/30"><span class="text-xs text-on-surface-variant">${label}:</span><div class="font-semibold text-on-surface">${escapeHtml(val || "-")}</div></div>`;
+      document.getElementById("detailBody").innerHTML = [
+        field("Status Seleksi", item.selectionStatus), field("Jadwal Tes", item.schedule),
+        field("NISN", item.nisn), field("NIK Siswa", item.nik_siswa),
+        field("No. HP Siswa", item.hp_siswa), field("Email", item.email_siswa),
+        field("Asal Sekolah", item.nama_sekolah_asal), field("Jurusan 1", item.jurusan_satu),
+        field("Jurusan 2", item.jurusan_dua), field("Nama Ayah / Ibu", `${item.nama_ayah || "-"} / ${item.nama_ibu || "-"}`),
+        linkHtml("Pas Foto 3x4", item.link_pas_foto), linkHtml("KTP Ayah", item.link_ktp_ayah),
+        linkHtml("KTP Ibu", item.link_ktp_ibu), linkHtml("KTP Wali", item.link_ktp_wali)
+      ].join("");
+      const m = document.getElementById("detailModal");
+      m.classList.remove("hidden"); m.classList.add("flex");
+    }
+
+    function openEditModal(regCode) {
+      if (!currentSession || currentSession.role !== "admin") return;
+      const item = allApplicants.find((a) => a.regCode === regCode);
+      if (!item) return;
+      document.getElementById("editRegCode").value = item.regCode;
+      document.getElementById("editModalTitle").textContent = `${item.regCode} — ${item.nama_siswa}`;
+      document.getElementById("editStatus").value = item.selectionStatus || "Menunggu Verifikasi & Uji Diagnostik";
+      document.getElementById("editSchedule").value = item.schedule || "18 Juli 2025 (08:30 WIB)";
+      document.getElementById("editNama").value = item.nama_siswa || "";
+      document.getElementById("editNisn").value = item.nisn || "";
+      document.getElementById("editNik").value = item.nik_siswa || "";
+      document.getElementById("editHp").value = item.hp_siswa || "";
+      document.getElementById("editSekolah").value = item.nama_sekolah_asal || "";
+      document.getElementById("editJurusan1").value = item.jurusan_satu || "Teknik Kendaraan Ringan (TKR)";
+      document.getElementById("editJurusan2").value = item.jurusan_dua || "Teknik Sepeda Motor (TSM)";
+      const m = document.getElementById("editModal");
+      m.classList.remove("hidden"); m.classList.add("flex");
+    }
+
+    async function handleSaveEdit(e) {
+      e.preventDefault();
+      if (!currentSession || currentSession.role !== "admin") return;
+      const regCode = document.getElementById("editRegCode").value;
+      const updates = {
+        selectionStatus: document.getElementById("editStatus").value,
+        schedule: document.getElementById("editSchedule").value.trim(),
+        nama_siswa: document.getElementById("editNama").value.trim(),
+        nisn: document.getElementById("editNisn").value.trim(),
+        nik_siswa: document.getElementById("editNik").value.trim(),
+        hp_siswa: document.getElementById("editHp").value.trim(),
+        nama_sekolah_asal: document.getElementById("editSekolah").value.trim(),
+        jurusan_satu: document.getElementById("editJurusan1").value,
+        jurusan_dua: document.getElementById("editJurusan2").value
+      };
+      const btn = document.getElementById("saveEditBtn");
+      const txt = document.getElementById("saveEditText");
+      btn.disabled = true; txt.textContent = "Menyimpan...";
+      try {
+        if (isLiveMode()) {
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "update", username: currentSession.username, password: currentSession.password, regCode, updates })
+          });
+          const data = await res.json();
+          if (data.status !== "success") throw new Error(data.message || "Gagal memperbarui.");
+        }
+        const idx = allApplicants.findIndex((a) => a.regCode === regCode);
+        if (idx !== -1) allApplicants[idx] = { ...allApplicants[idx], ...updates };
+        updateStats();
+        applyFilters();
+        closeModal("editModal");
+        showToast(`Data ${regCode} berhasil diperbarui.`);
+      } catch (err) {
+        showToast("Error: " + (err.message || "Gagal menyimpan."));
+      } finally {
+        btn.disabled = false; txt.textContent = "Simpan Perubahan";
+      }
+    }
+
+    function exportToCSV() {
+      const rows = filteredApplicants.length ? filteredApplicants : allApplicants;
+      if (!rows.length) { showToast("Tidak ada data untuk ditarik."); return; }
+      const headers = ["Waktu Daftar", "Kode Registrasi", "Status Seleksi", "Jadwal Tes", "NISN", "NIK Siswa", "Nama Lengkap", "Jenis Kelamin", "No HP Siswa", "Email", "Asal Sekolah", "Jurusan Pilihan 1", "Jurusan Pilihan 2"];
+      const csvCell = (val) => `"${String(val || "").replace(/"/g, '""')}"`;
+      const lines = [
+        headers.map(csvCell).join(","),
+        ...rows.map((r) => [r.waktu_daftar, r.regCode, r.selectionStatus, r.schedule, r.nisn, r.nik_siswa, r.nama_siswa, r.gender, r.hp_siswa, r.email_siswa, r.nama_sekolah_asal, r.jurusan_satu, r.jurusan_dua].map(csvCell).join(","))
+      ];
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Data_Pendaftar_SPMB_SMK_MEKANIKA_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Berhasil menarik ${rows.length} data pendaftar (CSV).`);
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add("hidden"); m.classList.remove("flex");
+    }
+
+    
+    function addNewMajorCms() {
+      if (!currentSession || (currentSession.role !== "admin" && currentSession.role !== "staf")) {
+        showToast("Akses ditolak.");
+        return;
+      }
+      collectCmsFromInputs();
+      const majors = cmsState.majors || [];
+      const nextNum = String(majors.length + 1).padStart(2, "0");
+      majors.push({
+        code: `JUR-${nextNum}`,
+        name: "Program Keahlian Baru",
+        quotaTotal: 36,
+        quotaLeft: 36,
+        desc: "Deskripsi kompetensi keahlian baru di SMK MEKANIKA.",
+        prospects: "Teknisi Profesional, Wirausaha"
+      });
+      cmsState.majors = majors;
+      selectedMajorIdx = majors.length - 1;
+      renderCmsUI();
+      showToast("Jurusan baru ditambahkan ke editor. Silakan lengkapi lalu Publikasikan.");
+    }
+
+    let demoUsers = [
+      { username: "admin", name: "Humas & IT SMK Mekanika", role: "admin" },
+      { username: "staf", name: "Staf Pelayanan & Konten", role: "staf" }
+    ];
+
+    async function fetchUsers() {
+      if (!currentSession || currentSession.role !== "admin") return;
+      const tbody = document.getElementById("usersTableBody");
+      if (!tbody) return;
+      tbody.innerHTML = '<tr><td class="py-6 text-center text-on-surface-variant" colspan="4">Memuat daftar user...</td></tr>';
+      try {
+        let users = demoUsers;
+        if (isLiveMode()) {
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "list_users", username: currentSession.username, password: currentSession.password })
+          });
+          const data = await res.json();
+          if (data.status !== "success") throw new Error(data.message || "Gagal memuat user.");
+          users = data.users || [];
+        }
+        renderUsersTable(users);
+      } catch (err) {
+        tbody.innerHTML = `<tr><td class="py-6 text-center text-error" colspan="4">${escapeHtml(err.message)}</td></tr>`;
+      }
+    }
+
+    function renderUsersTable(users) {
+      const tbody = document.getElementById("usersTableBody");
+      if (!tbody) return;
+      if (!users.length) {
+        tbody.innerHTML = '<tr><td class="py-6 text-center text-on-surface-variant" colspan="4">Belum ada user.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = users.map((u) => {
+        const isSelf = currentSession && u.username === currentSession.username;
+        const badgeCls = u.role === "admin" ? "bg-primary text-on-primary" : "bg-secondary-fixed text-on-secondary-fixed-variant";
+        const delBtn = isSelf
+          ? '<span class="text-xs text-outline">Akun Aktif</span>'
+          : `<button class="px-2.5 py-1 rounded bg-error-container text-error text-xs font-semibold hover:opacity-80" onclick="deleteCmsUser('${escapeHtml(u.username)}')" type="button">Hapus</button>`;
+        return `
+          <tr class="hover:bg-surface-container-low/50">
+            <td class="py-2.5 px-4 font-mono text-xs font-bold text-primary">${escapeHtml(u.username)}</td>
+            <td class="py-2.5 px-4 font-medium text-on-surface">${escapeHtml(u.name)}</td>
+            <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold uppercase ${badgeCls}">${escapeHtml(u.role)}</span></td>
+            <td class="py-2.5 px-4 text-right">${delBtn}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function handleAddUser(e) {
+      e.preventDefault();
+      if (!currentSession || currentSession.role !== "admin") return;
+      const newName = document.getElementById("newUserFullName").value.trim();
+      const newUsername = document.getElementById("newUserUsername").value.trim();
+      const newPassword = document.getElementById("newUserPassword").value.trim();
+      const newRole = document.getElementById("newUserRole").value;
+      const btn = document.getElementById("addUserBtn");
+      const txt = document.getElementById("addUserBtnText");
+      btn.disabled = true; txt.textContent = "Menyimpan...";
+
+      try {
+        if (isLiveMode()) {
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "add_user",
+              username: currentSession.username,
+              password: currentSession.password,
+              newUsername, newPassword, newName, newRole
+            })
+          });
+          const data = await res.json();
+          if (data.status !== "success") throw new Error(data.message || "Gagal menambah user.");
+        } else {
+          if (demoUsers.some((u) => u.username.toLowerCase() === newUsername.toLowerCase())) {
+            throw new Error("Username sudah terdaftar.");
+          }
+          demoUsers.push({ username: newUsername, name: newName, role: newRole });
+        }
+        document.getElementById("addUserForm").reset();
+        showToast(`User ${newUsername} (${newRole}) berhasil ditambahkan!`);
+        fetchUsers();
+      } catch (err) {
+        showToast("Error: " + (err.message || "Gagal menambah user."));
+      } finally {
+        btn.disabled = false; txt.textContent = "Tambah User";
+      }
+    }
+
+    async function deleteCmsUser(targetUsername) {
+      if (!currentSession || currentSession.role !== "admin") return;
+      try {
+        if (isLiveMode()) {
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "delete_user",
+              username: currentSession.username,
+              password: currentSession.password,
+              targetUsername
+            })
+          });
+          const data = await res.json();
+          if (data.status !== "success") throw new Error(data.message || "Gagal menghapus user.");
+        } else {
+          demoUsers = demoUsers.filter((u) => u.username !== targetUsername);
+        }
+        showToast(`User ${targetUsername} dihapus.`);
+        fetchUsers();
+      } catch (err) {
+        showToast("Error: " + (err.message || "Gagal menghapus user."));
+      }
+    }
+
+    document.getElementById("addUserForm").addEventListener("submit", handleAddUser);
+
+    document.getElementById("loginForm").addEventListener("submit", handleLogin);
+    document.getElementById("editForm").addEventListener("submit", handleSaveEdit);
+    resetBlogEditor();
+
+    try {
+      const saved = sessionStorage.getItem(SESSION_KEY);
+      if (saved) {
+        currentSession = JSON.parse(saved);
+        if (currentSession && currentSession.username) enterDashboard();
+      }
+    } catch (_) {}
+  </script>
+</body>
+</html>
