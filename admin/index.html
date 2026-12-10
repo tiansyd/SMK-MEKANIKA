@@ -2014,7 +2014,7 @@
         field("No. HP Siswa", item.hp_siswa), field("Email", item.email_siswa),
         field("Asal Sekolah", item.nama_sekolah_asal), field("Jurusan 1", item.jurusan_satu),
         field("Jurusan 2", item.jurusan_dua), field("Nama Ayah / Ibu", `${item.nama_ayah || "-"} / ${item.nama_ibu || "-"}`),
-        linkHtml("Pas Foto 3x4", item.link_pas_foto), linkHtml("Akta Kelahiran", item.link_akta),
+        linkHtml("Pas Foto 3x4", item.link_pas_foto), linkHtml("Akta Kelahiran", item.link_akta || item.link_akte),
         linkHtml("Kartu Keluarga (KK)", item.link_kk), linkHtml("KTP Ayah", item.link_ktp_ayah),
         linkHtml("KTP Ibu", item.link_ktp_ibu), linkHtml("KTP Wali", item.link_ktp_wali)
       ].join("");

@@ -66,7 +66,9 @@ const HEADERS = [
   "Alamat Pondok",
   "Link Pas Foto 3x4",
   "Password Siswa",
-  "Catatan Admin"
+  "Catatan Admin",
+  "Link Kartu Keluarga (KK)",
+  "Link Akta Kelahiran"
 ];
 
 function getOrCreateSheet() {
@@ -83,6 +85,8 @@ function getOrCreateSheet() {
     // Pastikan kolom Password Siswa (56) & Catatan Admin (57) tersedia jika sheet sudah ada sebelumnya
     sheet.getRange(1, 56).setValue("Password Siswa").setFontWeight("bold").setBackground("#e2e7ff");
     sheet.getRange(1, 57).setValue("Catatan Admin").setFontWeight("bold").setBackground("#e2e7ff");
+    sheet.getRange(1, 58).setValue("Link Kartu Keluarga (KK)").setFontWeight("bold").setBackground("#e2e7ff");
+    sheet.getRange(1, 59).setValue("Link Akta Kelahiran").setFontWeight("bold").setBackground("#e2e7ff");
   }
   return sheet;
 }
@@ -223,7 +227,10 @@ function rowToApplicantObject(row, rowIndex) {
     mondok: String(row[49] || ""),
     nama_pondok: String(row[50] || ""),
     link_pas_foto: String(row[54] || ""),
-    catatan_admin: String(row[56] || "")
+    catatan_admin: String(row[56] || ""),
+    link_kk: String(row[57] || ""),
+    link_akte: String(row[58] || ""),
+    link_akta: String(row[58] || "")
   };
 }
 
@@ -280,6 +287,8 @@ function doPost(e) {
       else if (fileType === "ktp_ayah") sheet.getRange(found.rowIndex, 29).setValue(newUrl);
       else if (fileType === "ktp_ibu") sheet.getRange(found.rowIndex, 36).setValue(newUrl);
       else if (fileType === "ktp_wali") sheet.getRange(found.rowIndex, 43).setValue(newUrl);
+      else if (fileType === "kk") sheet.getRange(found.rowIndex, 58).setValue(newUrl);
+      else if (fileType === "akte" || fileType === "akta") sheet.getRange(found.rowIndex, 59).setValue(newUrl);
       else return jsonResponse({ status: "error", message: "Jenis berkas tidak dikenali." });
 
       // Update status menjadi Menunggu Verifikasi Ulang
@@ -396,6 +405,8 @@ function doPost(e) {
     const linkKtpIbu = saveBase64File(data.file_ktp_ibu, filePrefix + "_KTP_Ibu", folder);
     const linkKtpWali = saveBase64File(data.file_ktp_wali, filePrefix + "_KTP_Wali", folder);
     const linkPasFoto = saveBase64File(data.file_pas_foto, filePrefix + "_Foto_3x4", folder);
+    const linkKK = saveBase64File(data.file_kk, filePrefix + "_Kartu_Keluarga", folder);
+    const linkAkte = saveBase64File(data.file_akta || data.file_akte, filePrefix + "_Akta_Kelahiran", folder);
 
     const row = [
       now, regCode, status, schedule,
@@ -414,7 +425,7 @@ function doPost(e) {
       data.tahun_lulus || "", data.jurusan_satu || "", data.jurusan_dua || "",
       data.mondok || "", data.nama_pondok || "", data.nama_kyai || "",
       data.hp_kyai || "", data.alamat_pondok || "", linkPasFoto,
-      data.password_siswa || "", ""
+      data.password_siswa || "", "", linkKK, linkAkte
     ];
 
     sheet.appendRow(row);
