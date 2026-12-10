@@ -153,6 +153,11 @@
             <span>Program Keahlian</span>
           </button>
 
+          <button class="sidebar-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-2.5 text-on-surface-variant hover:bg-surface-container-low" data-panel="teachersPanel" onclick="switchPanel('teachersPanel', this)" type="button">
+            <span class="material-symbols-outlined text-lg">school</span>
+            <span>Data Guru</span>
+          </button>
+
           <button class="sidebar-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-2.5 text-on-surface-variant hover:bg-surface-container-low" data-panel="galeriPanel" onclick="switchPanel('galeriPanel', this)" type="button">
             <span class="material-symbols-outlined text-lg">photo_library</span>
             <span>Galeri &amp; Dokumentasi</span>
@@ -387,6 +392,91 @@
       </section>
 
       <!-- 5. GALERI & DOKUMENTASI -->
+      <!-- PANEL: DATA GURU (TAMBAH, EDIT, UPLOAD FOTO, HAPUS) -->
+      <section class="hidden p-4 sm:p-6 flex flex-col gap-5" id="teachersPanel">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="font-mono text-xs font-bold text-primary uppercase">CMS-PANEL / DATA GURU</span>
+            <h1 class="text-2xl font-extrabold text-primary tracking-tight">Manajemen Data Guru &amp; Instruktur</h1>
+          </div>
+          <button class="cms-edit-block px-4 py-2.5 rounded-lg bg-primary text-on-primary text-sm font-semibold hover:bg-primary-container flex items-center gap-1.5 shadow-sm w-fit" onclick="startAddTeacher()" type="button">
+            <span class="material-symbols-outlined text-base">person_add</span>
+            <span>Tambah Guru Baru</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 flex flex-col gap-3" id="cmsTeachersList"></div>
+
+          <div class="lg:col-span-5 bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/40 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-surface-container pb-3">
+              <div>
+                <span class="font-mono text-[11px] font-bold text-primary uppercase" id="teacherEditorModeLabel">Edit Data Guru</span>
+                <h3 class="font-bold text-base text-on-surface" id="teacherEditorTitle">Pilih Guru</h3>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3 text-sm">
+              <div class="flex items-center gap-3 p-3 rounded-xl bg-surface border border-outline-variant/30">
+                <div class="w-16 h-20 rounded-lg bg-surface-container overflow-hidden flex items-center justify-center shrink-0 border border-outline-variant/40" id="cmsTeacherPhotoPreview">
+                  <span class="material-symbols-outlined text-2xl text-outline">person</span>
+                </div>
+                <div class="flex flex-col gap-1.5 min-w-0 flex-1">
+                  <span class="text-xs font-semibold text-on-surface">Foto Profil Guru</span>
+                  <label class="cms-edit-block px-3 py-1.5 rounded-lg bg-surface-container text-primary text-xs font-semibold hover:bg-surface-container-high cursor-pointer w-fit inline-flex items-center gap-1">
+                    <span class="material-symbols-outlined text-sm">upload</span>
+                    <span>Upload Foto</span>
+                    <input accept=".jpg,.jpeg,.png" class="hidden cms-editable" id="cmsTeacherPhotoInput" onchange="handleTeacherPhotoSelect(this)" type="file" />
+                  </label>
+                  <span class="text-[11px] text-on-surface-variant truncate" id="cmsTeacherPhotoStatus">Format JPG/PNG (otomatis dikompres)</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label class="font-semibold text-on-surface">Nama Lengkap &amp; Gelar *</label>
+                <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none focus:ring-2 focus:ring-primary/20" id="cmsTeacherName" placeholder="Contoh: Drs. Hendra Gunawan, M.Pd." type="text" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div class="flex flex-col gap-1">
+                  <label class="font-semibold text-on-surface">NIP / NUPTK</label>
+                  <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 font-mono text-xs outline-none" id="cmsTeacherNip" placeholder="19750412..." type="text" />
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label class="font-semibold text-on-surface">Jabatan *</label>
+                  <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="cmsTeacherRole" placeholder="Kepala Program TKR" type="text" />
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label class="font-semibold text-on-surface">Mata Pelajaran / Keahlian *</label>
+                <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="cmsTeacherSubject" placeholder="Sistem Mesin EFI" type="text" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div class="flex flex-col gap-1">
+                  <label class="font-semibold text-on-surface">Pendidikan Terakhir</label>
+                  <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="cmsTeacherEdu" placeholder="S1 / S2 ..." type="text" />
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label class="font-semibold text-on-surface">Sertifikasi</label>
+                  <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="cmsTeacherCert" placeholder="Asesor BNSP" type="text" />
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label class="font-semibold text-on-surface">Biografi Singkat</label>
+                <textarea class="cms-editable p-3 rounded-lg bg-surface border border-outline-variant/50 outline-none focus:ring-2 focus:ring-primary/20" id="cmsTeacherBio" rows="3"></textarea>
+              </div>
+            </div>
+
+            <div class="cms-edit-block flex gap-2 pt-2 border-t border-surface-container">
+              <button class="flex-1 py-2.5 px-4 rounded-lg bg-primary text-on-primary font-semibold text-sm hover:bg-primary-container" onclick="saveTeacherFromEditor()" type="button">Simpan Guru &amp; Publikasikan</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="hidden p-4 sm:p-6 flex flex-col gap-5" id="galeriPanel">
         <div class="bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/30 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -900,6 +990,12 @@
         { id: "faq-3", label: "Syarat & Jadwal", keywords: "syarat, berkas, jadwal, kapan, tes, ujian, daftar", answer: "Pendaftaran Gelombang 1 dibuka hingga 15 Juli 2025. Siapkan NISN, NIK/KK, scan KTP orang tua, dan pas foto 3x4. Klik tombol Daftar Sekarang untuk mengisi formulir online." },
         { id: "faq-4", label: "Alamat & Kontak", keywords: "alamat, lokasi, kontak, wa, whatsapp, telepon, panitia", answer: "Kampus Terpadu: Jl. Raya Presisi Industri No. 42. Layanan Panitia Senin–Sabtu (08.00–16.00 WIB) via WA +62 812-3456-7890 atau Telp (022) 8765-4321." }
       ],
+      teachers: [
+        { id: "GURU-01", name: "Drs. Hendra Gunawan, M.Pd.", nip: "19750412 200501 1 004", role: "Kepala Program TKR", subject: "Sistem Mesin EFI & Kendaraan Hybrid", education: "S2 Pendidikan Teknologi & Kejuruan", certification: "Asesor Kompetensi BNSP (LSP-P1)", bio: "Berpengalaman lebih dari 18 tahun membimbing siswa kompetensi otomotif serta aktif sebagai asesor sertifikasi industri ATPM.", photo: "" },
+        { id: "GURU-02", name: "Rina Wulandari, S.Kom., M.Ds.", nip: "19860921 201101 2 008", role: "Kepala Studio DKV", subject: "Desain Grafis, UI/UX & Produksi Video", education: "S2 Desain Komunikasi Visual", certification: "Adobe Certified Professional & BNSP", bio: "Praktisi desain dan pendidik yang fokus mengarahkan portofolio kreatif siswa agar siap bersaing di industri agensi digital.", photo: "" },
+        { id: "GURU-03", name: "Agus Setiawan, S.T.", nip: "19820315 200902 1 002", role: "Instruktur Senior TSM", subject: "Injeksi PGM-FI & Kelistrikan Sepeda Motor", education: "S1 Teknik Mesin", certification: "Instruktur Tersertifikasi Astra Honda", bio: "Menangani pembinaan kelas industri sepeda motor dan persiapan lomba keterampilan siswa (LKS) tingkat provinsi.", photo: "" },
+        { id: "GURU-04", name: "Ns. Dewi Lestari, S.Kep.", nip: "19901105 201503 2 011", role: "Koordinator Lab Keperawatan", subject: "Keperawatan Dasar & Caregiver Klinis", education: "S1 Profesi Ners", certification: "Pelatih Caregiver Standar Nasional & Jepang", bio: "Membimbing praktik klinis keperawatan dasar serta pembekalan persiapan kerja lulusan asisten keperawatan di rumah sakit mitra.", photo: "" }
+      ],
       majors: [
         { code: "TKR-01", name: "Teknik Kendaraan Ringan (TKR)", quotaTotal: 72, quotaLeft: 18, desc: "Mempelajari perawatan, perbaikan sistem mesin bensin/diesel, kelistrikan bodi, sasis, hingga diagnosa kendaraan listrik (EV) dan hybrid modern.", prospects: "Teknisi Dealer Resmi ATPM, Quality Control Otomotif, Service Advisor" },
         { code: "TSM-02", name: "Teknik Sepeda Motor (TSM)", quotaTotal: 72, quotaLeft: 25, desc: "Fokus pada sistem injeksi elektronik (FI), diagnosa kerusakan sepeda motor berkapasitas mesin besar, dan manajemen bengkel resmi.", prospects: "Mekanik Ahli AHASS/YSS, Teknisi Perakitan Pabrik, Wirausaha Bengkel" },
@@ -924,6 +1020,9 @@
     let filteredApplicants = [];
     let cmsState = JSON.parse(JSON.stringify(DEFAULT_CMS));
     let selectedMajorIdx = 0;
+    let selectedTeacherIdx = 0;
+    let isAddingNewTeacher = false;
+    let pendingTeacherPhotoUpload = null;
     let selectedFaqIdx = 0;
 
     function showToast(msg) {
@@ -1064,7 +1163,7 @@
     }
 
     function switchPanel(panelId, btn) {
-      const panels = ["overviewPanel", "heroPanel", "profilPanel", "majorsPanel", "galeriPanel", "blogPanel", "settingsPanel", "chatbotPanel", "spmbPanel", "usersPanel"];
+      const panels = ["overviewPanel", "heroPanel", "profilPanel", "majorsPanel", "teachersPanel", "galeriPanel", "blogPanel", "settingsPanel", "chatbotPanel", "spmbPanel", "usersPanel"];
       panels.forEach((id) => document.getElementById(id).classList.add("hidden"));
       document.getElementById(panelId).classList.remove("hidden");
       document.querySelectorAll(".sidebar-nav-btn").forEach((b) => {
@@ -1119,6 +1218,7 @@
       document.getElementById("ovBlogCount").textContent = articles.length;
       document.getElementById("sidebarBlogCount").textContent = articles.length;
       document.getElementById("ovGalleryCount").textContent = gallery.length;
+      renderTeachersCmsUI();
 
       // Majors List
       document.getElementById("cmsMajorsList").innerHTML = majors.map((m, idx) => `
@@ -1549,6 +1649,176 @@
       publishCmsToServer();
     }
 
+
+    function renderTeachersCmsUI() {
+      const canEdit = currentSession && (currentSession.role === "admin" || currentSession.role === "staf");
+      const teachers = cmsState.teachers || [];
+      const listEl = document.getElementById("cmsTeachersList");
+      if (!listEl) return;
+
+      if (!teachers.length) {
+        listEl.innerHTML = '<div class="p-6 text-center text-sm text-on-surface-variant bg-surface-container-lowest rounded-xl border border-outline-variant/30">Belum ada data guru. Klik Tambah Guru Baru untuk menambahkan.</div>';
+      } else {
+        listEl.innerHTML = teachers.map((t, idx) => {
+          const thumb = t.photo
+            ? `<img alt="${escapeHtml(t.name)}" class="w-12 h-14 rounded-lg object-cover border border-outline-variant/40 shrink-0" src="${escapeHtml(t.photo)}" />`
+            : `<div class="w-12 h-14 rounded-lg bg-surface-container flex items-center justify-center font-bold text-primary shrink-0">${escapeHtml((t.name || "G").slice(0, 2).toUpperCase())}</div>`;
+          const delBtn = canEdit
+            ? `<button class="px-2.5 py-1.5 rounded-lg bg-error-container text-error text-xs font-semibold hover:opacity-80" onclick="deleteTeacher(${idx})" type="button">Hapus</button>`
+            : "";
+          return `
+            <div class="bg-surface-container-lowest p-3.5 rounded-xl border ${!isAddingNewTeacher && idx === selectedTeacherIdx ? "border-primary ring-2 ring-primary/15" : "border-outline-variant/30"} shadow-sm flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                ${thumb}
+                <div class="min-w-0">
+                  <div class="font-bold text-on-surface text-sm truncate">${escapeHtml(t.name)}</div>
+                  <div class="text-xs text-primary font-medium truncate">${escapeHtml(t.role)}</div>
+                  <div class="text-xs text-on-surface-variant truncate">${escapeHtml(t.subject)}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button class="px-2.5 py-1.5 rounded-lg bg-surface-container text-primary text-xs font-semibold hover:bg-surface-container-high" onclick="selectTeacherForEdit(${idx})" type="button">${canEdit ? "Edit" : "Lihat"}</button>
+                ${delBtn}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      if (!isAddingNewTeacher && teachers[selectedTeacherIdx]) {
+        selectTeacherForEdit(selectedTeacherIdx, true);
+      }
+    }
+
+    function selectTeacherForEdit(idx, skipList) {
+      isAddingNewTeacher = false;
+      selectedTeacherIdx = idx;
+      pendingTeacherPhotoUpload = null;
+      const t = (cmsState.teachers || [])[idx];
+      if (!t) return;
+
+      document.getElementById("teacherEditorModeLabel").textContent = "Edit Data Guru";
+      document.getElementById("teacherEditorTitle").textContent = t.name || "Guru";
+      document.getElementById("cmsTeacherName").value = t.name || "";
+      document.getElementById("cmsTeacherNip").value = t.nip || "";
+      document.getElementById("cmsTeacherRole").value = t.role || "";
+      document.getElementById("cmsTeacherSubject").value = t.subject || "";
+      document.getElementById("cmsTeacherEdu").value = t.education || "";
+      document.getElementById("cmsTeacherCert").value = t.certification || "";
+      document.getElementById("cmsTeacherBio").value = t.bio || "";
+      document.getElementById("cmsTeacherPhotoInput").value = "";
+      document.getElementById("cmsTeacherPhotoStatus").textContent = t.photo ? "Foto tersimpan" : "Belum ada foto";
+
+      const prev = document.getElementById("cmsTeacherPhotoPreview");
+      prev.innerHTML = t.photo
+        ? `<img alt="${escapeHtml(t.name)}" class="w-full h-full object-cover" src="${escapeHtml(t.photo)}" />`
+        : '<span class="material-symbols-outlined text-2xl text-outline">person</span>';
+
+      if (!skipList) renderTeachersCmsUI();
+    }
+
+    function startAddTeacher() {
+      isAddingNewTeacher = true;
+      pendingTeacherPhotoUpload = null;
+      document.getElementById("teacherEditorModeLabel").textContent = "Tambah Guru Baru";
+      document.getElementById("teacherEditorTitle").textContent = "Entri Guru Baru";
+      document.getElementById("cmsTeacherName").value = "";
+      document.getElementById("cmsTeacherNip").value = "";
+      document.getElementById("cmsTeacherRole").value = "";
+      document.getElementById("cmsTeacherSubject").value = "";
+      document.getElementById("cmsTeacherEdu").value = "";
+      document.getElementById("cmsTeacherCert").value = "";
+      document.getElementById("cmsTeacherBio").value = "";
+      document.getElementById("cmsTeacherPhotoInput").value = "";
+      document.getElementById("cmsTeacherPhotoStatus").textContent = "Pilih foto (opsional)";
+      document.getElementById("cmsTeacherPhotoPreview").innerHTML = '<span class="material-symbols-outlined text-2xl text-outline">person</span>';
+      renderTeachersCmsUI();
+    }
+
+    function handleTeacherPhotoSelect(input) {
+      if (!input.files || !input.files[0]) return;
+      const file = input.files[0];
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const maxW = 500;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+          const base64 = dataUrl.split(",")[1];
+          pendingTeacherPhotoUpload = {
+            name: file.name.replace(/\.[^.]+$/, "") + ".jpg",
+            type: "image/jpeg",
+            base64: base64,
+            dataUrl: dataUrl
+          };
+          document.getElementById("cmsTeacherPhotoPreview").innerHTML = `<img alt="Preview" class="w-full h-full object-cover" src="${dataUrl}" />`;
+          document.getElementById("cmsTeacherPhotoStatus").textContent = "Siap diupload saat Simpan";
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function saveTeacherFromEditor() {
+      const name = document.getElementById("cmsTeacherName").value.trim();
+      const role = document.getElementById("cmsTeacherRole").value.trim();
+      const subject = document.getElementById("cmsTeacherSubject").value.trim();
+      if (!name || !role || !subject) {
+        showToast("Nama, Jabatan, dan Mata Pelajaran wajib diisi.");
+        return;
+      }
+
+      if (!Array.isArray(cmsState.teachers)) cmsState.teachers = [];
+
+      const entry = {
+        id: isAddingNewTeacher ? ("GURU-" + Date.now().toString().slice(-4)) : (cmsState.teachers[selectedTeacherIdx]?.id || ("GURU-" + Date.now().toString().slice(-4))),
+        name,
+        nip: document.getElementById("cmsTeacherNip").value.trim(),
+        role,
+        subject,
+        education: document.getElementById("cmsTeacherEdu").value.trim(),
+        certification: document.getElementById("cmsTeacherCert").value.trim(),
+        bio: document.getElementById("cmsTeacherBio").value.trim(),
+        photo: isAddingNewTeacher ? "" : (cmsState.teachers[selectedTeacherIdx]?.photo || "")
+      };
+
+      if (pendingTeacherPhotoUpload) {
+        entry.photoUpload = {
+          name: pendingTeacherPhotoUpload.name,
+          type: pendingTeacherPhotoUpload.type,
+          base64: pendingTeacherPhotoUpload.base64
+        };
+        entry.photo = pendingTeacherPhotoUpload.dataUrl;
+      }
+
+      if (isAddingNewTeacher) {
+        cmsState.teachers.push(entry);
+        selectedTeacherIdx = cmsState.teachers.length - 1;
+        isAddingNewTeacher = false;
+      } else {
+        cmsState.teachers[selectedTeacherIdx] = entry;
+      }
+
+      pendingTeacherPhotoUpload = null;
+      await publishCmsToServer();
+      renderTeachersCmsUI();
+    }
+
+    async function deleteTeacher(idx) {
+      if (!Array.isArray(cmsState.teachers) || !cmsState.teachers[idx]) return;
+      cmsState.teachers.splice(idx, 1);
+      selectedTeacherIdx = 0;
+      isAddingNewTeacher = false;
+      await publishCmsToServer();
+      renderTeachersCmsUI();
+    }
+
     async function publishCmsToServer() {
       if (!currentSession || (currentSession.role !== "admin" && currentSession.role !== "staf")) {
         showToast("Akses ditolak: hanya Admin yang bisa mempublikasikan CMS.");
@@ -1575,6 +1845,7 @@
           });
           const data = await res.json();
           if (data.status !== "success") throw new Error(data.message || "Gagal menyimpan CMS.");
+          if (data.cmsData) { cmsState = { ...DEFAULT_CMS, ...data.cmsData }; try { localStorage.setItem(CMS_LOCAL_KEY, JSON.stringify(cmsState)); } catch (_) {} }
           if (data.updatedAt) {
             document.getElementById("cmsLastSavedLabel").textContent = "Terakhir dipublikasikan: " + data.updatedAt;
           }
@@ -1729,7 +2000,8 @@
         field("No. HP Siswa", item.hp_siswa), field("Email", item.email_siswa),
         field("Asal Sekolah", item.nama_sekolah_asal), field("Jurusan 1", item.jurusan_satu),
         field("Jurusan 2", item.jurusan_dua), field("Nama Ayah / Ibu", `${item.nama_ayah || "-"} / ${item.nama_ibu || "-"}`),
-        linkHtml("Pas Foto 3x4", item.link_pas_foto), linkHtml("KTP Ayah", item.link_ktp_ayah),
+        linkHtml("Pas Foto 3x4", item.link_pas_foto), linkHtml("Akta Kelahiran", item.link_akta),
+        linkHtml("Kartu Keluarga (KK)", item.link_kk), linkHtml("KTP Ayah", item.link_ktp_ayah),
         linkHtml("KTP Ibu", item.link_ktp_ibu), linkHtml("KTP Wali", item.link_ktp_wali)
       ].join("");
       const m = document.getElementById("detailModal");
@@ -1850,11 +2122,11 @@
     function exportToCSV() {
       const rows = filteredApplicants.length ? filteredApplicants : allApplicants;
       if (!rows.length) { showToast("Tidak ada data untuk ditarik."); return; }
-      const headers = ["Waktu Daftar", "Kode Registrasi", "Status Seleksi", "Jadwal Tes", "NISN", "NIK Siswa", "Nama Lengkap", "Jenis Kelamin", "No HP Siswa", "Email", "Asal Sekolah", "Jurusan Pilihan 1", "Jurusan Pilihan 2"];
+      const headers = ["Waktu Daftar", "Kode Registrasi", "Status Seleksi", "Jadwal Tes", "NISN", "NIK Siswa", "Nama Lengkap", "Jenis Kelamin", "No HP Siswa", "Email", "Asal Sekolah", "Jurusan Pilihan 1", "Jurusan Pilihan 2", "Link Pas Foto", "Link Akta Kelahiran", "Link KK"];
       const csvCell = (val) => `"${String(val || "").replace(/"/g, '""')}"`;
       const lines = [
         headers.map(csvCell).join(","),
-        ...rows.map((r) => [r.waktu_daftar, r.regCode, r.selectionStatus, r.schedule, r.nisn, r.nik_siswa, r.nama_siswa, r.gender, r.hp_siswa, r.email_siswa, r.nama_sekolah_asal, r.jurusan_satu, r.jurusan_dua].map(csvCell).join(","))
+        ...rows.map((r) => [r.waktu_daftar, r.regCode, r.selectionStatus, r.schedule, r.nisn, r.nik_siswa, r.nama_siswa, r.gender, r.hp_siswa, r.email_siswa, r.nama_sekolah_asal, r.jurusan_satu, r.jurusan_dua, r.link_pas_foto, r.link_akta, r.link_kk].map(csvCell).join(","))
       ];
       const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);

@@ -82,6 +82,7 @@
           </button>
           <div class="hidden absolute left-0 mt-2 w-72 bg-surface-container-lowest rounded-xl shadow-xl border border-outline-variant/40 p-2 z-50 flex-col gap-1" id="majorDropdownMenu"></div>
         </div>
+        <button class="px-3.5 py-2 rounded-lg text-sm font-semibold text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" id="navLinkGuru" onclick="showTeachersView()" type="button">Data Guru</button>
         <button class="px-3.5 py-2 rounded-lg text-sm font-semibold text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" onclick="navigateTo('pendaftaran')" type="button">Pendaftaran</button>
       </nav>
 
@@ -385,6 +386,78 @@
     </div>
   </section>
 
+
+  <!-- VIEW 3: HALAMAN DATA GURU & POPUP PROFIL -->
+  <section class="hidden" id="teachersView">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-10 flex flex-col gap-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <button class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline mb-3" onclick="showHomeView()" type="button">
+            <span class="material-symbols-outlined text-base">arrow_back</span>
+            <span>Kembali ke Beranda</span>
+          </button>
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded bg-surface-container text-primary font-mono text-xs font-bold uppercase mb-2">Tenaga Pendidik</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-on-surface tracking-tight">Data Guru &amp; Instruktur Tersertifikasi</h1>
+            <p class="text-sm text-on-surface-variant mt-1 max-w-2xl">Klik kartu guru untuk melihat profil lengkap, latar belakang pendidikan, dan sertifikasi kompetensi.</p>
+          </div>
+        </div>
+
+        <div class="relative w-full md:w-80">
+          <input class="w-full h-11 pl-10 pr-4 rounded-xl bg-surface-container-lowest border border-outline-variant/50 text-sm outline-none focus:ring-2 focus:ring-primary/20 shadow-sm" id="teacherSearchInput" oninput="renderTeachersGrid()" placeholder="Cari nama guru atau mapel..." type="text" />
+          <span class="material-symbols-outlined text-outline text-lg absolute left-3 top-3">search</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="teachersGrid">
+        <!-- Rendered dynamically from CMS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- POPUP PROFIL GURU -->
+  <div class="fixed inset-0 z-50 bg-on-surface/60 backdrop-blur-sm hidden items-center justify-center p-4" id="teacherProfileModal">
+    <div class="bg-surface-container-lowest max-w-lg w-full rounded-2xl shadow-2xl border border-outline-variant/40 overflow-hidden flex flex-col">
+      <div class="bg-primary text-on-primary p-5 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-2xl text-tertiary-fixed">school</span>
+          <span class="font-mono text-xs font-bold uppercase tracking-wider">Profil Tenaga Pendidik</span>
+        </div>
+        <button aria-label="Tutup Profil" class="w-8 h-8 rounded-lg bg-on-primary/15 hover:bg-on-primary/25 flex items-center justify-center transition-colors" onclick="closeTeacherModal()" type="button">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+
+      <div class="p-6 flex flex-col gap-4 max-h-[78vh] overflow-y-auto">
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4">
+          <div class="w-24 h-28 rounded-xl overflow-hidden bg-surface-container border border-outline-variant/40 flex items-center justify-center shrink-0" id="modalTeacherPhotoWrap"></div>
+          <div class="text-center sm:text-left">
+            <span class="inline-block px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed-variant font-mono text-[11px] font-bold uppercase mb-1" id="modalTeacherRole">Jabatan</span>
+            <h3 class="text-xl font-extrabold text-on-surface" id="modalTeacherName">Nama Guru</h3>
+            <div class="text-xs font-mono text-on-surface-variant mt-0.5" id="modalTeacherNip">NIP / NUPTK: -</div>
+            <div class="text-sm font-semibold text-primary mt-1" id="modalTeacherSubject">Mata Pelajaran</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm pt-2 border-t border-surface-container">
+          <div class="p-3 rounded-xl bg-surface border border-outline-variant/30">
+            <div class="text-xs font-mono text-on-surface-variant uppercase">Pendidikan Terakhir</div>
+            <div class="font-semibold text-on-surface mt-0.5" id="modalTeacherEdu">-</div>
+          </div>
+          <div class="p-3 rounded-xl bg-surface border border-outline-variant/30">
+            <div class="text-xs font-mono text-on-surface-variant uppercase">Sertifikasi / Keahlian</div>
+            <div class="font-semibold text-on-surface mt-0.5" id="modalTeacherCert">-</div>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/30 text-sm">
+          <div class="text-xs font-mono font-bold text-primary uppercase mb-1">Biografi Singkat</div>
+          <p class="text-on-surface-variant leading-relaxed" id="modalTeacherBio">-</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- FOOTER -->
   <footer class="bg-surface-container-lowest border-t border-outline-variant/40 mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
@@ -406,6 +479,7 @@
         <h4 class="font-bold text-on-surface text-sm mb-1">Tautan Cepat</h4>
         <button class="text-left text-sm text-primary font-semibold hover:underline" onclick="showHomeView()" type="button">Beranda</button>
         <button class="text-left text-sm text-on-surface-variant hover:text-primary" onclick="goToSection('profil-section')" type="button">Profil</button>
+        <button class="text-left text-sm text-on-surface-variant hover:text-primary" onclick="showTeachersView()" type="button">Data Guru</button>
         <button class="text-left text-sm text-on-surface-variant hover:text-primary" onclick="navigateTo('pendaftaran')" type="button">Pendaftaran SPMB</button>
         <button class="text-left text-sm text-on-surface-variant hover:text-primary" onclick="navigateTo('admin')" type="button">Login Admin / CMS</button>
       </div>
@@ -495,6 +569,52 @@
       ],
       footerAddress: "Kampus Terpadu: Jl. Raya Presisi Industri No. 42, Kompleks Teknologi Terpadu",
       footerContact: "Telepon / WhatsApp: (022) 8765-4321 / +62 812-3456-7890",
+      teachers: [
+        {
+          id: "GURU-01",
+          name: "Drs. Hendra Gunawan, M.Pd.",
+          nip: "19750412 200501 1 004",
+          role: "Kepala Program TKR",
+          subject: "Sistem Mesin EFI & Kendaraan Hybrid",
+          education: "S2 Pendidikan Teknologi & Kejuruan",
+          certification: "Asesor Kompetensi BNSP (LSP-P1)",
+          bio: "Berpengalaman lebih dari 18 tahun membimbing siswa kompetensi otomotif serta aktif sebagai asesor sertifikasi industri ATPM.",
+          photo: ""
+        },
+        {
+          id: "GURU-02",
+          name: "Rina Wulandari, S.Kom., M.Ds.",
+          nip: "19860921 201101 2 008",
+          role: "Kepala Studio DKV",
+          subject: "Desain Grafis, UI/UX & Produksi Video",
+          education: "S2 Desain Komunikasi Visual",
+          certification: "Adobe Certified Professional & BNSP",
+          bio: "Praktisi desain dan pendidik yang fokus mengarahkan portofolio kreatif siswa agar siap bersaing di industri agensi digital.",
+          photo: ""
+        },
+        {
+          id: "GURU-03",
+          name: "Agus Setiawan, S.T.",
+          nip: "19820315 200902 1 002",
+          role: "Instruktur Senior TSM",
+          subject: "Injeksi PGM-FI & Kelistrikan Sepeda Motor",
+          education: "S1 Teknik Mesin",
+          certification: "Instruktur Tersertifikasi Astra Honda",
+          bio: "Menangani pembinaan kelas industri sepeda motor dan persiapan lomba keterampilan siswa (LKS) tingkat provinsi.",
+          photo: ""
+        },
+        {
+          id: "GURU-04",
+          name: "Ns. Dewi Lestari, S.Kep.",
+          nip: "19901105 201503 2 011",
+          role: "Koordinator Lab Keperawatan",
+          subject: "Keperawatan Dasar & Caregiver Klinis",
+          education: "S1 Profesi Ners",
+          certification: "Pelatih Caregiver Standar Nasional & Jepang",
+          bio: "Membimbing praktik klinis keperawatan dasar serta pembekalan persiapan kerja lulusan asisten keperawatan di rumah sakit mitra.",
+          photo: ""
+        }
+      ],
       chatbotWelcome: "Halo! Selamat datang di SMK MEKANIKA. Ada yang bisa saya bantu seputar jurusan, biaya, atau pendaftaran SPMB?",
       chatbotFallback: "Maaf, saya belum menemukan jawaban untuk pertanyaan itu. Silakan pilih topik di bawah atau hubungi WhatsApp Panitia di +62 812-3456-7890.",
       chatbotFaqs: [
@@ -753,13 +873,100 @@
 
     function showHomeView() {
       document.getElementById("majorDetailView").classList.add("hidden");
+      document.getElementById("teachersView").classList.add("hidden");
       document.getElementById("homeView").classList.remove("hidden");
       document.getElementById("majorDropdownMenu").classList.add("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function showTeachersView() {
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("teachersView").classList.add("hidden");
+      document.getElementById("majorDetailView").classList.add("hidden");
+      document.getElementById("majorDropdownMenu").classList.add("hidden");
+      document.getElementById("teachersView").classList.remove("hidden");
+      renderTeachersGrid();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getInitials(name) {
+      return String(name || "G").split(" ").filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+    }
+
+    function renderTeachersGrid() {
+      const grid = document.getElementById("teachersGrid");
+      const q = (document.getElementById("teacherSearchInput").value || "").trim().toLowerCase();
+      const teachers = cmsConfig.teachers || DEFAULT_CMS.teachers;
+      const filtered = teachers.filter((t) =>
+        !q ||
+        (t.name || "").toLowerCase().includes(q) ||
+        (t.role || "").toLowerCase().includes(q) ||
+        (t.subject || "").toLowerCase().includes(q)
+      );
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="col-span-full py-12 text-center text-on-surface-variant bg-surface-container-lowest rounded-2xl border border-outline-variant/30">Data guru tidak ditemukan.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map((t) => {
+        const photoHtml = t.photo
+          ? `<img alt="${escapeHtml(t.name)}" class="w-full h-full object-cover" src="${escapeHtml(t.photo)}" />`
+          : `<div class="w-full h-full bg-surface-container flex items-center justify-center text-primary font-extrabold text-3xl">${escapeHtml(getInitials(t.name))}</div>`;
+
+        return `
+          <button class="text-left bg-surface-container-lowest rounded-2xl border border-outline-variant/30 shadow-sm overflow-hidden hover:border-primary/50 hover:shadow-md transition-all flex flex-col group" onclick="openTeacherModal('${escapeHtml(t.id)}')" type="button">
+            <div class="h-52 w-full bg-surface-container overflow-hidden relative">
+              ${photoHtml}
+              <span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded bg-on-surface/80 text-surface-container-lowest font-mono text-[10px] font-bold uppercase">${escapeHtml(t.role || "Guru")}</span>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1 justify-between w-full">
+              <div>
+                <h3 class="font-bold text-on-surface text-base group-hover:text-primary transition-colors">${escapeHtml(t.name)}</h3>
+                <p class="text-xs text-on-surface-variant mt-0.5">${escapeHtml(t.subject)}</p>
+              </div>
+              <div class="pt-2 border-t border-surface-container flex items-center justify-between text-xs font-semibold text-primary">
+                <span>Lihat Profil</span>
+                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function openTeacherModal(id) {
+      const teachers = cmsConfig.teachers || DEFAULT_CMS.teachers;
+      const t = teachers.find((item) => item.id === id);
+      if (!t) return;
+
+      const wrap = document.getElementById("modalTeacherPhotoWrap");
+      wrap.innerHTML = t.photo
+        ? `<img alt="${escapeHtml(t.name)}" class="w-full h-full object-cover" src="${escapeHtml(t.photo)}" />`
+        : `<div class="w-full h-full flex items-center justify-center text-primary font-extrabold text-2xl">${escapeHtml(getInitials(t.name))}</div>`;
+
+      document.getElementById("modalTeacherRole").textContent = t.role || "Guru";
+      document.getElementById("modalTeacherName").textContent = t.name || "-";
+      document.getElementById("modalTeacherNip").textContent = "NIP / NUPTK: " + (t.nip || "-");
+      document.getElementById("modalTeacherSubject").textContent = t.subject || "-";
+      document.getElementById("modalTeacherEdu").textContent = t.education || "-";
+      document.getElementById("modalTeacherCert").textContent = t.certification || "-";
+      document.getElementById("modalTeacherBio").textContent = t.bio || "-";
+
+      const m = document.getElementById("teacherProfileModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeTeacherModal() {
+      const m = document.getElementById("teacherProfileModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
     function goToSection(id) {
       document.getElementById("majorDetailView").classList.add("hidden");
+      document.getElementById("teachersView").classList.add("hidden");
       document.getElementById("homeView").classList.remove("hidden");
       document.getElementById("majorDropdownMenu").classList.add("hidden");
       setTimeout(() => {

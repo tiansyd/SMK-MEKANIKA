@@ -1,10 +1,11 @@
 /**
- * Google Apps Script - Backend Terpadu Website, CMS, User & SPMB SMK MEKANIKA 2025/2026
- * Database: Google Sheets (Tab "Data Pendaftar", "Users", "CMS_Content")
- * Penyimpanan Berkas (KTP & Pas Foto): Google Drive
+ * Google Apps Script - Backend Terpadu Website, CMS, Akun Siswa & SPMB SMK MEKANIKA 2025/2026
+ * Database: Google Sheets (Tab "Data Pendaftar", "Akun_Siswa", "Users", "CMS_Content")
+ * Penyimpanan Berkas (Akta, KK, KTP & Pas Foto): Google Drive
  */
 
 const SHEET_NAME = "Data Pendaftar";
+const STUDENTS_AUTH_SHEET = "Akun_Siswa";
 const USERS_SHEET_NAME = "Users";
 const CMS_SHEET_NAME = "CMS_Content";
 const DRIVE_FOLDER_NAME = "Berkas SPMB SMK MEKANIKA 2025";
@@ -64,7 +65,9 @@ const HEADERS = [
   "Nama Kyai",
   "No HP Kyai",
   "Alamat Pondok",
-  "Link Pas Foto 3x4"
+  "Link Pas Foto 3x4",
+  "Link Akta Kelahiran",
+  "Link Kartu Keluarga (KK)"
 ];
 
 function getOrCreateSheet() {
@@ -76,6 +79,28 @@ function getOrCreateSheet() {
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
     sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold").setBackground("#e2e7ff");
+    sheet.setFrozenRows(1);
+  } else {
+    // Pastikan kolom Akta & KK ada jika sheet sudah dibuat sebelumnya
+    const lastCol = sheet.getLastColumn();
+    if (lastCol < HEADERS.length) {
+      for (let c = lastCol + 1; c <= HEADERS.length; c++) {
+        sheet.getRange(1, c).setValue(HEADERS[c - 1]).setFontWeight("bold").setBackground("#e2e7ff");
+      }
+    }
+  }
+  return sheet;
+}
+
+function getOrCreateStudentAuthSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(STUDENTS_AUTH_SHEET);
+  if (!sheet) {
+    sheet = ss.insertSheet(STUDENTS_AUTH_SHEET);
+  }
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["Waktu Buat Akun", "NISN", "Nama Lengkap", "Email", "Password", "Kode Registrasi"]);
+    sheet.getRange(1, 1, 1, 6).setFontWeight("bold").setBackground("#e2e7ff");
     sheet.setFrozenRows(1);
   }
   return sheet;
@@ -91,7 +116,7 @@ function getOrCreateUsersSheet() {
     sheet.appendRow(["Username", "Password", "Nama Lengkap", "Role"]);
     sheet.getRange(1, 1, 1, 4).setFontWeight("bold").setBackground("#e2e7ff");
     sheet.appendRow(["admin", "admin123", "Humas & IT SMK Mekanika", "admin"]);
-    sheet.appendRow(["staf", "staf123", "Staf Pelayanan & Konten", "staf"]);
+    sheet.appendRow(["staf", "staf123", "Staf Pelayanan SPMB", "staf"]);
     sheet.setFrozenRows(1);
   }
   return sheet;
@@ -197,8 +222,22 @@ function rowToApplicantObject(row, rowIndex) {
     jurusan_dua: String(row[48] || ""),
     mondok: String(row[49] || ""),
     nama_pondok: String(row[50] || ""),
-    link_pas_foto: String(row[54] || "")
+    link_pas_foto: String(row[54] || ""),
+    link_akta: String(row[55] || ""),
+    link_kk: String(row[56] || "")
   };
+}
+
+function findRegistrationByNisn(nisn) {
+  const sheet = getOrCreateSheet();
+  const values = sheet.getDataRange().getValues();
+  const target = String(nisn || "").trim();
+  for (let i = values.length - 1; i >= 1; i--) {
+    if (String(values[i][4] || "").trim() === target) {
+      return rowToApplicantObject(values[i], i + 1);
+    }
+  }
+  return null;
 }
 
 function doPost(e) {
@@ -208,6 +247,66 @@ function doPost(e) {
     const raw = e.postData ? e.postData.contents : "{}";
     const data = JSON.parse(raw);
     const action = data.action || "register";
+
+    // A. BUAT AKUN SISWA BARU
+    if (action === "student_register") {
+      const nisn = String(data.nisn || "").trim();
+      const nama = String(data.nama || "").trim();
+      const email = String(data.email || "").trim().toLowerCase();
+      const password = String(data.password || "").trim();
+
+      if (!nisn || !nama || !email || !password) {
+        return jsonResponse({ status: "error", message: "Nama, email, NISN, dan password wajib diisi." });
+      }
+
+      const authSheet = getOrCreateStudentAuthSheet();
+      const rows = authSheet.getDataRange().getValues();
+      for (let i = 1; i < rows.length; i++) {
+        if (String(rows[i][1]).trim() === nisn) {
+          return jsonResponse({ status: "error", message: "NISN sudah terdaftar. Silakan login menggunakan password Anda." });
+        }
+        if (String(rows[i][3]).trim().toLowerCase() === email) {
+          return jsonResponse({ status: "error", message: "Email sudah terdaftar. Silakan login menggunakan password Anda." });
+        }
+      }
+
+      const now = Utilities.formatDate(new Date(), "Asia/Jakarta", "yyyy-MM-dd HH:mm:ss");
+      authSheet.appendRow([now, nisn, nama, email, password, ""]);
+
+      return jsonResponse({
+        status: "success",
+        student: { nisn: nisn, nama: nama, email: email, regCode: "" }
+      });
+    }
+
+    // B. LOGIN SISWA
+    if (action === "student_login") {
+      const identifier = String(data.identifier || "").trim().toLowerCase();
+      const password = String(data.password || "").trim();
+
+      const authSheet = getOrCreateStudentAuthSheet();
+      const rows = authSheet.getDataRange().getValues();
+      for (let i = 1; i < rows.length; i++) {
+        const rowNisn = String(rows[i][1] || "").trim().toLowerCase();
+        const rowEmail = String(rows[i][3] || "").trim().toLowerCase();
+        const rowPass = String(rows[i][4] || "").trim();
+        if ((rowNisn === identifier || rowEmail === identifier) && rowPass === password) {
+          const nisnExact = String(rows[i][1]).trim();
+          const submission = findRegistrationByNisn(nisnExact);
+          return jsonResponse({
+            status: "success",
+            student: {
+              nisn: nisnExact,
+              nama: String(rows[i][2] || "").trim(),
+              email: String(rows[i][3] || "").trim(),
+              regCode: submission ? submission.regCode : String(rows[i][5] || "").trim()
+            },
+            submission: submission
+          });
+        }
+      }
+      return jsonResponse({ status: "error", message: "NISN/Email atau Password tidak sesuai." });
+    }
 
     // 1. LOGIN ADMIN / STAF
     if (action === "login") {
@@ -241,7 +340,7 @@ function doPost(e) {
         return jsonResponse({ status: "error", message: "Sesi tidak valid." });
       }
       if (user.role !== "admin") {
-        return jsonResponse({ status: "error", message: "Akses ditolak: Akun Staf tidak diizinkan memverifikasi atau mengedit data siswa baru." });
+        return jsonResponse({ status: "error", message: "Akses ditolak: Akun Staf hanya diizinkan melihat dan menarik data." });
       }
 
       const sheet = getOrCreateSheet();
@@ -272,42 +371,14 @@ function doPost(e) {
       return jsonResponse({ status: "success", message: "Data pendaftar berhasil diperbarui." });
     }
 
-    // 4. SIMPAN & PUBLIKASIKAN KONTEN CMS WEBSITE (ADMIN & STAF)
-    // 3B. HAPUS DATA PENDAFTAR (KHUSUS ADMIN)
-    if (action === "delete") {
-      const user = authenticateUser(data.username, data.password);
-      if (!user) {
-        return jsonResponse({ status: "error", message: "Sesi tidak valid." });
-      }
-      if (user.role !== "admin") {
-        return jsonResponse({ status: "error", message: "Akses ditolak: Akun Staf tidak diizinkan menghapus data." });
-      }
-
-      const sheet = getOrCreateSheet();
-      const values = sheet.getDataRange().getValues();
-      const targetCode = String(data.regCode || "").trim();
-      let targetRow = -1;
-      for (let i = 1; i < values.length; i++) {
-        if (String(values[i][1]).trim() === targetCode) {
-          targetRow = i + 1;
-          break;
-        }
-      }
-      if (targetRow === -1) {
-        return jsonResponse({ status: "error", message: "Data pendaftar tidak ditemukan." });
-      }
-
-      sheet.deleteRow(targetRow);
-      return jsonResponse({ status: "success", message: "Data pendaftar berhasil dihapus." });
-    }
-
+    // 4. SIMPAN & PUBLIKASIKAN KONTEN CMS WEBSITE (KHUSUS ADMIN)
     if (action === "save_cms") {
       const user = authenticateUser(data.username, data.password);
       if (!user) {
         return jsonResponse({ status: "error", message: "Sesi tidak valid." });
       }
-      if (user.role !== "admin" && user.role !== "staf") {
-        return jsonResponse({ status: "error", message: "Akses ditolak." });
+      if (user.role !== "admin") {
+        return jsonResponse({ status: "error", message: "Akses ditolak: Akun Staf tidak diizinkan mengubah konten CMS." });
       }
 
       const cmsSheet = getOrCreateCmsSheet();
@@ -332,74 +403,7 @@ function doPost(e) {
       return jsonResponse({ status: "success", updatedAt: now, message: "Konten CMS berhasil dipublikasikan." });
     }
 
-    // 5. MANAJEMEN USER CMS (KHUSUS ADMIN)
-    if (action === "list_users") {
-      const user = authenticateUser(data.username, data.password);
-      if (!user || user.role !== "admin") {
-        return jsonResponse({ status: "error", message: "Akses ditolak: Hanya Admin yang dapat mengelola user." });
-      }
-      const usersSheet = getOrCreateUsersSheet();
-      const rows = usersSheet.getDataRange().getValues();
-      const users = [];
-      for (let i = 1; i < rows.length; i++) {
-        if (!rows[i][0]) continue;
-        users.push({
-          username: String(rows[i][0]).trim(),
-          name: String(rows[i][2] || rows[i][0]).trim(),
-          role: String(rows[i][3] || "staf").trim().toLowerCase()
-        });
-      }
-      return jsonResponse({ status: "success", users: users });
-    }
-
-    if (action === "add_user") {
-      const user = authenticateUser(data.username, data.password);
-      if (!user || user.role !== "admin") {
-        return jsonResponse({ status: "error", message: "Akses ditolak: Hanya Admin yang dapat menambah user." });
-      }
-      const newU = String(data.newUsername || "").trim();
-      const newP = String(data.newPassword || "").trim();
-      const newN = String(data.newName || "").trim();
-      const newR = String(data.newRole || "staf").trim().toLowerCase();
-      if (!newU || !newP || !newN) {
-        return jsonResponse({ status: "error", message: "Username, password, dan nama lengkap wajib diisi." });
-      }
-      if (newR !== "admin" && newR !== "staf") {
-        return jsonResponse({ status: "error", message: "Level user harus admin atau staf." });
-      }
-
-      const usersSheet = getOrCreateUsersSheet();
-      const rows = usersSheet.getDataRange().getValues();
-      for (let i = 1; i < rows.length; i++) {
-        if (String(rows[i][0]).trim().toLowerCase() === newU.toLowerCase()) {
-          return jsonResponse({ status: "error", message: "Username sudah terdaftar." });
-        }
-      }
-      usersSheet.appendRow([newU, newP, newN, newR]);
-      return jsonResponse({ status: "success", message: "User baru berhasil ditambahkan." });
-    }
-
-    if (action === "delete_user") {
-      const user = authenticateUser(data.username, data.password);
-      if (!user || user.role !== "admin") {
-        return jsonResponse({ status: "error", message: "Akses ditolak: Hanya Admin yang dapat menghapus user." });
-      }
-      const targetU = String(data.targetUsername || "").trim();
-      if (!targetU || targetU === user.username) {
-        return jsonResponse({ status: "error", message: "Tidak dapat menghapus akun yang sedang aktif." });
-      }
-      const usersSheet = getOrCreateUsersSheet();
-      const rows = usersSheet.getDataRange().getValues();
-      for (let i = 1; i < rows.length; i++) {
-        if (String(rows[i][0]).trim() === targetU) {
-          usersSheet.deleteRow(i + 1);
-          return jsonResponse({ status: "success", message: "User berhasil dihapus." });
-        }
-      }
-      return jsonResponse({ status: "error", message: "User tidak ditemukan." });
-    }
-
-    // 6. PENDAFTARAN SISWA BARU (PUBLIK)
+    // 5. PENDAFTARAN SISWA BARU / KIRIM FORMULIR LENGKAP DARI PORTAL SISWA
     const sheet = getOrCreateSheet();
     const folder = getOrCreateFolder();
 
@@ -415,6 +419,8 @@ function doPost(e) {
     const linkKtpIbu = saveBase64File(data.file_ktp_ibu, filePrefix + "_KTP_Ibu", folder);
     const linkKtpWali = saveBase64File(data.file_ktp_wali, filePrefix + "_KTP_Wali", folder);
     const linkPasFoto = saveBase64File(data.file_pas_foto, filePrefix + "_Foto_3x4", folder);
+    const linkAkta = saveBase64File(data.file_akta, filePrefix + "_Akta_Kelahiran", folder);
+    const linkKK = saveBase64File(data.file_kk, filePrefix + "_Kartu_Keluarga", folder);
 
     const row = [
       now, regCode, status, schedule,
@@ -432,10 +438,23 @@ function doPost(e) {
       data.npsn_asal || "", data.nama_sekolah_asal || "", data.school_status || "",
       data.tahun_lulus || "", data.jurusan_satu || "", data.jurusan_dua || "",
       data.mondok || "", data.nama_pondok || "", data.nama_kyai || "",
-      data.hp_kyai || "", data.alamat_pondok || "", linkPasFoto
+      data.hp_kyai || "", data.alamat_pondok || "", linkPasFoto,
+      linkAkta, linkKK
     ];
 
     sheet.appendRow(row);
+
+    // Update kode registrasi di Akun_Siswa jika ada
+    if (data.nisn) {
+      const authSheet = getOrCreateStudentAuthSheet();
+      const authRows = authSheet.getDataRange().getValues();
+      for (let i = 1; i < authRows.length; i++) {
+        if (String(authRows[i][1]).trim() === String(data.nisn).trim()) {
+          authSheet.getRange(i + 1, 6).setValue(regCode);
+          break;
+        }
+      }
+    }
 
     return jsonResponse({
       status: "success",
@@ -476,7 +495,7 @@ function doGet(e) {
     }
 
     if (action !== "check") {
-      return jsonResponse({ status: "ok", message: "API Website, CMS, User & SPMB SMK MEKANIKA aktif." });
+      return jsonResponse({ status: "ok", message: "API Website, CMS, Akun Siswa & SPMB SMK MEKANIKA aktif." });
     }
 
     const query = (e.parameter.q || "").trim().toLowerCase();
