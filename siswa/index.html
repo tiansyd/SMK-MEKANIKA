@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Portal Siswa SPMB SMK MEKANIKA 2025/2026</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <style>
+    @layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } }
+    html { scrollbar-width: auto; scrollbar-color: #94a3b8 #eef0ff; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #eef0ff; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+    @media print {
+      .no-print { display: none !important; }
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    if (typeof tailwind !== "undefined") {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-lowest": "#ffffff",
+              "outline": "#757684",
+              "secondary-fixed": "#ffdbce",
+              "surface": "#faf8ff",
+              "primary-container": "#1e40af",
+              "error-container": "#ffdad6",
+              "inverse-surface": "#283044",
+              "on-surface": "#131b2e",
+              "on-surface-variant": "#444653",
+              "secondary-container": "#fd651e",
+              "surface-container": "#eaedff",
+              "secondary": "#a73a00",
+              "primary-fixed": "#dde1ff",
+              "tertiary-fixed": "#89f5e7",
+              "error": "#ba1a1a",
+              "surface-container-low": "#f2f3ff",
+              "outline-variant": "#c4c5d5",
+              "primary": "#00288e",
+              "on-primary": "#ffffff",
+              "surface-container-high": "#e2e7ff",
+              "on-secondary-fixed-variant": "#7f2b00",
+              "inverse-on-surface": "#eef0ff",
+              "tertiary": "#003c36"
+            },
+            fontFamily: {
+              "sans": ["Plus Jakarta Sans", "sans-serif"],
+              "mono": ["JetBrains Mono", "monospace"]
+            }
+          }
+        }
+      };
+    }
+  </script>
+</head>
+<body class="bg-surface font-sans text-on-surface antialiased min-h-screen">
+
+  <!-- LOGIN SISWA VIEW (SEBELUM LOGIN: TIDAK ADA DATA YANG DITAMPILKAN) -->
+  <section class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-surface via-surface-container-low to-surface-container-high" id="studentLoginView">
+    <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl shadow-xl border border-outline-variant/40 p-6 sm:p-8 flex flex-col gap-5">
+      <div class="flex flex-col items-center text-center gap-2">
+        <img alt="Logo SMK MEKANIKA" class="h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVcL5yeSfilva2HLJTGVIBFbs8uj_bSXdmQDYcQPvpquX9FHsk2e4Pbqkk_d9HezwvPXxSKYJy_2vkzFIt3I53KJE8XYYdX-EWBgYVkSiDTitYyuZTEiPjYutt-mR0-CG0cQwvKCBm2ru3w-pK9dds5f-bSJlJHCsj9eZeFQIgxOWskXdtY_iuFwQGYrH6RDcwbWxTD28hm1wDtPzafDZ5tbOXGf4oCl3kf9SYLXbf" />
+        <span class="px-2.5 py-0.5 rounded bg-primary text-on-primary font-mono text-xs font-bold">PORTAL CALON SISWA</span>
+        <h1 class="text-2xl font-bold text-primary tracking-tight">Login Calon Siswa</h1>
+        <p class="text-sm text-on-surface-variant">Masuk untuk melihat status verifikasi, notifikasi dari panitia, serta berkas yang sudah Anda unggah.</p>
+      </div>
+
+      <div class="hidden p-3 rounded-lg bg-error-container text-error text-sm font-medium flex items-center gap-2" id="studentLoginError">
+        <span class="material-symbols-outlined text-lg">error</span>
+        <span id="studentLoginErrorText">NISN/Kode Registrasi atau password salah.</span>
+      </div>
+
+      <form class="flex flex-col gap-4" id="studentLoginForm">
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-semibold text-on-surface" for="studentIdInput">NISN atau Kode Registrasi</label>
+          <div class="relative">
+            <input class="w-full h-11 pl-10 pr-4 rounded-lg bg-surface border border-outline-variant/50 text-sm font-mono focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none" id="studentIdInput" placeholder="Contoh: 0087123456 atau MEK-2025-0001" required="" type="text" />
+            <span class="material-symbols-outlined text-outline text-lg absolute left-3 top-3">badge</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-semibold text-on-surface" for="studentPwdInput">Password Akun</label>
+          <div class="relative">
+            <input class="w-full h-11 pl-10 pr-11 rounded-lg bg-surface border border-outline-variant/50 text-sm focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none" id="studentPwdInput" placeholder="Password yang dibuat saat mendaftar" required="" type="password" />
+            <span class="material-symbols-outlined text-outline text-lg absolute left-3 top-3">lock</span>
+            <button aria-label="Lihat Password" class="absolute right-3 top-2.5 text-outline hover:text-primary" onclick="toggleStudentPwd()" type="button">
+              <span class="material-symbols-outlined text-lg" id="studentEyeIcon">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="w-full h-11 rounded-lg bg-primary text-on-primary font-semibold text-sm hover:bg-primary-container transition-colors flex items-center justify-center gap-2 shadow-sm disabled:opacity-60" id="studentLoginBtn" type="submit">
+          <span class="material-symbols-outlined text-lg">login</span>
+          <span id="studentLoginBtnText">Masuk ke Portal Siswa</span>
+        </button>
+      </form>
+
+      <div class="flex items-center justify-between pt-3 border-t border-surface-container text-xs text-on-surface-variant">
+        <span>Belum mendaftar?</span>
+        <button class="font-bold text-secondary hover:underline" onclick="goRoute('pendaftaran')" type="button">Isi Formulir Pendaftaran →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD SISWA (HANYA TAMPIL SETELAH LOGIN) -->
+  <div class="hidden min-h-screen flex-col" id="studentDashboardView">
+    <header class="sticky top-0 z-30 bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant/40 no-print">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img alt="Logo SMK MEKANIKA" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVcL5yeSfilva2HLJTGVIBFbs8uj_bSXdmQDYcQPvpquX9FHsk2e4Pbqkk_d9HezwvPXxSKYJy_2vkzFIt3I53KJE8XYYdX-EWBgYVkSiDTitYyuZTEiPjYutt-mR0-CG0cQwvKCBm2ru3w-pK9dds5f-bSJlJHCsj9eZeFQIgxOWskXdtY_iuFwQGYrH6RDcwbWxTD28hm1wDtPzafDZ5tbOXGf4oCl3kf9SYLXbf" />
+          <div>
+            <div class="font-bold text-primary text-base leading-tight">Portal Siswa SPMB</div>
+            <div class="text-xs text-on-surface-variant" id="headerStudentName">Calon Siswa</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="px-3 py-2 rounded-lg bg-surface-container text-primary text-xs font-semibold hover:bg-surface-container-high flex items-center gap-1" onclick="refreshStudentData()" type="button">
+            <span class="material-symbols-outlined text-base">refresh</span>
+            <span class="hidden sm:inline">Perbarui</span>
+          </button>
+          <button class="px-3 py-2 rounded-lg border border-outline-variant/60 text-on-surface text-xs font-semibold hover:bg-error-container hover:text-error flex items-center gap-1" onclick="studentLogout()" type="button">
+            <span class="material-symbols-outlined text-base">logout</span>
+            <span>Keluar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6 flex-1">
+      <!-- 1. NOTIFIKASI DARI ADMIN -->
+      <div class="p-4 sm:p-5 rounded-2xl border shadow-sm flex items-start gap-3.5" id="adminNotifBanner">
+        <span class="material-symbols-outlined text-2xl mt-0.5" id="adminNotifIcon">notifications_active</span>
+        <div class="flex-1">
+          <div class="font-mono text-xs font-bold uppercase mb-1" id="adminNotifTitle">Notifikasi Panitia SPMB</div>
+          <p class="text-sm leading-relaxed font-medium" id="adminNotifText">Memuat pesan panitia...</p>
+        </div>
+      </div>
+
+      <!-- 2. RINGKASAN PENDAFTARAN & KARTU UJIAN -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/30 shadow-sm flex flex-col gap-4">
+          <div class="flex items-center justify-between border-b border-surface-container pb-3">
+            <div>
+              <span class="font-mono text-xs text-on-surface-variant uppercase">Kode Registrasi</span>
+              <div class="text-2xl font-extrabold font-mono text-primary" id="dashRegCode">MEK-2025-0001</div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold border" id="dashStatusBadge">Menunggu Verifikasi</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm" id="dashInfoGrid"></div>
+
+          <div class="pt-2 flex flex-wrap gap-2 no-print">
+            <button class="px-4 py-2.5 rounded-lg bg-primary text-on-primary text-sm font-semibold hover:bg-primary-container inline-flex items-center gap-1.5" onclick="window.print()" type="button">
+              <span class="material-symbols-outlined text-base">print</span>
+              <span>Cetak Kartu &amp; Bukti</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. BERKAS YANG SUDAH DIUPLOAD + UPLOAD ULANG -->
+        <div class="lg:col-span-5 bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/30 shadow-sm flex flex-col gap-4 no-print">
+          <div>
+            <h2 class="text-lg font-bold text-primary">Berkas Terunggah</h2>
+            <p class="text-xs text-on-surface-variant">Klik "Lihat File" untuk memeriksa kejelasan foto, atau "Upload Ulang" jika ada catatan perbaikan dari Admin.</p>
+          </div>
+
+          <div class="flex flex-col gap-3" id="uploadedFilesList"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div class="fixed bottom-6 right-6 z-50 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-lg shadow-xl hidden items-center gap-2 text-sm no-print" id="studentToast">
+    <span class="material-symbols-outlined text-tertiary-fixed text-lg">check_circle</span>
+    <span id="studentToastText">Berhasil.</span>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxl4hVII4tMEKn__WSPn78EJ1xSJOa345ZERrMsFgcK1gKL3cVJ6x2tXcFbzAr9Mu8l/exec";
+    const STUDENT_SESSION_KEY = "spmb_student_session_v1";
+
+    let studentCreds = null;
+    let studentData = null;
+
+    function showToast(msg) {
+      const toast = document.getElementById("studentToast");
+      document.getElementById("studentToastText").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      setTimeout(() => { toast.classList.add("hidden"); toast.classList.remove("flex"); }, 3500);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function goRoute(route) {
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        window.location.href = "../" + route + "/";
+      } else {
+        showToast("Di hosting Anda, ini menuju halaman /" + route);
+      }
+    }
+
+    function toggleStudentPwd() {
+      const inp = document.getElementById("studentPwdInput");
+      const icon = document.getElementById("studentEyeIcon");
+      if (inp.type === "password") { inp.type = "text"; icon.textContent = "visibility_off"; }
+      else { inp.type = "password"; icon.textContent = "visibility"; }
+    }
+
+    async function handleStudentLogin(e) {
+      e.preventDefault();
+      const identifier = document.getElementById("studentIdInput").value.trim();
+      const password = document.getElementById("studentPwdInput").value.trim();
+      const errBox = document.getElementById("studentLoginError");
+      const errText = document.getElementById("studentLoginErrorText");
+      const btn = document.getElementById("studentLoginBtn");
+      const txt = document.getElementById("studentLoginBtnText");
+
+      errBox.classList.add("hidden");
+      btn.disabled = true;
+      txt.textContent = "Memeriksa Akun...";
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "student_login", identifier, password })
+        });
+        const data = await res.json();
+        if (data.status !== "success" || !data.student) {
+          throw new Error(data.message || "Gagal login.");
+        }
+        studentCreds = { identifier, password };
+        studentData = data.student;
+        try { sessionStorage.setItem(STUDENT_SESSION_KEY, JSON.stringify(studentCreds)); } catch (_) {}
+        renderStudentDashboard();
+      } catch (err) {
+        errText.textContent = err.message || "NISN/Kode Registrasi atau password salah.";
+        errBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        txt.textContent = "Masuk ke Portal Siswa";
+      }
+    }
+
+    async function refreshStudentData() {
+      if (!studentCreds) return;
+      showToast("Memperbarui data dari Google Sheets...");
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "student_login", identifier: studentCreds.identifier, password: studentCreds.password })
+        });
+        const data = await res.json();
+        if (data.status === "success" && data.student) {
+          studentData = data.student;
+          renderStudentDashboard();
+          showToast("Data terbaru dimuat.");
+        }
+      } catch (err) {
+        showToast("Gagal memperbarui data.");
+      }
+    }
+
+    function renderStudentDashboard() {
+      document.getElementById("studentLoginView").classList.add("hidden");
+      document.getElementById("studentDashboardView").classList.remove("hidden");
+      document.getElementById("studentDashboardView").classList.add("flex");
+
+      const s = studentData;
+      document.getElementById("headerStudentName").textContent = `${s.nama_siswa} (${s.nisn})`;
+      document.getElementById("dashRegCode").textContent = s.regCode;
+
+      const st = s.selectionStatus || "Menunggu Verifikasi";
+      const badge = document.getElementById("dashStatusBadge");
+      badge.textContent = st;
+      if (st.includes("Perlu Perbaikan") || st.includes("Tidak Lolos")) {
+        badge.className = "px-3 py-1 rounded-full text-xs font-bold border bg-error-container text-error border-error/30";
+      } else if (st.includes("Terverifikasi") || st.includes("Lulus")) {
+        badge.className = "px-3 py-1 rounded-full text-xs font-bold border bg-tertiary-fixed/40 text-tertiary border-tertiary/30";
+      } else {
+        badge.className = "px-3 py-1 rounded-full text-xs font-bold border bg-secondary-fixed text-on-secondary-fixed-variant border-secondary-fixed-dim";
+      }
+
+      // Notifikasi Admin
+      const notifBanner = document.getElementById("adminNotifBanner");
+      const notifIcon = document.getElementById("adminNotifIcon");
+      const notifTitle = document.getElementById("adminNotifTitle");
+      const notifText = document.getElementById("adminNotifText");
+      const note = (s.catatan_admin || "").trim();
+
+      if (note) {
+        const isWarning = st.includes("Perlu Perbaikan") || note.toLowerCase().includes("buram") || note.toLowerCase().includes("kurang") || note.toLowerCase().includes("ulang");
+        notifBanner.className = isWarning
+          ? "p-4 sm:p-5 rounded-2xl border shadow-sm flex items-start gap-3.5 bg-error-container/60 border-error/40 text-error"
+          : "p-4 sm:p-5 rounded-2xl border shadow-sm flex items-start gap-3.5 bg-tertiary-fixed/30 border-tertiary/30 text-tertiary";
+        notifIcon.textContent = isWarning ? "warning" : "mark_email_read";
+        notifTitle.textContent = isWarning ? "Pesan Penting dari Admin (Perlu Tindakan)" : "Notifikasi dari Panitia SPMB";
+        notifText.textContent = note;
+      } else {
+        notifBanner.className = "p-4 sm:p-5 rounded-2xl border shadow-sm flex items-start gap-3.5 bg-surface-container border-primary/20 text-primary";
+        notifIcon.textContent = "hourglass_top";
+        notifTitle.textContent = "Status Berkas";
+        notifText.textContent = "Belum ada catatan khusus dari Admin. Berkas Anda sedang dalam antrean pemeriksaan panitia.";
+      }
+
+      // Info Grid
+      const field = (label, val) => `
+        <div class="p-3 rounded-xl bg-surface border border-outline-variant/30">
+          <div class="text-xs text-on-surface-variant">${label}</div>
+          <div class="font-semibold text-on-surface mt-0.5">${escapeHtml(val || "-")}</div>
+        </div>
+      `;
+      document.getElementById("dashInfoGrid").innerHTML = [
+        field("Nama Lengkap", s.nama_siswa),
+        field("NISN / NIK", `${s.nisn} / ${s.nik_siswa}`),
+        field("Asal Sekolah", s.nama_sekolah_asal),
+        field("Jadwal Uji Diagnostik", s.schedule),
+        field("Jurusan Pilihan 1", s.jurusan_satu),
+        field("Jurusan Pilihan 2", s.jurusan_dua)
+      ].join("");
+
+      // Uploaded Files + Reupload
+      const docs = [
+        { key: "pas_foto", label: "Pas Foto 3x4", url: s.link_pas_foto, accept: ".jpg,.jpeg,.png" },
+        { key: "ktp_ayah", label: "Foto/Scan KTP Ayah", url: s.link_ktp_ayah, accept: ".jpg,.jpeg,.png,.pdf" },
+        { key: "ktp_ibu", label: "Foto/Scan KTP Ibu", url: s.link_ktp_ibu, accept: ".jpg,.jpeg,.png,.pdf" },
+        { key: "ktp_wali", label: "Foto/Scan KTP Wali (Opsional)", url: s.link_ktp_wali, accept: ".jpg,.jpeg,.png,.pdf" }
+      ];
+
+      document.getElementById("uploadedFilesList").innerHTML = docs.map((d) => {
+        const hasFile = d.url && d.url.startsWith("http");
+        const viewBtn = hasFile
+          ? `<a class="px-3 py-1.5 rounded-lg bg-surface-container text-primary text-xs font-semibold hover:bg-surface-container-high inline-flex items-center gap-1" href="${escapeHtml(d.url)}" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-sm">visibility</span>Lihat File</a>`
+          : `<span class="text-xs text-on-surface-variant">Belum diunggah</span>`;
+
+        return `
+          <div class="p-3 rounded-xl bg-surface border border-outline-variant/30 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-semibold text-sm text-on-surface">${d.label}</div>
+              <div class="mt-1">${viewBtn}</div>
+            </div>
+            <label class="px-3 py-1.5 rounded-lg bg-secondary-container text-surface-container-lowest text-xs font-semibold cursor-pointer hover:bg-secondary inline-flex items-center gap-1 shrink-0">
+              <span class="material-symbols-outlined text-sm">upload</span>
+              <span>Upload Ulang</span>
+              <input accept="${d.accept}" class="hidden" onchange="reuploadStudentFile(this, '${d.key}')" type="file" />
+            </label>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function reuploadStudentFile(input, fileType) {
+      if (!input.files || !input.files[0]) return;
+      const file = input.files[0];
+      if (file.size > 2 * 1024 * 1024) {
+        showToast("Ukuran berkas maksimal 2MB.");
+        input.value = "";
+        return;
+      }
+
+      showToast("Mengunggah berkas baru ke Google Drive...");
+      const reader = new FileReader();
+      reader.onload = async function (e) {
+        const result = String(e.target.result || "");
+        const base64 = result.includes(",") ? result.split(",")[1] : result;
+        try {
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "student_reupload",
+              identifier: studentCreds.identifier,
+              password: studentCreds.password,
+              fileType: fileType,
+              fileObj: { name: file.name, type: file.type || "application/octet-stream", base64 }
+            })
+          });
+          const data = await res.json();
+          if (data.status !== "success") throw new Error(data.message || "Gagal mengunggah ulang.");
+          studentData = data.student;
+          renderStudentDashboard();
+          showToast("Berkas berhasil diperbarui!");
+        } catch (err) {
+          showToast("Gagal: " + (err.message || "Coba lagi."));
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function studentLogout() {
+      studentCreds = null;
+      studentData = null;
+      try { sessionStorage.removeItem(STUDENT_SESSION_KEY); } catch (_) {}
+      document.getElementById("studentDashboardView").classList.add("hidden");
+      document.getElementById("studentDashboardView").classList.remove("flex");
+      document.getElementById("studentLoginView").classList.remove("hidden");
+      document.getElementById("studentPwdInput").value = "";
+    }
+
+    document.getElementById("studentLoginForm").addEventListener("submit", handleStudentLogin);
+
+    try {
+      const saved = sessionStorage.getItem(STUDENT_SESSION_KEY);
+      if (saved) {
+        studentCreds = JSON.parse(saved);
+        if (studentCreds && studentCreds.identifier) {
+          refreshStudentData();
+        }
+      }
+    } catch (_) {}
+  </script>
+</body>
+</html>

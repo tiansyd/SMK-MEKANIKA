@@ -1,19 +1,11 @@
-PANDUAN UPLOAD WEBSITE, PENDAFTARAN & CMS KE HOSTING TERPISAH
+PANDUAN UPLOAD WEBSITE, PENDAFTARAN, PORTAL SISWA & CMS
 ====================================================================
-URL Google Apps Script Anda sudah otomatis tertanam di seluruh file:
-https://script.google.com/macros/s/AKfycbxl4hVII4tMEKn__WSPn78EJ1xSJOa345ZERrMsFgcK1gKL3cVJ6x2tXcFbzAr9Mu8l/exec
-
 STRUKTUR FOLDER DI HOSTING (ekstrak isi ZIP ini ke public_html):
 - public_html/index.html              -> Halaman Utama & Detail Jurusan (/)
-- public_html/pendaftaran/index.html  -> Formulir Pendaftaran & Chatbot (/pendaftaran)
-- public_html/admin/index.html        -> Login 2 Level (Admin & Staf) + CMS + SPMB (/admin)
+- public_html/pendaftaran/index.html  -> Formulir Pendaftaran + Buat Password (/pendaftaran)
+- public_html/siswa/index.html        -> Login Siswa: Lihat Berkas, Notifikasi Admin & Upload Ulang (/siswa)
+- public_html/admin/index.html        -> Login Admin & Staf + CMS + Verifikasi & Kirim Notifikasi (/admin)
 
-LANGKAH PENTING DI GOOGLE APPS SCRIPT:
-1. Buka Google Sheet Anda > Ekstensi > Apps Script.
-2. Ganti seluruh isi Code.gs dengan file `Code.gs` terbaru dari ZIP ini (sudah mendukung CMS_Content).
-3. Klik Deploy > Manage deployments > ikon Pensil (Edit) > pilih Version: New version > Deploy.
-
-AKUN LOGIN PORTAL (/admin):
-- Admin (Full Akses: Verifikasi, Edit Pendaftar, Tarik Data, Edit & Publish CMS): admin / admin123
-- Staf (Terbatas: Hanya View Data Pendaftar, View CMS & Tarik Data CSV): staf / staf123
-Segera ubah password di tab "Users" pada Google Sheets Anda.
+LANGKAH WAJIB DI GOOGLE APPS SCRIPT:
+1. Ganti seluruh isi Code.gs di Apps Script dengan file `Code.gs` terbaru dari ZIP ini.
+2. Klik Deploy > Manage deployments > ikon Pensil (Edit) > Version: New version > Deploy.
