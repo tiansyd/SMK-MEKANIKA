@@ -956,6 +956,7 @@
         <div class="font-semibold text-on-surface" id="deleteStudentNameText">-</div>
       </div>
       <input id="deleteTargetRegCode" type="hidden" />
+      <input id="deleteTargetRowIndex" type="hidden" />
       <div class="flex justify-end gap-2 pt-2">
         <button class="px-4 py-2 rounded-lg bg-surface-container text-on-surface text-sm font-semibold hover:bg-surface-container-high" onclick="closeModal('deleteConfirmModal')" type="button">Batal</button>
         <button class="px-4 py-2 rounded-lg bg-error text-on-primary text-sm font-semibold hover:opacity-90 flex items-center gap-1.5 disabled:opacity-60" id="confirmDeleteBtn" onclick="confirmDeleteApplicant()" type="button">
@@ -1962,7 +1963,7 @@
                <span class="material-symbols-outlined text-sm">edit_square</span>
                <span>Verifikasi / Edit</span>
              </button>
-             <button class="px-2.5 py-1.5 rounded bg-error-container text-error text-xs font-semibold hover:bg-error hover:text-on-primary inline-flex items-center gap-1 transition-colors" onclick="openDeleteModal('${code}')" type="button">
+             <button class="px-2.5 py-1.5 rounded bg-error-container text-error text-xs font-semibold hover:bg-error hover:text-on-primary inline-flex items-center gap-1 transition-colors" onclick="openDeleteModal('${code}', ${Number(item.rowIndex || 0)})" type="button">
                <span class="material-symbols-outlined text-sm">delete</span>
                <span>Hapus</span>
              </button>`
@@ -2086,14 +2087,17 @@
       }
     }
 
-    function openDeleteModal(regCode) {
+    function openDeleteModal(regCode, rowIndex) {
       if (!currentSession || currentSession.role !== "admin") {
         showToast("Akses ditolak: hanya Admin yang dapat menghapus data.");
         return;
       }
-      const item = allApplicants.find((a) => a.regCode === regCode);
+      const item = allApplicants.find((a) =>
+        (rowIndex && a.rowIndex) ? Number(a.rowIndex) === Number(rowIndex) : a.regCode === regCode
+      );
       if (!item) return;
       document.getElementById("deleteTargetRegCode").value = item.regCode;
+      document.getElementById("deleteTargetRowIndex").value = item.rowIndex || "";
       document.getElementById("deleteRegCodeText").textContent = item.regCode;
       document.getElementById("deleteStudentNameText").textContent = item.nama_siswa || "Calon Siswa";
       const m = document.getElementById("deleteConfirmModal");
@@ -2104,6 +2108,7 @@
     async function confirmDeleteApplicant() {
       if (!currentSession || currentSession.role !== "admin") return;
       const regCode = document.getElementById("deleteTargetRegCode").value;
+      const rowIndex = Number(document.getElementById("deleteTargetRowIndex").value || 0);
       const btn = document.getElementById("confirmDeleteBtn");
       const txt = document.getElementById("confirmDeleteText");
       btn.disabled = true;
@@ -2118,13 +2123,18 @@
               action: "delete",
               username: currentSession.username,
               password: currentSession.password,
-              regCode: regCode
+              regCode: regCode,
+              rowIndex: rowIndex
             })
           });
           const data = await res.json();
           if (data.status !== "success") throw new Error(data.message || "Gagal menghapus data.");
+          await fetchApplicants();
+        } else {
+          allApplicants = allApplicants.filter((a) =>
+            (rowIndex && a.rowIndex) ? Number(a.rowIndex) !== rowIndex : a.regCode !== regCode
+          );
         }
-        allApplicants = allApplicants.filter((a) => a.regCode !== regCode);
         updateStats();
         applyFilters();
         closeModal("deleteConfirmModal");

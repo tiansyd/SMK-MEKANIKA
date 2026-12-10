@@ -389,11 +389,53 @@ function doPost(e) {
       return jsonResponse({ status: "success", updatedAt: now, message: "Konten CMS berhasil dipublikasikan." });
     }
 
-    // 7. PENDAFTARAN SISWA BARU (PUBLIK)
+    // 6B. HAPUS DATA PENDAFTAR (KHUSUS ADMIN)
+    if (action === "delete") {
+      const user = authenticateUser(data.username, data.password);
+      if (!user) return jsonResponse({ status: "error", message: "Sesi tidak valid." });
+      if (user.role !== "admin") return jsonResponse({ status: "error", message: "Akses ditolak: hanya Admin yang dapat menghapus data." });
+      const sheet = getOrCreateSheet();
+      const values = sheet.getDataRange().getValues();
+      const targetCode = String(data.regCode || "").trim();
+      const targetRowIdx = Number(data.rowIndex || 0);
+
+      if (targetRowIdx >= 2 && targetRowIdx <= values.length) {
+        if (!targetCode || String(values[targetRowIdx - 1][1]).trim() === targetCode) {
+          sheet.deleteRow(targetRowIdx);
+          return jsonResponse({ status: "success", message: "Data " + (targetCode || ("baris " + targetRowIdx)) + " berhasil dihapus." });
+        }
+      }
+      for (let i = 1; i < values.length; i++) {
+        if (String(values[i][1]).trim() === targetCode) {
+          sheet.deleteRow(i + 1);
+          return jsonResponse({ status: "success", message: "Data " + targetCode + " berhasil dihapus." });
+        }
+      }
+      return jsonResponse({ status: "error", message: "Data tidak ditemukan." });
+    }
+
+    // 7. PENDAFTARAN SISWA BARU (PUBLIK) - Hanya jalan jika action === "register" & data wajib terisi
+    if (action !== "register") {
+      return jsonResponse({ status: "error", message: "Aksi tidak dikenali: " + action });
+    }
+    if (!String(data.nisn || "").trim() || !String(data.nama_siswa || "").trim()) {
+      return jsonResponse({ status: "error", message: "Pendaftaran ditolak: NISN dan Nama Lengkap wajib diisi." });
+    }
+
     const sheet = getOrCreateSheet();
     const folder = getOrCreateFolder();
 
-    const nextNumber = Math.max(sheet.getLastRow(), 1);
+    const existingRows = sheet.getDataRange().getValues();
+    let maxSeq = 0;
+    for (let i = 1; i < existingRows.length; i++) {
+      const codeStr = String(existingRows[i][1] || "");
+      const m = codeStr.match(/(\d+)$/);
+      if (m) {
+        const n = parseInt(m[1], 10);
+        if (n > maxSeq) maxSeq = n;
+      }
+    }
+    const nextNumber = Math.max(maxSeq + 1, sheet.getLastRow(), 1);
     const padded = String(nextNumber).padStart(4, "0");
     const regCode = "MEK-2025-" + padded;
     const status = "Menunggu Verifikasi & Uji Diagnostik";
