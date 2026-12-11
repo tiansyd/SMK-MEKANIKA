@@ -1101,11 +1101,7 @@
           </div>
 
           <div class="flex flex-col sm:flex-row gap-space-sm pt-space-xs no-print">
-            <button class="flex-1 py-2.5 px-space-md rounded bg-primary text-on-primary font-action-label text-action-label hover:bg-primary-container transition-colors flex items-center justify-center gap-1.5" onclick="printTicket()" type="button">
-              <span class="material-symbols-outlined text-lg">print</span>
-              Cetak Bukti Pendaftaran
-            </button>
-            <button class="py-2.5 px-space-md rounded bg-secondary-container text-surface-container-lowest font-action-label text-action-label hover:bg-secondary transition-colors" onclick="goStudentPortal()" type="button">
+            <button class="flex-1 py-2.5 px-space-md rounded bg-secondary-container text-surface-container-lowest font-action-label text-action-label hover:bg-secondary transition-colors flex items-center justify-center gap-1.5" onclick="goStudentPortal()" type="button">
               Login Portal Siswa
             </button>
             <button class="py-2.5 px-space-md rounded bg-surface-container-high text-on-surface font-action-label text-action-label hover:bg-surface-container transition-colors" onclick="closeRegistrationModal()" type="button">
@@ -1524,11 +1520,6 @@
       const modal = document.getElementById("successModal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
-    }
-
-    function printTicket() {
-      window.print();
-      showToast("Menyiapkan tampilan cetak bukti pendaftaran.");
     }
 
     const INFO_CONTENT = {

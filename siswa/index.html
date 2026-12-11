@@ -156,11 +156,16 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm" id="dashInfoGrid"></div>
 
-          <div class="pt-2 flex flex-wrap gap-2 no-print">
-            <button class="px-4 py-2.5 rounded-lg bg-primary text-on-primary text-sm font-semibold hover:bg-primary-container inline-flex items-center gap-1.5" onclick="window.print()" type="button">
-              <span class="material-symbols-outlined text-base">print</span>
-              <span>Cetak Kartu &amp; Bukti</span>
-            </button>
+          <div class="pt-2 flex flex-col gap-2 no-print">
+            <div class="flex flex-wrap items-center gap-2">
+              <button class="px-4 py-2.5 rounded-lg bg-surface-container text-outline text-sm font-semibold inline-flex items-center gap-1.5 cursor-not-allowed opacity-70 transition-colors" disabled="" id="printCardBtn" onclick="printStudentCard()" type="button">
+                <span class="material-symbols-outlined text-base" id="printCardIcon">lock</span>
+                <span id="printCardLabel">Cetak Kartu &amp; Bukti</span>
+              </button>
+            </div>
+            <p class="text-xs text-on-surface-variant" id="printCardNote">
+              Tombol cetak aktif setelah Admin mengubah status Anda menjadi <strong>Terverifikasi - Siap Ujian</strong>.
+            </p>
           </div>
         </div>
 
@@ -331,6 +336,25 @@
         field("Jurusan Pilihan 2", s.jurusan_dua)
       ].join("");
 
+      // Kontrol Tombol Cetak Kartu (Hanya aktif jika status "Terverifikasi - Siap Ujian")
+      const canPrint = st.trim().toLowerCase() === "terverifikasi - siap ujian";
+      const printBtn = document.getElementById("printCardBtn");
+      const printIcon = document.getElementById("printCardIcon");
+      const printNote = document.getElementById("printCardNote");
+      if (canPrint) {
+        printBtn.disabled = false;
+        printBtn.className = "px-4 py-2.5 rounded-lg bg-primary text-on-primary text-sm font-semibold hover:bg-primary-container inline-flex items-center gap-1.5 transition-colors shadow-sm";
+        printIcon.textContent = "print";
+        printNote.className = "text-xs text-tertiary font-medium";
+        printNote.textContent = "Status Anda sudah Terverifikasi - Siap Ujian. Kartu ujian siap dicetak.";
+      } else {
+        printBtn.disabled = true;
+        printBtn.className = "px-4 py-2.5 rounded-lg bg-surface-container text-outline text-sm font-semibold inline-flex items-center gap-1.5 cursor-not-allowed opacity-70 transition-colors";
+        printIcon.textContent = "lock";
+        printNote.className = "text-xs text-on-surface-variant";
+        printNote.innerHTML = 'Tombol cetak aktif setelah Admin mengubah status Anda menjadi <strong>Terverifikasi - Siap Ujian</strong>.';
+      }
+
       // Uploaded Files + Reupload
       const docs = [
         { key: "pas_foto", label: "Pas Foto 3x4", url: s.link_pas_foto, accept: ".jpg,.jpeg,.png" },
@@ -399,6 +423,15 @@
         }
       };
       reader.readAsDataURL(file);
+    }
+
+    function printStudentCard() {
+      const st = (studentData && studentData.selectionStatus) ? studentData.selectionStatus.trim().toLowerCase() : "";
+      if (st !== "terverifikasi - siap ujian") {
+        showToast("Kartu hanya dapat dicetak jika status sudah Terverifikasi - Siap Ujian.");
+        return;
+      }
+      window.print();
     }
 
     function studentLogout() {
