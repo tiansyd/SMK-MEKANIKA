@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <meta content="web_standard" name="shell-type" />
-  <title>Portal SPMB Online SMK MEKANIKA 2025/2026</title>
+  <title>Portal SPMB Online SMK MEKANIKA 2026/2027</title>
   <link href="https://fonts.googleapis.com" rel="preconnect" />
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -145,7 +145,7 @@
   <header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
     <div class="h-20 max-w-7xl mx-auto px-4 md:px-margin flex items-center justify-between gap-4">
       <div class="flex items-center gap-space-md shrink-0">
-        <img alt="Logo SMK MEKANIKA" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVcL5yeSfilva2HLJTGVIBFbs8uj_bSXdmQDYcQPvpquX9FHsk2e4Pbqkk_d9HezwvPXxSKYJy_2vkzFIt3I53KJE8XYYdX-EWBgYVkSiDTitYyuZTEiPjYutt-mR0-CG0cQwvKCBm2ru3w-pK9dds5f-bSJlJHCsj9eZeFQIgxOWskXdtY_iuFwQGYrH6RDcwbWxTD28hm1wDtPzafDZ5tbOXGf4oCl3kf9SYLXbf" />
+        <img alt="Logo SMK MEKANIKA" class="h-8 w-auto object-contain" src="/Asset/Logo/Logo.jpg" />
         <div class="flex flex-col">
           <div class="flex items-center gap-space-sm">
             <span class="font-headline-sm text-headline-sm text-primary tracking-tight">SMK MEKANIKA</span>
@@ -183,7 +183,7 @@
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
             <div class="flex flex-col gap-space-xs">
               <div class="flex items-center gap-space-sm flex-wrap">
-                <span class="px-space-sm py-0.5 rounded bg-primary text-on-primary font-label-code text-label-code">REG-2025/2026</span>
+                <span class="px-space-sm py-0.5 rounded bg-primary text-on-primary font-label-code text-label-code">REG-2026/2027</span>
                 <span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-status text-label-status uppercase">
                   <span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
                   Gelombang 1 Dibuka (Early Bird Sisa 28 Kuota)
@@ -715,12 +715,12 @@
                   <label class="font-action-label text-action-label text-on-surface flex items-center gap-1">
                     Tahun Lulus <span class="text-secondary font-bold">*</span>
                   </label>
-                  <select class="w-full h-11 px-space-md rounded bg-surface text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all border border-outline-variant/30" name="tahun_lulus" required="">
-                    <option selected="" value="2025">2025 (Tahun Ini)</option>
+                  <select class="w-full h-11 px-space-md rounded bg-surface text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 outline-none transition-all border border-outline-variant/30" id="tahunLulusSelect" name="tahun_lulus" required="">
+                    <option selected="" value="2026">2026 (Tahun Ini)</option>
+                    <option value="2025">2025</option>
                     <option value="2024">2024</option>
                     <option value="2023">2023</option>
-                    <option value="2022">2022</option>
-                    <option value="Sebelumnya">Sebelum 2022</option>
+                    <option value="Sebelumnya">Sebelum 2023</option>
                   </select>
                 </div>
               </div>
@@ -947,7 +947,7 @@
                   <span class="w-3 h-3 rounded-full bg-secondary-container"></span>
                   <span class="font-headline-sm text-headline-sm text-primary">Gelombang 1 Reguler</span>
                 </div>
-                <span class="font-label-code text-label-code text-secondary-container mt-1">Batas Akhir: 15 Juli 2025</span>
+                <span class="font-label-code text-label-code text-secondary-container mt-1">Jadwal Tes: H+3 Setelah Daftar (Real-Time)</span>
               </div>
               <div class="w-full h-px bg-surface-container"></div>
               <div class="flex flex-col gap-space-xs">
@@ -1095,7 +1095,7 @@
               </div>
               <div class="flex justify-between">
                 <span>Jadwal Uji Fisik &amp; Teori:</span>
-                <span class="text-on-surface font-semibold">18 Juli 2025 (08:30 WIB)</span>
+                <span class="text-on-surface font-semibold" id="modalSchedule">-</span>
               </div>
             </div>
           </div>
@@ -1190,7 +1190,7 @@
     <div class="max-w-7xl mx-auto px-4 md:px-margin py-space-2xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
       <div class="flex flex-col gap-space-md">
         <div class="flex items-center gap-space-sm">
-          <img alt="Logo SMK MEKANIKA" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVcL5yeSfilva2HLJTGVIBFbs8uj_bSXdmQDYcQPvpquX9FHsk2e4Pbqkk_d9HezwvPXxSKYJy_2vkzFIt3I53KJE8XYYdX-EWBgYVkSiDTitYyuZTEiPjYutt-mR0-CG0cQwvKCBm2ru3w-pK9dds5f-bSJlJHCsj9eZeFQIgxOWskXdtY_iuFwQGYrH6RDcwbWxTD28hm1wDtPzafDZ5tbOXGf4oCl3kf9SYLXbf" />
+          <img alt="Logo SMK MEKANIKA" class="h-8 w-auto object-contain" src="/Asset/Logo/Logo.jpg" />
           <span class="font-headline-sm text-headline-sm text-primary">SMK MEKANIKA</span>
         </div>
         <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
@@ -1203,8 +1203,8 @@
       </div>
 
       <div class="flex flex-col gap-space-sm">
-        <h4 class="font-headline-sm text-headline-sm text-on-surface">Kampus Terpadu</h4>
-        <p class="font-body-sm text-body-sm text-on-surface-variant">Jl. Raya Presisi Industri No. 42, Kompleks Teknologi Terpadu, Jawa Barat, Indonesia 40153</p>
+        <h4 class="font-headline-sm text-headline-sm text-on-surface">SMK MEKANIKA</h4>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">Buntet Pesantren Cirebon</p>
         <div class="flex flex-col gap-1 mt-space-xs">
           <span class="font-body-sm text-body-sm text-on-surface"><strong class="text-primary">Telepon:</strong> (022) 8765-4321</span>
           <span class="font-body-sm text-body-sm text-on-surface"><strong class="text-primary">Email:</strong> spmb@smkmekanika.sch.id</span>
@@ -1237,7 +1237,7 @@
 
     <div class="bg-surface-container-low border-t border-outline-variant">
       <div class="max-w-7xl mx-auto px-4 md:px-margin py-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm font-body-sm text-body-sm text-on-surface-variant">
-        <span>© 2025 Panitia SPMB SMK MEKANIKA. Seluruh Hak Cipta Dilindungi Undang-Undang.</span>
+        <span>© 2026 Panitia SPMB SMK MEKANIKA. Seluruh Hak Cipta Dilindungi Undang-Undang.</span>
         <div class="flex items-center gap-space-md font-label-code text-label-code">
           <span>Sistem Verifikasi Terpadu v2.5</span>
           <span>NPSN: 20219800</span>
@@ -1442,11 +1442,20 @@
       text.textContent = isLoading ? "Mengirim ke Google Sheets..." : "Kirim Formulir Pendaftaran";
     }
 
+    function getRealtimeExamSchedule() {
+      const bulanIndo = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+      const d = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000);
+      if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+      return `${d.getDate()} ${bulanIndo[d.getMonth()]} ${d.getFullYear()} (08:30 WIB)`;
+    }
+
     function showSuccessModal(result) {
       document.getElementById("modalRegCode").textContent = result.regCode;
       document.getElementById("modalStudentName").textContent = result.studentName;
       document.getElementById("modalStudentNisn").textContent = result.nisn;
       document.getElementById("modalMajorOne").textContent = result.majorOne;
+      const schedEl = document.getElementById("modalSchedule");
+      if (schedEl) schedEl.textContent = result.schedule || getRealtimeExamSchedule();
 
       const modal = document.getElementById("successModal");
       modal.classList.remove("hidden");
@@ -1496,14 +1505,15 @@
           try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
           showSuccessModal(resJson);
         } else {
-          const localCode = "MEK-2025-" + String(Math.floor(1000 + Math.random() * 9000));
+          const currentYear = new Date().getFullYear();
+          const localCode = `MEK-${currentYear}-` + String(Math.floor(1000 + Math.random() * 9000));
           const fallbackRecord = {
             regCode: localCode,
             studentName: payload.nama_siswa || "Calon Siswa",
             nisn: payload.nisn || "-",
             majorOne: payload.jurusan_satu || "-",
             status: "Simulasi Lokal (APPS_SCRIPT_URL belum diisi)",
-            schedule: "18 Juli 2025 (08:30 WIB)"
+            schedule: getRealtimeExamSchedule()
           };
           saveSubmissionLocal(fallbackRecord);
           showSuccessModal(fallbackRecord);
@@ -1551,7 +1561,7 @@
         `
       },
       alur: {
-        title: "Alur Pendaftaran SPMB 2025/2026",
+        title: "Alur Pendaftaran SPMB 2026/2027",
         html: `
           <ol class="list-decimal pl-5 flex flex-col gap-2 text-sm text-on-surface">
             <li><strong>Isi Formulir Online:</strong> Lengkapi Data Siswa, Orang Tua, Asal Sekolah, dan Jurusan lalu unggah berkas KTP &amp; Pas Foto 3x4.</li>
@@ -1588,7 +1598,7 @@
           <div class="flex flex-col gap-3 text-sm">
             <div class="p-3 rounded-lg bg-secondary-fixed/40 border border-secondary-fixed-dim">
               <div class="font-bold text-secondary">Gelombang 1 (Sedang Dibuka)</div>
-              <p class="text-on-surface mt-1">Pendaftaran hingga <strong>15 Juli 2025</strong> · Uji Diagnostik: <strong>18 Juli 2025 (08:30 WIB)</strong>.</p>
+              <p class="text-on-surface mt-1">Pendaftaran dibuka <strong>Real-Time</strong> · Uji Diagnostik dijadwalkan otomatis <strong>H+3 setelah mendaftar (08:30 WIB)</strong>.</p>
             </div>
             <div class="p-3 rounded-lg bg-surface border border-outline-variant/30">
               <div class="font-bold text-primary">Gelombang 2 (Reguler)</div>
@@ -1604,7 +1614,7 @@
             <p class="text-on-surface-variant">Masuk menggunakan <strong>NISN</strong> dan <strong>Kode Registrasi</strong> Anda untuk melihat kelengkapan formulir yang sudah/belum diupload serta notifikasi perbaikan berkas dari admin.</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <input id="portalNisnInput" type="text" maxlength="10" placeholder="NISN (10 Digit)" class="h-10 px-3 rounded bg-surface border border-outline-variant/40 text-on-surface font-label-code outline-none focus:ring-2 focus:ring-primary/20" />
-              <input id="portalRegCodeInput" type="text" placeholder="Kode Registrasi (MEK-2025-...)" class="h-10 px-3 rounded bg-surface border border-outline-variant/40 text-on-surface font-label-code outline-none focus:ring-2 focus:ring-primary/20" />
+              <input id="portalRegCodeInput" type="text" placeholder="Kode Registrasi (MEK-2026-...)" class="h-10 px-3 rounded bg-surface border border-outline-variant/40 text-on-surface font-label-code outline-none focus:ring-2 focus:ring-primary/20" />
             </div>
             <button type="button" id="portalLoginBtn" onclick="loginStudentPortal()" class="w-full h-10 rounded bg-primary text-on-primary font-action-label hover:bg-primary-container transition-colors flex items-center justify-center gap-2">
               <span class="material-symbols-outlined text-base">login</span>
@@ -1847,7 +1857,7 @@
     function getChatbotReply(rawText) {
       const q = rawText.toLowerCase();
       if (/^(halo|hai|hi|hello|assalamualaikum|pagi|siang|sore|malam)/.test(q)) {
-        return "Halo! Selamat datang di Portal SPMB <strong>SMK MEKANIKA 2025/2026</strong>. Silakan tanyakan seputar jurusan, biaya, syarat berkas, atau jadwal tes.";
+        return "Halo! Selamat datang di Portal SPMB <strong>SMK MEKANIKA 2026/2027</strong>. Silakan tanyakan seputar jurusan, biaya, syarat berkas, atau jadwal tes.";
       }
       if (q.includes("jurusan") || q.includes("prodi") || q.includes("keahlian") || q.includes("tkr") || q.includes("tsm") || q.includes("dkv") || q.includes("akl") || q.includes("akc")) {
         return "SMK MEKANIKA memiliki 5 kompetensi keahlian:<br>• <strong>TKR</strong> (Teknik Kendaraan Ringan)<br>• <strong>TSM</strong> (Teknik Sepeda Motor)<br>• <strong>DKV</strong> (Desain Komunikasi Visual)<br>• <strong>AKL</strong> (Akuntansi & Keuangan Lembaga)<br>• <strong>AKC</strong> (Asisten Keperawatan & Caregiver)";
@@ -1859,13 +1869,13 @@
         return "Berkas yang perlu disiapkan:<br>• Scan/foto KTP Ayah &amp; Ibu (atau Wali)<br>• Pas foto 3x4 (JPG/PNG maks. 2MB)<br>• Saat tes fisik membawa: Cetak Kartu Ujian, fotokopi KK &amp; Akta, SKL/Ijazah SMP/MTs, dan 2 lembar pas foto 3x4.";
       }
       if (q.includes("jadwal") || q.includes("kapan") || q.includes("gelombang") || q.includes("tes") || q.includes("ujian") || q.includes("batas")) {
-        return "Saat ini dibuka <strong>Gelombang 1 (Early Bird)</strong> hingga <strong>15 Juli 2025</strong>. Jadwal Uji Fisik &amp; Teori dilaksanakan pada <strong>18 Juli 2025 pukul 08:30 WIB</strong> di kampus SMK MEKANIKA.";
+        return "Saat ini dibuka <strong>Gelombang 1 (Early Bird)</strong>. Jadwal Uji Fisik &amp; Teori dijadwalkan otomatis <strong>H+3 setelah pendaftaran pukul 08:30 WIB</strong> di kampus SMK MEKANIKA.";
       }
       if (q.includes("pondok") || q.includes("pesantren") || q.includes("asrama") || q.includes("mondok")) {
         return "Jika calon siswa berencana mondok di pesantren mitra atau mandiri, pilih <strong>Ya</strong> pada bagian <em>Apakah Mondok di Pondok Pesantren</em> di Bagian 4 lalu lengkapi nama pondok dan kontak pengasuhnya.";
       }
       if (q.includes("status") || q.includes("cek") || q.includes("kode") || q.includes("nisn")) {
-        return "Untuk mengecek status pendaftaran, klik tombol <strong>Cek Status</strong> di kanan atas lalu masukkan 10 digit NISN atau Kode Registrasi (contoh: <code>MEK-2025-0001</code>).";
+        return "Untuk mengecek status pendaftaran, klik tombol <strong>Cek Status</strong> di kanan atas lalu masukkan 10 digit NISN atau Kode Registrasi (contoh: <code>MEK-2026-0001</code>).";
       }
       if (q.includes("kontak") || q.includes("wa") || q.includes("whatsapp") || q.includes("panitia") || q.includes("alamat") || q.includes("lokasi") || q.includes("telepon")) {
         return "Panitia SPMB aktif Senin–Sabtu (08:00–16:00 WIB):<br>• WhatsApp: <a class='text-primary underline font-semibold' href='https://wa.me/6281234567890' target='_blank' rel='noopener noreferrer'>+62 812-3456-7890</a><br>• Telepon: (022) 8765-4321<br>• Alamat: Jl. Raya Presisi Industri No. 42, Jawa Barat.";

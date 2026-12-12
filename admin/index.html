@@ -2032,7 +2032,11 @@
       document.getElementById("editStatus").value = item.selectionStatus || "Menunggu Verifikasi & Uji Diagnostik";
       document.getElementById("editStatusBerkas").value = item.statusBerkas || "Menunggu Pemeriksaan";
       document.getElementById("editCatatanAdmin").value = item.catatanAdmin || item.catatan_admin || "";
-      document.getElementById("editSchedule").value = item.schedule || "18 Juli 2025 (08:30 WIB)";
+      const bulanIndo = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+      const d = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000);
+      if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+      const defaultSched = `${d.getDate()} ${bulanIndo[d.getMonth()]} ${d.getFullYear()} (08:30 WIB)`;
+      document.getElementById("editSchedule").value = item.schedule || defaultSched;
       document.getElementById("editNama").value = item.nama_siswa || "";
       document.getElementById("editNisn").value = item.nisn || "";
       document.getElementById("editNik").value = item.nik_siswa || "";

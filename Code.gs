@@ -435,12 +435,24 @@ function doPost(e) {
         if (n > maxSeq) maxSeq = n;
       }
     }
+    const nowDate = new Date();
+    const currentYear = Utilities.formatDate(nowDate, "Asia/Jakarta", "yyyy");
     const nextNumber = Math.max(maxSeq + 1, sheet.getLastRow(), 1);
     const padded = String(nextNumber).padStart(4, "0");
-    const regCode = "MEK-2025-" + padded;
+    const regCode = "MEK-" + currentYear + "-" + padded;
     const status = "Menunggu Verifikasi & Uji Diagnostik";
-    const schedule = "18 Juli 2025 (08:30 WIB)";
-    const now = Utilities.formatDate(new Date(), "Asia/Jakarta", "yyyy-MM-dd HH:mm:ss");
+
+    const bulanIndo = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    const testDate = new Date(nowDate.getTime() + 3 * 24 * 60 * 60 * 1000);
+    const dayNum = Number(Utilities.formatDate(testDate, "Asia/Jakarta", "u"));
+    if (dayNum === 7) {
+      testDate.setTime(testDate.getTime() + 24 * 60 * 60 * 1000);
+    }
+    const testDay = Number(Utilities.formatDate(testDate, "Asia/Jakarta", "d"));
+    const testMonthIdx = Number(Utilities.formatDate(testDate, "Asia/Jakarta", "M")) - 1;
+    const testYear = Utilities.formatDate(testDate, "Asia/Jakarta", "yyyy");
+    const schedule = testDay + " " + bulanIndo[testMonthIdx] + " " + testYear + " (08:30 WIB)";
+    const now = Utilities.formatDate(nowDate, "Asia/Jakarta", "yyyy-MM-dd HH:mm:ss");
 
     const filePrefix = (data.nisn || "siswa") + "_" + regCode;
     const linkKtpAyah = saveBase64File(data.file_ktp_ayah, filePrefix + "_KTP_Ayah", folder);
