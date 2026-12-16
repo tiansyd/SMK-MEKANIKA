@@ -395,6 +395,23 @@
                 <label class="font-semibold text-on-surface">Prospek Karier (pisahkan koma)</label>
                 <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="cmsMajorProspects" type="text" />
               </div>
+              <div class="flex flex-col gap-2 pt-1">
+                <label class="font-semibold text-on-surface">Foto Jurusan</label>
+                <div class="flex items-center gap-3">
+                  <div class="w-24 h-16 rounded-lg bg-surface-container border border-outline-variant/40 overflow-hidden flex items-center justify-center shrink-0">
+                    <img id="cmsMajorImgPreview" alt="Preview Foto Jurusan" class="w-full h-full object-cover hidden" />
+                    <span id="cmsMajorImgPlaceholder" class="material-symbols-outlined text-on-surface-variant text-xl">image</span>
+                  </div>
+                  <div class="flex-1 flex flex-col gap-1.5 min-w-0">
+                    <label class="cms-edit-block inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container text-primary text-xs font-semibold hover:bg-surface-container-high cursor-pointer w-fit">
+                      <span class="material-symbols-outlined text-sm">upload</span>
+                      <span id="cmsMajorUploadLabel">Unggah Foto Jurusan</span>
+                      <input class="hidden cms-editable" id="cmsMajorPhotoFile" accept=".jpg,.jpeg,.png,.webp" onchange="handleMajorPhotoUpload(this)" type="file" />
+                    </label>
+                    <input class="cms-editable h-9 px-2.5 rounded-lg bg-surface border border-outline-variant/50 font-mono text-xs outline-none w-full" id="cmsMajorImage" oninput="updateMajorImgPreview(this.value)" placeholder="Atau tempel URL foto / Asset/Dokumentasi/..." type="text" />
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div class="flex gap-2 pt-2 border-t border-surface-container cms-edit-block">
@@ -1478,21 +1495,28 @@
       renderAlumniCmsUI();
 
       // Majors List
-      document.getElementById("cmsMajorsList").innerHTML = majors.map((m, idx) => `
+      document.getElementById("cmsMajorsList").innerHTML = majors.map((m, idx) => {
+        const majorThumb = m.image
+          ? `<img alt="${escapeHtml(m.name)}" class="w-14 h-14 rounded-lg object-cover border border-outline-variant/40 shrink-0" src="${escapeHtml(m.image)}" />`
+          : `<div class="w-14 h-14 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0"><span class="material-symbols-outlined text-xl">school</span></div>`;
+        return `
         <div class="bg-surface-container-lowest p-4 rounded-xl border ${idx === selectedMajorIdx ? "border-primary ring-2 ring-primary/15" : "border-outline-variant/30"} shadow-sm flex items-center justify-between gap-3">
-          <div>
+          <div class="flex items-center gap-3 min-w-0">
+            ${majorThumb}
+            <div class="min-w-0">
             <div class="flex items-center gap-2 mb-1">
               <span class="px-2 py-0.5 rounded bg-surface-container font-mono text-[11px] font-bold text-primary">${escapeHtml(m.code)}</span>
               <span class="px-2 py-0.5 rounded bg-tertiary-fixed/40 text-tertiary font-mono text-[10px] font-bold">TERPUBLIKASI</span>
             </div>
             <div class="font-bold text-on-surface">${escapeHtml(m.name)}</div>
             <div class="text-xs text-on-surface-variant mt-0.5">Sisa Kuota: ${escapeHtml(m.quotaLeft)} / ${escapeHtml(m.quotaTotal)} Siswa</div>
+            </div>
           </div>
           <button class="px-3 py-2 rounded-lg ${idx === selectedMajorIdx ? "bg-primary text-on-primary" : "bg-surface-container text-primary"} text-xs font-semibold hover:opacity-90 shrink-0" onclick="selectMajorForEdit(${idx})" type="button">
             ${isAdmin ? "Edit Konten" : "Lihat Detail"}
           </button>
         </div>
-      `).join("");
+      `; }).join("");
       selectMajorForEdit(selectedMajorIdx, true);
 
       // Hero & Stats
@@ -1777,6 +1801,72 @@
       publishCmsToServer();
     }
 
+    function updateMajorImgPreview(url) {
+      const prev = document.getElementById("cmsMajorImgPreview");
+      const ph = document.getElementById("cmsMajorImgPlaceholder");
+      if (!prev || !ph) return;
+      const clean = (url || "").trim();
+      if (clean) {
+        prev.src = clean;
+        prev.classList.remove("hidden");
+        ph.classList.add("hidden");
+      } else {
+        prev.src = "";
+        prev.classList.add("hidden");
+        ph.classList.remove("hidden");
+      }
+    }
+
+    async function handleMajorPhotoUpload(input) {
+      if (!currentSession || currentSession.role !== "admin") {
+        showToast("Akses ditolak: hanya Admin yang dapat mengunggah foto jurusan.");
+        return;
+      }
+      if (!input.files || !input.files[0]) return;
+      const lbl = document.getElementById("cmsMajorUploadLabel");
+      if (lbl) lbl.textContent = "Mengunggah...";
+      try {
+        const compressed = await compressGalleryImage(input.files[0], 1000, 0.78);
+        let finalUrl = compressed.dataUrl;
+        if (isLiveMode()) {
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "upload_cms_image",
+              username: currentSession.username,
+              password: currentSession.password,
+              file: {
+                name: compressed.name,
+                type: compressed.type,
+                base64: compressed.base64
+              }
+            })
+          });
+          const data = await res.json();
+          if (data.status !== "success" || !data.imageUrl) {
+            throw new Error(data.message || "Pastikan Code.gs terbaru sudah di-deploy ulang di Apps Script.");
+          }
+          finalUrl = data.imageUrl;
+        }
+        collectCmsFromInputs();
+        const majors = cmsState.majors || DEFAULT_CMS.majors;
+        if (majors[selectedMajorIdx]) {
+          majors[selectedMajorIdx].image = finalUrl;
+        }
+        const imgInp = document.getElementById("cmsMajorImage");
+        if (imgInp) imgInp.value = finalUrl;
+        updateMajorImgPreview(finalUrl);
+        renderCmsUI();
+        showToast("Foto jurusan berhasil diunggah! Klik Terapkan & Publikasikan untuk menayangkan.");
+      } catch (err) {
+        showToast("Gagal unggah foto jurusan: " + (err.message || "Periksa koneksi."));
+      } finally {
+        if (lbl) lbl.textContent = "Unggah Foto Jurusan";
+        input.value = "";
+      }
+    }
+
     function selectMajorForEdit(idx, skipListRerender) {
       selectedMajorIdx = idx;
       const m = (cmsState.majors || DEFAULT_CMS.majors)[idx];
@@ -1789,6 +1879,9 @@
       document.getElementById("cmsMajorQuotaLeft").value = m.quotaLeft || 0;
       document.getElementById("cmsMajorDesc").value = m.desc || "";
       document.getElementById("cmsMajorProspects").value = m.prospects || "";
+      const imgInp = document.getElementById("cmsMajorImage");
+      if (imgInp) imgInp.value = m.image || "";
+      updateMajorImgPreview(m.image || "");
       if (!skipListRerender) renderCmsUI();
     }
 
@@ -1801,7 +1894,8 @@
           quotaTotal: Number(getVal("cmsMajorQuotaTotal", 36)) || 36,
           quotaLeft: Number(getVal("cmsMajorQuotaLeft", 0)) || 0,
           desc: getVal("cmsMajorDesc"),
-          prospects: getVal("cmsMajorProspects")
+          prospects: getVal("cmsMajorProspects"),
+          image: getVal("cmsMajorImage")
         });
       }
       cmsState.siteName = getVal("cmsSiteNameInput", "SMK MEKANIKA") || "SMK MEKANIKA";

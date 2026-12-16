@@ -334,6 +334,24 @@ function doPost(e) {
       return jsonResponse({ status: "success", updatedAt: now, message: "Konten CMS berhasil dipublikasikan." });
     }
 
+    // 6B. UNGGAH FOTO CMS KE GOOGLE DRIVE (KHUSUS ADMIN)
+    if (action === "upload_cms_image") {
+      const user = authenticateUser(data.username, data.password);
+      if (!user) return jsonResponse({ status: "error", message: "Sesi tidak valid." });
+      if (user.role !== "admin") return jsonResponse({ status: "error", message: "Akses ditolak: Akun Staf tidak diizinkan mengunggah foto CMS." });
+      if (!data.file || !data.file.base64 || !data.file.name) {
+        return jsonResponse({ status: "error", message: "File gambar tidak ditemukan." });
+      }
+      const folder = getOrCreateFolder();
+      const contentType = data.file.type || "image/jpeg";
+      const bytes = Utilities.base64Decode(data.file.base64);
+      const blob = Utilities.newBlob(bytes, contentType, "CMS_" + Date.now() + "_" + data.file.name);
+      const file = folder.createFile(blob);
+      file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      const directUrl = "https://drive.google.com/thumbnail?id=" + file.getId() + "&sz=w1200";
+      return jsonResponse({ status: "success", imageUrl: directUrl, viewUrl: file.getUrl() });
+    }
+
     // 7. LIST DATA SISWA AKTIF (ADMIN & STAF)
     if (action === "list_active_students") {
       const user = authenticateUser(data.username, data.password);
