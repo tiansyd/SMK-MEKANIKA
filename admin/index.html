@@ -66,7 +66,7 @@
   <section class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-surface via-surface-container-low to-surface-container-high" id="loginView">
     <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl shadow-xl border border-outline-variant/40 p-6 sm:p-8 flex flex-col gap-6">
       <div class="flex flex-col items-center text-center gap-2">
-        <img alt="Logo SMK MEKANIKA" class="h-12 w-auto object-contain" src="../Asset/Logo/Logo.jpg" />
+        <img alt="Logo SMK MEKANIKA" class="h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVcL5yeSfilva2HLJTGVIBFbs8uj_bSXdmQDYcQPvpquX9FHsk2e4Pbqkk_d9HezwvPXxSKYJy_2vkzFIt3I53KJE8XYYdX-EWBgYVkSiDTitYyuZTEiPjYutt-mR0-CG0cQwvKCBm2ru3w-pK9dds5f-bSJlJHCsj9eZeFQIgxOWskXdtY_iuFwQGYrH6RDcwbWxTD28hm1wDtPzafDZ5tbOXGf4oCl3kf9SYLXbf" />
         <span class="px-2.5 py-0.5 rounded bg-primary text-on-primary font-mono text-xs font-bold">CMS PORTAL v2.4 &amp; SPMB</span>
         <h1 class="text-2xl font-bold text-primary tracking-tight">Masuk Panel SMK MEKANIKA</h1>
         <p class="text-sm text-on-surface-variant">Kelola Konten Website, Blog &amp; Data Pendaftar SPMB</p>
@@ -123,7 +123,7 @@
     <aside class="w-full lg:w-64 bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant/40 flex flex-col justify-between shrink-0">
       <div>
         <div class="p-5 border-b border-outline-variant/30 flex items-center gap-3">
-          <img alt="Logo SMK MEKANIKA" class="h-8 w-auto object-contain" src="../Asset/Logo/Logo.jpg" />
+          <img alt="Logo SMK MEKANIKA" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVcL5yeSfilva2HLJTGVIBFbs8uj_bSXdmQDYcQPvpquX9FHsk2e4Pbqkk_d9HezwvPXxSKYJy_2vkzFIt3I53KJE8XYYdX-EWBgYVkSiDTitYyuZTEiPjYutt-mR0-CG0cQwvKCBm2ru3w-pK9dds5f-bSJlJHCsj9eZeFQIgxOWskXdtY_iuFwQGYrH6RDcwbWxTD28hm1wDtPzafDZ5tbOXGf4oCl3kf9SYLXbf" />
           <div>
             <div class="font-extrabold text-primary text-sm leading-tight">SMK MEKANIKA</div>
             <div class="font-mono text-[10px] text-on-surface-variant">CMS PORTAL v2.4</div>
@@ -156,6 +156,11 @@
           <button class="sidebar-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-2.5 text-on-surface-variant hover:bg-surface-container-low" data-panel="teachersPanel" onclick="switchPanel('teachersPanel', this)" type="button">
             <span class="material-symbols-outlined text-lg">school</span>
             <span>Data Guru</span>
+          </button>
+
+          <button class="sidebar-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-2.5 text-on-surface-variant hover:bg-surface-container-low" data-panel="alumniPanel" onclick="switchPanel('alumniPanel', this)" type="button">
+            <span class="material-symbols-outlined text-lg">workspace_premium</span>
+            <span>Testimoni Alumni</span>
           </button>
 
           <button class="sidebar-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-2.5 text-on-surface-variant hover:bg-surface-container-low" data-panel="galeriPanel" onclick="switchPanel('galeriPanel', this)" type="button">
@@ -191,6 +196,14 @@
               <span>Data Pendaftar SPMB</span>
             </span>
             <span class="px-1.5 py-0.5 rounded bg-secondary-container text-on-primary font-mono text-[10px] font-bold" id="sidebarSpmbCount">0</span>
+          </button>
+
+          <button class="sidebar-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold flex items-center justify-between text-on-surface-variant hover:bg-surface-container-low" data-panel="activeStudentsPanel" onclick="switchPanel('activeStudentsPanel', this)" type="button">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-lg">badge</span>
+              <span>Data Siswa Aktif</span>
+            </span>
+            <span class="px-1.5 py-0.5 rounded bg-primary text-on-primary font-mono text-[10px] font-bold" id="sidebarActiveStudentsCount">0</span>
           </button>
 
           <div class="admin-only-block">
@@ -472,6 +485,72 @@
 
             <div class="cms-edit-block flex gap-2 pt-2 border-t border-surface-container">
               <button class="flex-1 py-2.5 px-4 rounded-lg bg-primary text-on-primary font-semibold text-sm hover:bg-primary-container" onclick="saveTeacherFromEditor()" type="button">Simpan Guru &amp; Publikasikan</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL: TESTIMONI ALUMNI (TAMBAH, EDIT, HAPUS) -->
+      <section class="hidden p-4 sm:p-6 flex flex-col gap-5" id="alumniPanel">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="font-mono text-xs font-bold text-primary uppercase">CMS-PANEL / ALUMNI</span>
+            <h1 class="text-2xl font-extrabold text-primary tracking-tight">Manajemen Jejak &amp; Testimoni Alumni</h1>
+            <p class="text-xs text-on-surface-variant mt-0.5">Tambahkan, ubah, atau hapus testimoni alumni yang tampil di halaman utama website.</p>
+          </div>
+          <button class="cms-edit-block px-4 py-2.5 rounded-lg bg-primary text-on-primary text-sm font-semibold hover:bg-primary-container flex items-center gap-1.5 shadow-sm w-fit" onclick="startAddAlumni()" type="button">
+            <span class="material-symbols-outlined text-base">person_add</span>
+            <span>Tambah Alumni</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 flex flex-col gap-3" id="cmsAlumniList"></div>
+
+          <div class="lg:col-span-5 bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/40 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-surface-container pb-3">
+              <div>
+                <span class="font-mono text-[11px] font-bold text-primary uppercase" id="alumniEditorModeLabel">Edit Testimoni Alumni</span>
+                <h3 class="font-bold text-base text-on-surface" id="alumniEditorTitle">Pilih Alumni</h3>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3 text-sm">
+              <div class="flex flex-col gap-1">
+                <label class="font-semibold text-on-surface">Nama Lengkap Alumni *</label>
+                <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none focus:ring-2 focus:ring-primary/20" id="cmsAlumniName" placeholder="Contoh: Dimas Pratama" type="text" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="flex flex-col gap-1">
+                  <label class="font-semibold text-on-surface">Tahun Lulus *</label>
+                  <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 font-mono text-xs outline-none focus:ring-2 focus:ring-primary/20" id="cmsAlumniYear" placeholder="Contoh: 2023" type="text" />
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label class="font-semibold text-on-surface">Jurusan *</label>
+                  <select class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none focus:ring-2 focus:ring-primary/20" id="cmsAlumniMajor">
+                    <option value="Teknik Kendaraan Ringan (TKR)">Teknik Kendaraan Ringan (TKR)</option>
+                    <option value="Teknik Sepeda Motor (TSM)">Teknik Sepeda Motor (TSM)</option>
+                    <option value="Desain Komunikasi Visual (DKV)">Desain Komunikasi Visual (DKV)</option>
+                    <option value="Akuntansi &amp; Keuangan Lembaga (AKL)">Akuntansi &amp; Keuangan Lembaga (AKL)</option>
+                    <option value="Asisten Keperawatan &amp; Caregiver (AKC)">Asisten Keperawatan &amp; Caregiver (AKC)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label class="font-semibold text-on-surface">Pekerjaan / Posisi &amp; Perusahaan *</label>
+                <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none focus:ring-2 focus:ring-primary/20" id="cmsAlumniRole" placeholder="Contoh: Teknisi Senior · PT Astra Daihatsu Motor" type="text" />
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label class="font-semibold text-on-surface">Kutipan Testimoni *</label>
+                <textarea class="cms-editable p-3 rounded-lg bg-surface border border-outline-variant/50 outline-none focus:ring-2 focus:ring-primary/20" id="cmsAlumniQuote" placeholder="Tulis pengalaman alumni selama bersekolah atau setelah lulus..." rows="4"></textarea>
+              </div>
+            </div>
+
+            <div class="cms-edit-block flex gap-2 pt-2 border-t border-surface-container">
+              <button class="flex-1 py-2.5 px-4 rounded-lg bg-primary text-on-primary font-semibold text-sm hover:bg-primary-container" onclick="saveAlumniFromEditor()" type="button">Simpan &amp; Publikasikan</button>
             </div>
           </div>
         </div>
@@ -760,6 +839,136 @@
         </div>
       </section>
 
+      <!-- 8B. DATA SISWA AKTIF PER JURUSAN -->
+      <section class="hidden p-4 sm:p-6 flex flex-col gap-5" id="activeStudentsPanel">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="font-mono text-xs font-bold text-primary uppercase">AKADEMIK / DATA SISWA AKTIF</span>
+            <h1 class="text-2xl font-extrabold text-primary tracking-tight">Data Siswa Aktif Per Jurusan</h1>
+            <p class="text-sm text-on-surface-variant">Tambahkan dan kelola data siswa aktif. Halaman utama website hanya menampilkan total keseluruhan dan jumlah per jurusan.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="px-3.5 py-2.5 rounded-lg border border-outline-variant/60 text-xs font-semibold text-primary hover:bg-surface-container-low flex items-center gap-1.5" onclick="fetchActiveStudents()" type="button">
+              <span class="material-symbols-outlined text-base">refresh</span>
+              <span>Segarkan</span>
+            </button>
+            <button class="px-4 py-2.5 rounded-lg bg-tertiary text-on-primary text-sm font-semibold hover:opacity-90 flex items-center gap-2 shadow-sm w-fit" onclick="exportActiveStudentsCSV()" type="button">
+              <span class="material-symbols-outlined text-base">download</span>
+              <span>Tarik Data Siswa (CSV)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="bg-primary text-on-primary p-4 rounded-xl shadow-sm">
+            <span class="text-[11px] font-mono uppercase opacity-80">Total Siswa Aktif</span>
+            <div class="text-2xl font-extrabold mt-1" id="activeTotalCount">0</div>
+          </div>
+          <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 shadow-sm">
+            <span class="text-[11px] font-mono uppercase text-on-surface-variant">TKR</span>
+            <div class="text-2xl font-extrabold text-primary mt-1" id="activeCountTKR">0</div>
+          </div>
+          <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 shadow-sm">
+            <span class="text-[11px] font-mono uppercase text-on-surface-variant">TSM</span>
+            <div class="text-2xl font-extrabold text-primary mt-1" id="activeCountTSM">0</div>
+          </div>
+          <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 shadow-sm">
+            <span class="text-[11px] font-mono uppercase text-on-surface-variant">DKV</span>
+            <div class="text-2xl font-extrabold text-primary mt-1" id="activeCountDKV">0</div>
+          </div>
+          <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 shadow-sm">
+            <span class="text-[11px] font-mono uppercase text-on-surface-variant">AKL</span>
+            <div class="text-2xl font-extrabold text-primary mt-1" id="activeCountAKL">0</div>
+          </div>
+          <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 shadow-sm">
+            <span class="text-[11px] font-mono uppercase text-on-surface-variant">AKC</span>
+            <div class="text-2xl font-extrabold text-primary mt-1" id="activeCountAKC">0</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-6 items-start">
+          <form class="admin-only-block w-full lg:w-80 shrink-0 bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/40 shadow-sm flex flex-col gap-3.5 text-sm" id="addActiveStudentForm">
+            <h2 class="font-bold text-base text-primary border-b border-surface-container pb-2">Tambah Siswa Aktif</h2>
+            <div class="flex flex-col gap-1">
+              <label class="font-semibold">NIS / NISN</label>
+              <input class="h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 font-mono outline-none focus:ring-2 focus:ring-primary/20" id="stdNisn" placeholder="Contoh: 0078123456" type="text" />
+            </div>
+            <div class="flex flex-col gap-1">
+              <label class="font-semibold">Nama Lengkap *</label>
+              <input class="h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none focus:ring-2 focus:ring-primary/20" id="stdNama" placeholder="Nama lengkap siswa" required="" type="text" />
+            </div>
+            <div class="flex flex-col gap-1">
+              <label class="font-semibold">Program Keahlian (Jurusan) *</label>
+              <select class="h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none focus:ring-2 focus:ring-primary/20 font-semibold text-primary" id="stdJurusan" required="">
+                <option value="Teknik Kendaraan Ringan (TKR)">Teknik Kendaraan Ringan (TKR)</option>
+                <option value="Teknik Sepeda Motor (TSM)">Teknik Sepeda Motor (TSM)</option>
+                <option value="Desain Komunikasi Visual (DKV)">Desain Komunikasi Visual (DKV)</option>
+                <option value="Akuntansi dan Keuangan Lembaga (AKL)">Akuntansi dan Keuangan Lembaga (AKL)</option>
+                <option value="Asisten Keperawatan dan Caregiver (AKC)">Asisten Keperawatan dan Caregiver (AKC)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="flex flex-col gap-1">
+                <label class="font-semibold">Kelas</label>
+                <select class="h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="stdKelas">
+                  <option value="X">Kelas X</option>
+                  <option value="XI">Kelas XI</option>
+                  <option value="XII">Kelas XII</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="font-semibold">Status</label>
+                <select class="h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="stdStatus">
+                  <option value="Aktif">Aktif</option>
+                  <option value="Nonaktif">Nonaktif</option>
+                </select>
+              </div>
+            </div>
+            <button class="h-10 rounded-lg bg-primary text-on-primary font-semibold hover:bg-primary-container flex items-center justify-center gap-1.5 disabled:opacity-60" id="addActiveStudentBtn" type="submit">
+              <span class="material-symbols-outlined text-base">person_add</span>
+              <span id="addActiveStudentBtnText">Simpan Data Siswa</span>
+            </button>
+          </form>
+
+          <div class="flex-1 w-full min-w-0 flex flex-col gap-4">
+            <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-3">
+              <div class="md:col-span-7 relative">
+                <input class="w-full h-10 pl-9 pr-3 rounded-lg bg-surface border border-outline-variant/40 text-sm outline-none" id="activeStudentSearch" oninput="filterActiveStudents()" placeholder="Cari Nama atau NIS/NISN siswa..." type="text" />
+                <span class="material-symbols-outlined text-outline text-lg absolute left-2.5 top-2.5">search</span>
+              </div>
+              <div class="md:col-span-5">
+                <select class="w-full h-10 px-3 rounded-lg bg-surface border border-outline-variant/40 text-sm outline-none" id="activeStudentMajorFilter" onchange="filterActiveStudents()">
+                  <option value="">Semua Jurusan</option>
+                  <option value="Teknik Kendaraan Ringan (TKR)">Teknik Kendaraan Ringan (TKR)</option>
+                  <option value="Teknik Sepeda Motor (TSM)">Teknik Sepeda Motor (TSM)</option>
+                  <option value="Desain Komunikasi Visual (DKV)">Desain Komunikasi Visual (DKV)</option>
+                  <option value="Akuntansi dan Keuangan Lembaga (AKL)">Akuntansi dan Keuangan Lembaga (AKL)</option>
+                  <option value="Asisten Keperawatan dan Caregiver (AKC)">Asisten Keperawatan dan Caregiver (AKC)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-sm overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-surface-container-low border-b border-outline-variant/40 text-xs font-mono uppercase text-on-surface-variant">
+                      <th class="py-3 px-4">NIS / NISN</th>
+                      <th class="py-3 px-4">Nama Siswa</th>
+                      <th class="py-3 px-4">Jurusan</th>
+                      <th class="py-3 px-4">Kelas</th>
+                      <th class="py-3 px-4">Status</th>
+                      <th class="py-3 px-4 text-right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant/20" id="activeStudentsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- 9. MANAJEMEN USER CMS (KHUSUS ADMIN) -->
       <section class="hidden p-4 sm:p-6 flex flex-col gap-5" id="usersPanel">
         <div>
@@ -1028,6 +1237,29 @@
         { id: "art-1", title: "Tim Robotik SMK Mekanika Raih Juara 1 LKS Provinsi", slug: "tim-robotik-smk-mekanika-raih-juara-1-lks-provinsi", category: "PRESTASI SISWA", date: "2025-05-12", status: "TERBIT", content: "Tim robotik otomasi SMK MEKANIKA berhasil meraih peringkat pertama Lomba Kompetensi Siswa (LKS) tingkat provinsi Jawa Barat." },
         { id: "art-2", title: "Pembukaan SPMB Gelombang 1 Early Bird Tahun Ajaran 2025/2026", slug: "pembukaan-spmb-gelombang-1-2025-2026", category: "INFO SPMB", date: "2025-05-05", status: "TERBIT", content: "Pendaftaran gelombang 1 dibuka dengan potongan biaya pengembangan sebesar 30% bagi pendaftar awal." },
         { id: "art-3", title: "Kunjungan Industri & Penandatanganan MoU Astra Daihatsu", slug: "kunjungan-industri-mou-astra-daihatsu", category: "KERJASAMA INDUSTRI", date: "2025-04-28", status: "DRAF", content: "Program magang guru dan penyaluran lulusan TKR ke jaringan bengkel resmi nasional." }
+      ],
+      alumni: [
+        {
+          name: "Dimas Pratama",
+          year: "2023",
+          major: "Teknik Kendaraan Ringan (TKR)",
+          role: "Teknisi Senior · PT Astra Daihatsu Motor",
+          quote: "Praktik Teaching Factory di bengkel sekolah membuat saya langsung terbiasa dengan SOP dealer resmi saat pertama kali masuk kerja."
+        },
+        {
+          name: "Aulia Rahmawati",
+          year: "2024",
+          major: "Desain Komunikasi Visual (DKV)",
+          role: "UI/UX & Motion Designer · Agensi Kreatif Bandung",
+          quote: "Portofolio desain yang saya bangun selama PKL dan UKK BNSP menjadi modal utama saat melamar di industri kreatif."
+        },
+        {
+          name: "Siti Nurhaliza",
+          year: "2023",
+          major: "Asisten Keperawatan & Caregiver (AKC)",
+          role: "Caregiver Profesional · Penempatan Jepang",
+          quote: "Pembekalan praktik lab keperawatan dan pelatihan bahasa sangat membantu saya lolos seleksi penempatan kerja internasional."
+        }
       ]
     };
 
@@ -1040,6 +1272,8 @@
     let isAddingNewTeacher = false;
     let pendingTeacherPhotoUpload = null;
     let selectedFaqIdx = 0;
+    let selectedAlumniIdx = 0;
+    let isAddingNewAlumni = false;
 
     // === 1. UTILITAS DOM & TOAST ===
     const $id = (id) => document.getElementById(id);
@@ -1184,7 +1418,7 @@
     }
 
     function switchPanel(panelId, btn) {
-      const panels = ["overviewPanel", "heroPanel", "profilPanel", "majorsPanel", "teachersPanel", "galeriPanel", "blogPanel", "settingsPanel", "chatbotPanel", "spmbPanel", "usersPanel"];
+      const panels = ["overviewPanel", "heroPanel", "profilPanel", "majorsPanel", "teachersPanel", "alumniPanel", "galeriPanel", "blogPanel", "settingsPanel", "chatbotPanel", "spmbPanel", "activeStudentsPanel", "usersPanel"];
       panels.forEach((id) => document.getElementById(id).classList.add("hidden"));
       document.getElementById(panelId).classList.remove("hidden");
       document.querySelectorAll(".sidebar-nav-btn").forEach((b) => {
@@ -1204,6 +1438,7 @@
 
     function refreshAllData() {
       fetchApplicants();
+      fetchActiveStudents();
       loadCmsState();
     }
 
@@ -1240,6 +1475,7 @@
       document.getElementById("sidebarBlogCount").textContent = articles.length;
       document.getElementById("ovGalleryCount").textContent = gallery.length;
       renderTeachersCmsUI();
+      renderAlumniCmsUI();
 
       // Majors List
       document.getElementById("cmsMajorsList").innerHTML = majors.map((m, idx) => `
@@ -1834,6 +2070,114 @@
       renderTeachersCmsUI();
     }
 
+    function renderAlumniCmsUI() {
+      const canEdit = currentSession && (currentSession.role === "admin" || currentSession.role === "staf");
+      const list = Array.isArray(cmsState.alumni) ? cmsState.alumni : [];
+      const listEl = document.getElementById("cmsAlumniList");
+      if (!listEl) return;
+
+      if (!list.length) {
+        listEl.innerHTML = '<div class="p-6 text-center text-sm text-on-surface-variant bg-surface-container-lowest rounded-xl border border-outline-variant/30">Belum ada testimoni alumni. Klik Tambah Alumni untuk menambahkan.</div>';
+      } else {
+        listEl.innerHTML = list.map((a, idx) => {
+          const initials = escapeHtml((a.name || "A").split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase());
+          const delBtn = canEdit
+            ? `<button class="px-2.5 py-1.5 rounded-lg bg-error-container text-error text-xs font-semibold hover:opacity-80" onclick="deleteAlumni(${idx})" type="button">Hapus</button>`
+            : "";
+          return `
+            <div class="bg-surface-container-lowest p-4 rounded-xl border ${!isAddingNewAlumni && idx === selectedAlumniIdx ? "border-primary ring-2 ring-primary/15" : "border-outline-variant/30"} shadow-sm flex flex-col gap-2.5">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary text-xs shrink-0">${initials}</div>
+                  <div class="min-w-0">
+                    <div class="font-bold text-on-surface text-sm truncate">${escapeHtml(a.name)}</div>
+                    <div class="text-xs text-primary font-medium truncate">${escapeHtml(a.role)}</div>
+                    <div class="text-[11px] font-mono text-on-surface-variant truncate">${escapeHtml(a.major)} · Lulus ${escapeHtml(a.year)}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button class="px-2.5 py-1.5 rounded-lg bg-surface-container text-primary text-xs font-semibold hover:bg-surface-container-high" onclick="selectAlumniForEdit(${idx})" type="button">${canEdit ? "Edit" : "Lihat"}</button>
+                  ${delBtn}
+                </div>
+              </div>
+              <p class="text-xs text-on-surface-variant italic line-clamp-2">"${escapeHtml(a.quote)}"</p>
+            </div>
+          `;
+        }).join("");
+      }
+
+      if (!isAddingNewAlumni && list[selectedAlumniIdx]) {
+        selectAlumniForEdit(selectedAlumniIdx, true);
+      }
+    }
+
+    function selectAlumniForEdit(idx, skipList) {
+      isAddingNewAlumni = false;
+      selectedAlumniIdx = idx;
+      const a = (cmsState.alumni || [])[idx];
+      if (!a) return;
+
+      document.getElementById("alumniEditorModeLabel").textContent = "Edit Testimoni Alumni";
+      document.getElementById("alumniEditorTitle").textContent = a.name || "Alumni";
+      document.getElementById("cmsAlumniName").value = a.name || "";
+      document.getElementById("cmsAlumniYear").value = a.year || "";
+      document.getElementById("cmsAlumniMajor").value = a.major || "Teknik Kendaraan Ringan (TKR)";
+      document.getElementById("cmsAlumniRole").value = a.role || "";
+      document.getElementById("cmsAlumniQuote").value = a.quote || "";
+
+      if (!skipList) renderAlumniCmsUI();
+    }
+
+    function startAddAlumni() {
+      isAddingNewAlumni = true;
+      document.getElementById("alumniEditorModeLabel").textContent = "Tambah Alumni Baru";
+      document.getElementById("alumniEditorTitle").textContent = "Entri Testimoni Baru";
+      document.getElementById("cmsAlumniName").value = "";
+      document.getElementById("cmsAlumniYear").value = "";
+      document.getElementById("cmsAlumniMajor").value = "Teknik Kendaraan Ringan (TKR)";
+      document.getElementById("cmsAlumniRole").value = "";
+      document.getElementById("cmsAlumniQuote").value = "";
+      renderAlumniCmsUI();
+    }
+
+    async function saveAlumniFromEditor() {
+      if (!currentSession || (currentSession.role !== "admin" && currentSession.role !== "staf")) return;
+      const name = document.getElementById("cmsAlumniName").value.trim();
+      const year = document.getElementById("cmsAlumniYear").value.trim();
+      const major = document.getElementById("cmsAlumniMajor").value;
+      const role = document.getElementById("cmsAlumniRole").value.trim();
+      const quote = document.getElementById("cmsAlumniQuote").value.trim();
+
+      if (!name || !year || !role || !quote) {
+        showToast("Nama, Tahun Lulus, Pekerjaan, dan Kutipan Testimoni wajib diisi.");
+        return;
+      }
+
+      if (!Array.isArray(cmsState.alumni)) cmsState.alumni = [];
+      const entry = { name, year, major, role, quote };
+
+      if (isAddingNewAlumni) {
+        cmsState.alumni.push(entry);
+        selectedAlumniIdx = cmsState.alumni.length - 1;
+        isAddingNewAlumni = false;
+      } else {
+        cmsState.alumni[selectedAlumniIdx] = entry;
+      }
+
+      await publishCmsToServer();
+      renderAlumniCmsUI();
+    }
+
+    async function deleteAlumni(idx) {
+      if (!currentSession || (currentSession.role !== "admin" && currentSession.role !== "staf")) return;
+      if (!Array.isArray(cmsState.alumni) || !cmsState.alumni[idx]) return;
+      cmsState.alumni.splice(idx, 1);
+      selectedAlumniIdx = 0;
+      isAddingNewAlumni = false;
+      await publishCmsToServer();
+      renderAlumniCmsUI();
+    }
+
     async function publishCmsToServer() {
       if (!currentSession || (currentSession.role !== "admin" && currentSession.role !== "staf")) {
         showToast("Akses ditolak: hanya Admin yang bisa mempublikasikan CMS.");
@@ -2297,6 +2641,214 @@
     }
 
     document.getElementById("addUserForm").addEventListener("submit", handleAddUser);
+
+    const ACTIVE_STUDENTS_LOCAL_KEY = "spmb_active_students_list_v1";
+    const ACTIVE_COUNTS_LOCAL_KEY = "spmb_active_students_counts_v1";
+    let allActiveStudents = [];
+    let filteredActiveStudents = [];
+
+    function computeLocalActiveCounts(items) {
+      const counts = {
+        total: 0,
+        byMajor: {
+          "Teknik Kendaraan Ringan (TKR)": 0,
+          "Teknik Sepeda Motor (TSM)": 0,
+          "Desain Komunikasi Visual (DKV)": 0,
+          "Akuntansi dan Keuangan Lembaga (AKL)": 0,
+          "Asisten Keperawatan dan Caregiver (AKC)": 0
+        }
+      };
+      (items || []).forEach((s) => {
+        if (!s.nama || s.status === "Nonaktif") return;
+        counts.total++;
+        if (counts.byMajor[s.jurusan] !== undefined) counts.byMajor[s.jurusan]++;
+      });
+      return counts;
+    }
+
+    function renderActiveStudentStats(counts) {
+      const c = counts || computeLocalActiveCounts(allActiveStudents);
+      const bm = c.byMajor || {};
+      document.getElementById("activeTotalCount").textContent = c.total || 0;
+      document.getElementById("sidebarActiveStudentsCount").textContent = c.total || 0;
+      document.getElementById("activeCountTKR").textContent = bm["Teknik Kendaraan Ringan (TKR)"] || 0;
+      document.getElementById("activeCountTSM").textContent = bm["Teknik Sepeda Motor (TSM)"] || 0;
+      document.getElementById("activeCountDKV").textContent = bm["Desain Komunikasi Visual (DKV)"] || 0;
+      document.getElementById("activeCountAKL").textContent = bm["Akuntansi dan Keuangan Lembaga (AKL)"] || 0;
+      document.getElementById("activeCountAKC").textContent = bm["Asisten Keperawatan dan Caregiver (AKC)"] || 0;
+      try { localStorage.setItem(ACTIVE_COUNTS_LOCAL_KEY, JSON.stringify(c)); } catch (_) {}
+    }
+
+    async function fetchActiveStudents() {
+      const tbody = document.getElementById("activeStudentsTableBody");
+      if (!tbody) return;
+      tbody.innerHTML = '<tr><td class="py-8 text-center text-on-surface-variant" colspan="6">Memuat data siswa aktif...</td></tr>';
+      try {
+        let counts = null;
+        if (isLiveMode()) {
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "list_active_students",
+              username: currentSession.username,
+              password: currentSession.password
+            })
+          });
+          const data = await res.json();
+          if (data.status !== "success") throw new Error(data.message || "Gagal memuat data siswa.");
+          allActiveStudents = data.items || [];
+          counts = data.counts || computeLocalActiveCounts(allActiveStudents);
+        } else {
+          try {
+            const raw = localStorage.getItem(ACTIVE_STUDENTS_LOCAL_KEY);
+            allActiveStudents = raw ? JSON.parse(raw) : [];
+          } catch (_) { allActiveStudents = []; }
+          counts = computeLocalActiveCounts(allActiveStudents);
+        }
+        renderActiveStudentStats(counts);
+        filterActiveStudents();
+      } catch (err) {
+        tbody.innerHTML = `<tr><td class="py-8 text-center text-error" colspan="6">${escapeHtml(err.message)}</td></tr>`;
+      }
+    }
+
+    function filterActiveStudents() {
+      const q = (document.getElementById("activeStudentSearch").value || "").trim().toLowerCase();
+      const major = document.getElementById("activeStudentMajorFilter").value;
+      filteredActiveStudents = allActiveStudents.filter((s) => {
+        const matchQ = !q || (s.nama || "").toLowerCase().includes(q) || (s.nisn || "").toLowerCase().includes(q);
+        const matchMajor = !major || s.jurusan === major;
+        return matchQ && matchMajor;
+      });
+      renderActiveStudentsTable(filteredActiveStudents);
+    }
+
+    function renderActiveStudentsTable(items) {
+      const tbody = document.getElementById("activeStudentsTableBody");
+      const isAdmin = currentSession && currentSession.role === "admin";
+      if (!items.length) {
+        tbody.innerHTML = '<tr><td class="py-8 text-center text-on-surface-variant" colspan="6">Belum ada data siswa aktif.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = items.map((s) => {
+        const statusCls = s.status === "Nonaktif" ? "bg-error-container text-error" : "bg-tertiary-fixed/40 text-tertiary";
+        const actionHtml = isAdmin
+          ? `<button class="px-2.5 py-1 rounded-md bg-error-container text-error text-xs font-semibold hover:opacity-85" onclick="deleteActiveStudent('${escapeHtml(s.id)}')" type="button">Hapus</button>`
+          : '<span class="text-xs text-outline font-mono">View Only</span>';
+        return `
+          <tr class="hover:bg-surface-container-low/50">
+            <td class="py-3 px-4 font-mono text-xs font-semibold text-primary">${escapeHtml(s.nisn || "-")}</td>
+            <td class="py-3 px-4 font-semibold text-on-surface">${escapeHtml(s.nama)}</td>
+            <td class="py-3 px-4 text-xs text-on-surface-variant">${escapeHtml(s.jurusan)}</td>
+            <td class="py-3 px-4 font-mono text-xs font-bold">${escapeHtml(s.kelas || "X")}</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${statusCls}">${escapeHtml(s.status || "Aktif")}</span></td>
+            <td class="py-3 px-4 text-right">${actionHtml}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function handleAddActiveStudent(e) {
+      e.preventDefault();
+      if (!currentSession || currentSession.role !== "admin") return;
+      const nisn = document.getElementById("stdNisn").value.trim() || "-";
+      const nama = document.getElementById("stdNama").value.trim();
+      const jurusan = document.getElementById("stdJurusan").value;
+      const kelas = document.getElementById("stdKelas").value;
+      const status = document.getElementById("stdStatus").value;
+      if (!nama) { showToast("Nama siswa wajib diisi."); return; }
+
+      const btn = document.getElementById("addActiveStudentBtn");
+      const btnText = document.getElementById("addActiveStudentBtnText");
+      btn.disabled = true;
+      btnText.textContent = "Menyimpan...";
+
+      try {
+        if (isLiveMode()) {
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "add_active_student",
+              username: currentSession.username,
+              password: currentSession.password,
+              student: { nisn, nama, jurusan, kelas, status }
+            })
+          });
+          const data = await res.json();
+          if (data.status !== "success") throw new Error(data.message || "Gagal menambah siswa.");
+          allActiveStudents.unshift(data.student);
+          renderActiveStudentStats(data.counts);
+        } else {
+          const newStd = { id: "STD-" + Date.now(), waktu_input: new Date().toISOString().slice(0, 19).replace("T", " "), nisn, nama, jurusan, kelas, status };
+          allActiveStudents.unshift(newStd);
+          try { localStorage.setItem(ACTIVE_STUDENTS_LOCAL_KEY, JSON.stringify(allActiveStudents)); } catch (_) {}
+          renderActiveStudentStats(computeLocalActiveCounts(allActiveStudents));
+        }
+        document.getElementById("addActiveStudentForm").reset();
+        filterActiveStudents();
+        showToast("Data siswa aktif berhasil ditambahkan.");
+      } catch (err) {
+        showToast("Error: " + (err.message || "Gagal menyimpan data siswa."));
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = "Simpan Data Siswa";
+      }
+    }
+
+    async function deleteActiveStudent(id) {
+      if (!currentSession || currentSession.role !== "admin") return;
+      try {
+        if (isLiveMode()) {
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "delete_active_student",
+              username: currentSession.username,
+              password: currentSession.password,
+              id
+            })
+          });
+          const data = await res.json();
+          if (data.status !== "success") throw new Error(data.message || "Gagal menghapus siswa.");
+          allActiveStudents = allActiveStudents.filter((s) => s.id !== id);
+          renderActiveStudentStats(data.counts);
+        } else {
+          allActiveStudents = allActiveStudents.filter((s) => s.id !== id);
+          try { localStorage.setItem(ACTIVE_STUDENTS_LOCAL_KEY, JSON.stringify(allActiveStudents)); } catch (_) {}
+          renderActiveStudentStats(computeLocalActiveCounts(allActiveStudents));
+        }
+        filterActiveStudents();
+        showToast("Data siswa berhasil dihapus.");
+      } catch (err) {
+        showToast("Error: " + (err.message || "Gagal menghapus data siswa."));
+      }
+    }
+
+    function exportActiveStudentsCSV() {
+      const rows = filteredActiveStudents.length ? filteredActiveStudents : allActiveStudents;
+      if (!rows.length) { showToast("Tidak ada data siswa aktif untuk ditarik."); return; }
+      const headers = ["ID", "Waktu Input", "NIS/NISN", "Nama Lengkap", "Jurusan", "Kelas", "Status"];
+      const csvCell = (val) => `"${String(val || "").replace(/"/g, '""')}"`;
+      const lines = [
+        headers.map(csvCell).join(","),
+        ...rows.map((r) => [r.id, r.waktu_input, r.nisn, r.nama, r.jurusan, r.kelas, r.status].map(csvCell).join(","))
+      ];
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Data_Siswa_Aktif_SMK_MEKANIKA_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Berhasil menarik ${rows.length} data siswa aktif (CSV).`);
+    }
+
+    document.getElementById("addActiveStudentForm").addEventListener("submit", handleAddActiveStudent);
 
     document.getElementById("loginForm").addEventListener("submit", handleLogin);
     document.getElementById("editForm").addEventListener("submit", handleSaveEdit);

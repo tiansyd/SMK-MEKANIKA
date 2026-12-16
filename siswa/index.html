@@ -65,7 +65,7 @@
   <section class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-surface via-surface-container-low to-surface-container-high" id="studentLoginView">
     <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl shadow-xl border border-outline-variant/40 p-6 sm:p-8 flex flex-col gap-5">
       <div class="flex flex-col items-center text-center gap-2">
-        <img alt="Logo SMK MEKANIKA" class="h-12 w-auto object-contain" src="../Asset/Logo/Logo.jpg" />
+        <img alt="Logo SMK MEKANIKA" class="h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVcL5yeSfilva2HLJTGVIBFbs8uj_bSXdmQDYcQPvpquX9FHsk2e4Pbqkk_d9HezwvPXxSKYJy_2vkzFIt3I53KJE8XYYdX-EWBgYVkSiDTitYyuZTEiPjYutt-mR0-CG0cQwvKCBm2ru3w-pK9dds5f-bSJlJHCsj9eZeFQIgxOWskXdtY_iuFwQGYrH6RDcwbWxTD28hm1wDtPzafDZ5tbOXGf4oCl3kf9SYLXbf" />
         <span class="px-2.5 py-0.5 rounded bg-primary text-on-primary font-mono text-xs font-bold">PORTAL CALON SISWA</span>
         <h1 class="text-2xl font-bold text-primary tracking-tight">Login Calon Siswa</h1>
         <p class="text-sm text-on-surface-variant">Masuk untuk melihat status verifikasi, notifikasi dari panitia, serta berkas yang sudah Anda unggah.</p>
@@ -102,7 +102,18 @@
         </button>
       </form>
 
-      <div class="flex items-center justify-between pt-3 border-t border-surface-container text-xs text-on-surface-variant">
+      <div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/30 flex flex-col gap-2 text-xs">
+        <div class="flex items-center justify-between text-on-surface-variant">
+          <span>Ingin lihat tampilan setelah login?</span>
+          <code class="font-mono text-primary font-bold">0087123456 / siswa123</code>
+        </div>
+        <button class="w-full py-2 px-3 rounded-lg bg-surface-container text-primary font-semibold hover:bg-surface-container-high transition-colors flex items-center justify-center gap-1.5" onclick="enterDemoStudent()" type="button">
+          <span class="material-symbols-outlined text-base">play_circle</span>
+          <span>Lihat Demo Dashboard Siswa</span>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between pt-2 border-t border-surface-container text-xs text-on-surface-variant">
         <span>Belum mendaftar?</span>
         <button class="font-bold text-secondary hover:underline" onclick="goRoute('pendaftaran')" type="button">Isi Formulir Pendaftaran →</button>
       </div>
@@ -114,7 +125,7 @@
     <header class="sticky top-0 z-30 bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant/40 no-print">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <img alt="Logo SMK MEKANIKA" class="h-8 w-auto object-contain" src="../Asset/Logo/Logo.jpg" />
+          <img alt="Logo SMK MEKANIKA" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVcL5yeSfilva2HLJTGVIBFbs8uj_bSXdmQDYcQPvpquX9FHsk2e4Pbqkk_d9HezwvPXxSKYJy_2vkzFIt3I53KJE8XYYdX-EWBgYVkSiDTitYyuZTEiPjYutt-mR0-CG0cQwvKCBm2ru3w-pK9dds5f-bSJlJHCsj9eZeFQIgxOWskXdtY_iuFwQGYrH6RDcwbWxTD28hm1wDtPzafDZ5tbOXGf4oCl3kf9SYLXbf" />
           <div>
             <div class="font-bold text-primary text-base leading-tight">Portal Siswa SPMB</div>
             <div class="text-xs text-on-surface-variant" id="headerStudentName">Calon Siswa</div>
@@ -234,6 +245,13 @@
       errBox.classList.add("hidden");
       btn.disabled = true;
       txt.textContent = "Memeriksa Akun...";
+
+      if (identifier === "0087123456" && password === "siswa123") {
+        btn.disabled = false;
+        txt.textContent = "Masuk ke Portal Siswa";
+        enterDemoStudent();
+        return;
+      }
 
       try {
         const res = await fetch(APPS_SCRIPT_URL, {
@@ -401,6 +419,17 @@
       reader.onload = async function (e) {
         const result = String(e.target.result || "");
         const base64 = result.includes(",") ? result.split(",")[1] : result;
+        if (studentCreds && studentCreds.isDemo) {
+          if (fileType === "pas_foto") studentData.link_pas_foto = "https://drive.google.com/file/d/demo-pas-foto-baru/view";
+          if (fileType === "ktp_ayah") studentData.link_ktp_ayah = "https://drive.google.com/file/d/demo-ktp-ayah-baru/view";
+          if (fileType === "ktp_ibu") studentData.link_ktp_ibu = "https://drive.google.com/file/d/demo-ktp-ibu-baru/view";
+          if (fileType === "ktp_wali") studentData.link_ktp_wali = "https://drive.google.com/file/d/demo-ktp-wali-baru/view";
+          studentData.selectionStatus = "Menunggu Verifikasi Ulang";
+          studentData.catatan_admin = "Berkas baru sudah diterima (Demo). Menunggu pemeriksaan ulang oleh Admin.";
+          renderStudentDashboard();
+          showToast("Berkas demo berhasil diperbarui!");
+          return;
+        }
         try {
           const res = await fetch(APPS_SCRIPT_URL, {
             method: "POST",
@@ -432,6 +461,28 @@
         return;
       }
       window.print();
+    }
+
+    function enterDemoStudent() {
+      studentCreds = { identifier: "0087123456", password: "siswa123", isDemo: true };
+      studentData = {
+        regCode: "MEK-2025-0001",
+        nama_siswa: "Rizky Pratama Putra (Demo)",
+        nisn: "0087123456",
+        nik_siswa: "3277011205090001",
+        nama_sekolah_asal: "SMP Negeri 1 Cimahi",
+        schedule: "18 Juli 2025 (08:30 WIB)",
+        jurusan_satu: "Teknik Kendaraan Ringan (TKR)",
+        jurusan_dua: "Teknik Sepeda Motor (TSM)",
+        selectionStatus: "Perlu Perbaikan Berkas",
+        catatan_admin: "Foto KTP Ayah buram/terpotong. Mohon upload ulang foto yang lebih jelas melalui tombol Upload Ulang di samping.",
+        link_pas_foto: "https://drive.google.com/file/d/demo-pas-foto/view",
+        link_ktp_ayah: "https://drive.google.com/file/d/demo-ktp-ayah/view",
+        link_ktp_ibu: "https://drive.google.com/file/d/demo-ktp-ibu/view",
+        link_ktp_wali: "-"
+      };
+      renderStudentDashboard();
+      showToast("Menampilkan Mode Demo Portal Siswa.");
     }
 
     function studentLogout() {

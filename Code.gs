@@ -1,92 +1,44 @@
 /**
- * Google Apps Script - Backend Terpadu Website, CMS, SPMB & Portal Siswa SMK MEKANIKA 2025/2026
- * Database: Google Sheets (Tab "Data Pendaftar", "Users", "CMS_Content")
+ * Google Apps Script - Backend Terpadu Website, CMS, SPMB, Portal Siswa & Data Siswa Aktif SMK MEKANIKA
+ * Database: Google Sheets (Tab "Data Pendaftar", "Users", "CMS_Content", "Data Siswa Aktif")
  * Penyimpanan Berkas (KTP & Pas Foto): Google Drive
  */
 
 const SHEET_NAME = "Data Pendaftar";
 const USERS_SHEET_NAME = "Users";
 const CMS_SHEET_NAME = "CMS_Content";
+const ACTIVE_STUDENTS_SHEET = "Data Siswa Aktif";
 const DRIVE_FOLDER_NAME = "Berkas SPMB SMK MEKANIKA 2025";
 
 const HEADERS = [
-  "Waktu Daftar",
-  "Kode Registrasi",
-  "Status Seleksi",
-  "Jadwal Tes",
-  "NISN",
-  "NIK Siswa",
-  "Nama Lengkap",
-  "Jenis Kelamin",
-  "Tempat Lahir",
-  "Tanggal Lahir",
-  "Status Keluarga",
-  "Anak Ke",
-  "Jumlah Saudara",
-  "Tinggi Badan (cm)",
-  "Hobi",
-  "Cita-Cita",
-  "Pernah PAUD/TK",
-  "Nama PAUD/TK",
-  "Email Siswa",
-  "No HP/WA Siswa",
-  "Nomor KIP",
-  "Alamat KK",
-  "Nama Ayah",
-  "Pendidikan Ayah",
-  "Pekerjaan Ayah",
-  "Penghasilan Ayah",
-  "No HP Ayah",
-  "NIK Ayah",
-  "Link KTP Ayah",
-  "Nama Ibu",
-  "Pendidikan Ibu",
-  "Pekerjaan Ibu",
-  "Penghasilan Ibu",
-  "No HP Ibu",
-  "NIK Ibu",
-  "Link KTP Ibu",
-  "Nama Wali",
-  "Pendidikan Wali",
-  "Pekerjaan Wali",
-  "Penghasilan Wali",
-  "No HP Wali",
-  "NIK Wali",
-  "Link KTP Wali",
-  "NPSN Asal",
-  "Nama Sekolah Asal",
-  "Status Sekolah",
-  "Tahun Lulus",
-  "Jurusan Pilihan 1",
-  "Jurusan Pilihan 2",
-  "Mondok Pesantren",
-  "Nama Pondok",
-  "Nama Kyai",
-  "No HP Kyai",
-  "Alamat Pondok",
-  "Link Pas Foto 3x4",
-  "Password Siswa",
-  "Catatan Admin",
-  "Link Kartu Keluarga (KK)",
-  "Link Akta Kelahiran"
+  "Waktu Daftar", "Kode Registrasi", "Status Seleksi", "Jadwal Tes",
+  "NISN", "NIK Siswa", "Nama Lengkap", "Jenis Kelamin", "Tempat Lahir",
+  "Tanggal Lahir", "Status Keluarga", "Anak Ke", "Jumlah Saudara",
+  "Tinggi Badan (cm)", "Hobi", "Cita-Cita", "Pernah PAUD/TK", "Nama PAUD/TK",
+  "Email Siswa", "No HP/WA Siswa", "Nomor KIP", "Alamat KK",
+  "Nama Ayah", "Pendidikan Ayah", "Pekerjaan Ayah", "Penghasilan Ayah",
+  "No HP Ayah", "NIK Ayah", "Link KTP Ayah",
+  "Nama Ibu", "Pendidikan Ibu", "Pekerjaan Ibu", "Penghasilan Ibu",
+  "No HP Ibu", "NIK Ibu", "Link KTP Ibu",
+  "Nama Wali", "Pendidikan Wali", "Pekerjaan Wali", "Penghasilan Wali",
+  "No HP Wali", "NIK Wali", "Link KTP Wali",
+  "NPSN Asal", "Nama Sekolah Asal", "Status Sekolah", "Tahun Lulus",
+  "Jurusan Pilihan 1", "Jurusan Pilihan 2", "Mondok Pesantren",
+  "Nama Pondok", "Nama Kyai", "No HP Kyai", "Alamat Pondok",
+  "Link Pas Foto 3x4", "Password Siswa", "Catatan Admin"
 ];
 
 function getOrCreateSheet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sheet = ss.getSheetByName(SHEET_NAME);
-  if (!sheet) {
-    sheet = ss.insertSheet(SHEET_NAME);
-  }
+  if (!sheet) sheet = ss.insertSheet(SHEET_NAME);
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
     sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold").setBackground("#e2e7ff");
     sheet.setFrozenRows(1);
   } else if (sheet.getLastColumn() < HEADERS.length) {
-    // Pastikan kolom Password Siswa (56) & Catatan Admin (57) tersedia jika sheet sudah ada sebelumnya
     sheet.getRange(1, 56).setValue("Password Siswa").setFontWeight("bold").setBackground("#e2e7ff");
     sheet.getRange(1, 57).setValue("Catatan Admin").setFontWeight("bold").setBackground("#e2e7ff");
-    sheet.getRange(1, 58).setValue("Link Kartu Keluarga (KK)").setFontWeight("bold").setBackground("#e2e7ff");
-    sheet.getRange(1, 59).setValue("Link Akta Kelahiran").setFontWeight("bold").setBackground("#e2e7ff");
   }
   return sheet;
 }
@@ -94,9 +46,7 @@ function getOrCreateSheet() {
 function getOrCreateUsersSheet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sheet = ss.getSheetByName(USERS_SHEET_NAME);
-  if (!sheet) {
-    sheet = ss.insertSheet(USERS_SHEET_NAME);
-  }
+  if (!sheet) sheet = ss.insertSheet(USERS_SHEET_NAME);
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(["Username", "Password", "Nama Lengkap", "Role"]);
     sheet.getRange(1, 1, 1, 4).setFontWeight("bold").setBackground("#e2e7ff");
@@ -110,15 +60,53 @@ function getOrCreateUsersSheet() {
 function getOrCreateCmsSheet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sheet = ss.getSheetByName(CMS_SHEET_NAME);
-  if (!sheet) {
-    sheet = ss.insertSheet(CMS_SHEET_NAME);
-  }
+  if (!sheet) sheet = ss.insertSheet(CMS_SHEET_NAME);
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(["Key", "UpdatedAt", "UpdatedBy", "JsonData"]);
     sheet.getRange(1, 1, 1, 4).setFontWeight("bold").setBackground("#e2e7ff");
     sheet.setFrozenRows(1);
   }
   return sheet;
+}
+
+function getOrCreateActiveStudentsSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(ACTIVE_STUDENTS_SHEET);
+  if (!sheet) sheet = ss.insertSheet(ACTIVE_STUDENTS_SHEET);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["ID", "Waktu Input", "NIS / NISN", "Nama Lengkap", "Jurusan", "Kelas", "Status"]);
+    sheet.getRange(1, 1, 1, 7).setFontWeight("bold").setBackground("#e2e7ff");
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function computeActiveStudentCounts() {
+  const sheet = getOrCreateActiveStudentsSheet();
+  const rows = sheet.getDataRange().getValues();
+  const counts = {
+    total: 0,
+    byMajor: {
+      "Teknik Kendaraan Ringan (TKR)": 0,
+      "Teknik Sepeda Motor (TSM)": 0,
+      "Desain Komunikasi Visual (DKV)": 0,
+      "Akuntansi dan Keuangan Lembaga (AKL)": 0,
+      "Asisten Keperawatan dan Caregiver (AKC)": 0
+    }
+  };
+  for (let i = 1; i < rows.length; i++) {
+    const nama = String(rows[i][3] || "").trim();
+    const jurusan = String(rows[i][4] || "").trim();
+    const status = String(rows[i][6] || "Aktif").trim();
+    if (!nama || status === "Nonaktif") continue;
+    counts.total++;
+    if (counts.byMajor[jurusan] !== undefined) {
+      counts.byMajor[jurusan]++;
+    } else if (jurusan) {
+      counts.byMajor[jurusan] = 1;
+    }
+  }
+  return counts;
 }
 
 function authenticateUser(username, password) {
@@ -148,9 +136,7 @@ function findStudentRow(sheet, identifier, password) {
     const nisn = String(row[4] || "").trim().toLowerCase();
     const storedPwd = String(row[55] || "").trim();
     if ((regCode === idClean || nisn === idClean) && idClean !== "") {
-      if (storedPwd === pwdClean) {
-        return { rowIndex: i + 1, row: row };
-      }
+      if (storedPwd === pwdClean) return { rowIndex: i + 1, row: row };
       return { error: "Password salah." };
     }
   }
@@ -159,9 +145,7 @@ function findStudentRow(sheet, identifier, password) {
 
 function getOrCreateFolder() {
   const folders = DriveApp.getFoldersByName(DRIVE_FOLDER_NAME);
-  if (folders.hasNext()) {
-    return folders.next();
-  }
+  if (folders.hasNext()) return folders.next();
   return DriveApp.createFolder(DRIVE_FOLDER_NAME);
 }
 
@@ -227,10 +211,7 @@ function rowToApplicantObject(row, rowIndex) {
     mondok: String(row[49] || ""),
     nama_pondok: String(row[50] || ""),
     link_pas_foto: String(row[54] || ""),
-    catatan_admin: String(row[56] || ""),
-    link_kk: String(row[57] || ""),
-    link_akte: String(row[58] || ""),
-    link_akta: String(row[58] || "")
+    catatan_admin: String(row[56] || "")
   };
 }
 
@@ -245,56 +226,40 @@ function doPost(e) {
     // 1. LOGIN ADMIN / STAF
     if (action === "login") {
       const user = authenticateUser(data.username, data.password);
-      if (!user) {
-        return jsonResponse({ status: "error", message: "Username atau password salah." });
-      }
+      if (!user) return jsonResponse({ status: "error", message: "Username atau password salah." });
       return jsonResponse({ status: "success", user: user });
     }
 
-    // 2. LOGIN SISWA (MELIHAT BERKAS, STATUS & NOTIFIKASI ADMIN)
+    // 2. LOGIN SISWA
     if (action === "student_login") {
       const sheet = getOrCreateSheet();
       const found = findStudentRow(sheet, data.identifier, data.password);
-      if (found.error) {
-        return jsonResponse({ status: "error", message: found.error });
-      }
-      return jsonResponse({
-        status: "success",
-        student: rowToApplicantObject(found.row, found.rowIndex)
-      });
+      if (found.error) return jsonResponse({ status: "error", message: found.error });
+      return jsonResponse({ status: "success", student: rowToApplicantObject(found.row, found.rowIndex) });
     }
 
-    // 3. UPLOAD ULANG BERKAS OLEH SISWA YANG SUDAH LOGIN
+    // 3. UPLOAD ULANG BERKAS SISWA
     if (action === "student_reupload") {
       const sheet = getOrCreateSheet();
       const found = findStudentRow(sheet, data.identifier, data.password);
-      if (found.error) {
-        return jsonResponse({ status: "error", message: found.error });
-      }
+      if (found.error) return jsonResponse({ status: "error", message: found.error });
       const folder = getOrCreateFolder();
       const regCode = String(found.row[1] || "");
       const nisn = String(found.row[4] || "siswa");
       const filePrefix = nisn + "_" + regCode + "_REUPLOAD";
       const fileType = data.fileType || "";
       const fileObj = data.fileObj;
-
-      if (!fileObj || !fileObj.base64) {
-        return jsonResponse({ status: "error", message: "Berkas tidak valid." });
-      }
+      if (!fileObj || !fileObj.base64) return jsonResponse({ status: "error", message: "Berkas tidak valid." });
 
       const newUrl = saveBase64File(fileObj, filePrefix + "_" + fileType, folder);
       if (fileType === "pas_foto") sheet.getRange(found.rowIndex, 55).setValue(newUrl);
       else if (fileType === "ktp_ayah") sheet.getRange(found.rowIndex, 29).setValue(newUrl);
       else if (fileType === "ktp_ibu") sheet.getRange(found.rowIndex, 36).setValue(newUrl);
       else if (fileType === "ktp_wali") sheet.getRange(found.rowIndex, 43).setValue(newUrl);
-      else if (fileType === "kk") sheet.getRange(found.rowIndex, 58).setValue(newUrl);
-      else if (fileType === "akte" || fileType === "akta") sheet.getRange(found.rowIndex, 59).setValue(newUrl);
       else return jsonResponse({ status: "error", message: "Jenis berkas tidak dikenali." });
 
-      // Update status menjadi Menunggu Verifikasi Ulang
       sheet.getRange(found.rowIndex, 3).setValue("Menunggu Verifikasi Ulang");
       const updatedRow = sheet.getRange(found.rowIndex, 1, 1, HEADERS.length).getValues()[0];
-
       return jsonResponse({
         status: "success",
         message: "Berkas berhasil diperbarui dan dikirim ulang untuk diverifikasi.",
@@ -305,9 +270,7 @@ function doPost(e) {
     // 4. LIST DATA PENDAFTAR (ADMIN & STAF)
     if (action === "list") {
       const user = authenticateUser(data.username, data.password);
-      if (!user) {
-        return jsonResponse({ status: "error", message: "Sesi tidak valid. Silakan login ulang." });
-      }
+      if (!user) return jsonResponse({ status: "error", message: "Sesi tidak valid. Silakan login ulang." });
       const sheet = getOrCreateSheet();
       const values = sheet.getDataRange().getValues();
       const items = [];
@@ -318,29 +281,20 @@ function doPost(e) {
       return jsonResponse({ status: "success", role: user.role, items: items.reverse() });
     }
 
-    // 5. UPDATE, VERIFIKASI & KIRIM NOTIFIKASI ADMIN KE SISWA (KHUSUS ADMIN)
+    // 5. UPDATE PENDAFTAR & NOTIFIKASI (KHUSUS ADMIN)
     if (action === "update") {
       const user = authenticateUser(data.username, data.password);
-      if (!user) {
-        return jsonResponse({ status: "error", message: "Sesi tidak valid." });
-      }
-      if (user.role !== "admin") {
-        return jsonResponse({ status: "error", message: "Akses ditolak: Akun Staf hanya diizinkan melihat dan menarik data." });
-      }
+      if (!user) return jsonResponse({ status: "error", message: "Sesi tidak valid." });
+      if (user.role !== "admin") return jsonResponse({ status: "error", message: "Akses ditolak: Akun Staf hanya diizinkan melihat dan menarik data." });
 
       const sheet = getOrCreateSheet();
       const values = sheet.getDataRange().getValues();
       const targetCode = String(data.regCode || "").trim();
       let targetRow = -1;
       for (let i = 1; i < values.length; i++) {
-        if (String(values[i][1]).trim() === targetCode) {
-          targetRow = i + 1;
-          break;
-        }
+        if (String(values[i][1]).trim() === targetCode) { targetRow = i + 1; break; }
       }
-      if (targetRow === -1) {
-        return jsonResponse({ status: "error", message: "Data pendaftar tidak ditemukan." });
-      }
+      if (targetRow === -1) return jsonResponse({ status: "error", message: "Data pendaftar tidak ditemukan." });
 
       const updates = data.updates || {};
       if (updates.selectionStatus !== undefined) sheet.getRange(targetRow, 3).setValue(updates.selectionStatus);
@@ -357,15 +311,11 @@ function doPost(e) {
       return jsonResponse({ status: "success", message: "Data dan notifikasi siswa berhasil diperbarui." });
     }
 
-    // 6. SIMPAN & PUBLIKASIKAN KONTEN CMS WEBSITE (KHUSUS ADMIN)
+    // 6. SIMPAN CMS WEBSITE (KHUSUS ADMIN)
     if (action === "save_cms") {
       const user = authenticateUser(data.username, data.password);
-      if (!user) {
-        return jsonResponse({ status: "error", message: "Sesi tidak valid." });
-      }
-      if (user.role !== "admin") {
-        return jsonResponse({ status: "error", message: "Akses ditolak: Akun Staf tidak diizinkan mengubah konten CMS." });
-      }
+      if (!user) return jsonResponse({ status: "error", message: "Sesi tidak valid." });
+      if (user.role !== "admin") return jsonResponse({ status: "error", message: "Akses ditolak: Akun Staf tidak diizinkan mengubah konten CMS." });
 
       const cmsSheet = getOrCreateCmsSheet();
       const now = Utilities.formatDate(new Date(), "Asia/Jakarta", "yyyy-MM-dd HH:mm:ss");
@@ -373,94 +323,94 @@ function doPost(e) {
       const rows = cmsSheet.getDataRange().getValues();
       let foundRow = -1;
       for (let i = 1; i < rows.length; i++) {
-        if (String(rows[i][0]).trim() === "site_config") {
-          foundRow = i + 1;
-          break;
-        }
+        if (String(rows[i][0]).trim() === "site_config") { foundRow = i + 1; break; }
       }
-      if (foundRow === -1) {
-        cmsSheet.appendRow(["site_config", now, user.username, jsonStr]);
-      } else {
+      if (foundRow === -1) cmsSheet.appendRow(["site_config", now, user.username, jsonStr]);
+      else {
         cmsSheet.getRange(foundRow, 2).setValue(now);
         cmsSheet.getRange(foundRow, 3).setValue(user.username);
         cmsSheet.getRange(foundRow, 4).setValue(jsonStr);
       }
-
       return jsonResponse({ status: "success", updatedAt: now, message: "Konten CMS berhasil dipublikasikan." });
     }
 
-    // 6B. HAPUS DATA PENDAFTAR (KHUSUS ADMIN)
-    if (action === "delete") {
+    // 7. LIST DATA SISWA AKTIF (ADMIN & STAF)
+    if (action === "list_active_students") {
       const user = authenticateUser(data.username, data.password);
       if (!user) return jsonResponse({ status: "error", message: "Sesi tidak valid." });
-      if (user.role !== "admin") return jsonResponse({ status: "error", message: "Akses ditolak: hanya Admin yang dapat menghapus data." });
-      const sheet = getOrCreateSheet();
-      const values = sheet.getDataRange().getValues();
-      const targetCode = String(data.regCode || "").trim();
-      const targetRowIdx = Number(data.rowIndex || 0);
-
-      if (targetRowIdx >= 2 && targetRowIdx <= values.length) {
-        if (!targetCode || String(values[targetRowIdx - 1][1]).trim() === targetCode) {
-          sheet.deleteRow(targetRowIdx);
-          return jsonResponse({ status: "success", message: "Data " + (targetCode || ("baris " + targetRowIdx)) + " berhasil dihapus." });
-        }
+      const sheet = getOrCreateActiveStudentsSheet();
+      const rows = sheet.getDataRange().getValues();
+      const items = [];
+      for (let i = 1; i < rows.length; i++) {
+        if (!rows[i][0]) continue;
+        items.push({
+          id: String(rows[i][0]),
+          waktu_input: String(rows[i][1] || ""),
+          nisn: String(rows[i][2] || ""),
+          nama: String(rows[i][3] || ""),
+          jurusan: String(rows[i][4] || ""),
+          kelas: String(rows[i][5] || ""),
+          status: String(rows[i][6] || "Aktif")
+        });
       }
-      for (let i = 1; i < values.length; i++) {
-        if (String(values[i][1]).trim() === targetCode) {
+      return jsonResponse({ status: "success", items: items.reverse(), counts: computeActiveStudentCounts() });
+    }
+
+    // 8. TAMBAH DATA SISWA AKTIF (KHUSUS ADMIN)
+    if (action === "add_active_student") {
+      const user = authenticateUser(data.username, data.password);
+      if (!user) return jsonResponse({ status: "error", message: "Sesi tidak valid." });
+      if (user.role !== "admin") return jsonResponse({ status: "error", message: "Akses ditolak: hanya Admin yang dapat menambah data siswa." });
+
+      const s = data.student || {};
+      if (!s.nama || !s.jurusan) return jsonResponse({ status: "error", message: "Nama dan jurusan wajib diisi." });
+
+      const sheet = getOrCreateActiveStudentsSheet();
+      const now = Utilities.formatDate(new Date(), "Asia/Jakarta", "yyyy-MM-dd HH:mm:ss");
+      const id = "STD-" + Date.now();
+      sheet.appendRow([id, now, s.nisn || "-", s.nama, s.jurusan, s.kelas || "X", s.status || "Aktif"]);
+
+      return jsonResponse({
+        status: "success",
+        message: "Siswa berhasil ditambahkan.",
+        student: { id, waktu_input: now, nisn: s.nisn || "-", nama: s.nama, jurusan: s.jurusan, kelas: s.kelas || "X", status: s.status || "Aktif" },
+        counts: computeActiveStudentCounts()
+      });
+    }
+
+    // 9. HAPUS DATA SISWA AKTIF (KHUSUS ADMIN)
+    if (action === "delete_active_student") {
+      const user = authenticateUser(data.username, data.password);
+      if (!user) return jsonResponse({ status: "error", message: "Sesi tidak valid." });
+      if (user.role !== "admin") return jsonResponse({ status: "error", message: "Akses ditolak." });
+
+      const sheet = getOrCreateActiveStudentsSheet();
+      const rows = sheet.getDataRange().getValues();
+      const targetId = String(data.id || "").trim();
+      for (let i = 1; i < rows.length; i++) {
+        if (String(rows[i][0]).trim() === targetId) {
           sheet.deleteRow(i + 1);
-          return jsonResponse({ status: "success", message: "Data " + targetCode + " berhasil dihapus." });
+          return jsonResponse({ status: "success", message: "Data siswa dihapus.", counts: computeActiveStudentCounts() });
         }
       }
-      return jsonResponse({ status: "error", message: "Data tidak ditemukan." });
+      return jsonResponse({ status: "error", message: "Data siswa tidak ditemukan." });
     }
 
-    // 7. PENDAFTARAN SISWA BARU (PUBLIK) - Hanya jalan jika action === "register" & data wajib terisi
-    if (action !== "register") {
-      return jsonResponse({ status: "error", message: "Aksi tidak dikenali: " + action });
-    }
-    if (!String(data.nisn || "").trim() || !String(data.nama_siswa || "").trim()) {
-      return jsonResponse({ status: "error", message: "Pendaftaran ditolak: NISN dan Nama Lengkap wajib diisi." });
-    }
-
+    // 10. PENDAFTARAN SISWA BARU (PUBLIK)
     const sheet = getOrCreateSheet();
     const folder = getOrCreateFolder();
-
-    const existingRows = sheet.getDataRange().getValues();
-    let maxSeq = 0;
-    for (let i = 1; i < existingRows.length; i++) {
-      const codeStr = String(existingRows[i][1] || "");
-      const m = codeStr.match(/(\d+)$/);
-      if (m) {
-        const n = parseInt(m[1], 10);
-        if (n > maxSeq) maxSeq = n;
-      }
-    }
-    const nowDate = new Date();
-    const currentYear = Utilities.formatDate(nowDate, "Asia/Jakarta", "yyyy");
-    const nextNumber = Math.max(maxSeq + 1, sheet.getLastRow(), 1);
+    const nextNumber = Math.max(sheet.getLastRow(), 1);
     const padded = String(nextNumber).padStart(4, "0");
-    const regCode = "MEK-" + currentYear + "-" + padded;
+    const regCode = "MEK-2025-" + padded;
     const status = "Menunggu Verifikasi & Uji Diagnostik";
-
-    const bulanIndo = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
-    const testDate = new Date(nowDate.getTime() + 3 * 24 * 60 * 60 * 1000);
-    const dayNum = Number(Utilities.formatDate(testDate, "Asia/Jakarta", "u"));
-    if (dayNum === 7) {
-      testDate.setTime(testDate.getTime() + 24 * 60 * 60 * 1000);
-    }
-    const testDay = Number(Utilities.formatDate(testDate, "Asia/Jakarta", "d"));
-    const testMonthIdx = Number(Utilities.formatDate(testDate, "Asia/Jakarta", "M")) - 1;
-    const testYear = Utilities.formatDate(testDate, "Asia/Jakarta", "yyyy");
-    const schedule = testDay + " " + bulanIndo[testMonthIdx] + " " + testYear + " (08:30 WIB)";
-    const now = Utilities.formatDate(nowDate, "Asia/Jakarta", "yyyy-MM-dd HH:mm:ss");
+    const schedule = "18 Juli 2025 (08:30 WIB)";
+    const now = Utilities.formatDate(new Date(), "Asia/Jakarta", "yyyy-MM-dd HH:mm:ss");
 
     const filePrefix = (data.nisn || "siswa") + "_" + regCode;
     const linkKtpAyah = saveBase64File(data.file_ktp_ayah, filePrefix + "_KTP_Ayah", folder);
     const linkKtpIbu = saveBase64File(data.file_ktp_ibu, filePrefix + "_KTP_Ibu", folder);
     const linkKtpWali = saveBase64File(data.file_ktp_wali, filePrefix + "_KTP_Wali", folder);
     const linkPasFoto = saveBase64File(data.file_pas_foto, filePrefix + "_Foto_3x4", folder);
-    const linkKK = saveBase64File(data.file_kk, filePrefix + "_Kartu_Keluarga", folder);
-    const linkAkte = saveBase64File(data.file_akta || data.file_akte, filePrefix + "_Akta_Kelahiran", folder);
 
     const row = [
       now, regCode, status, schedule,
@@ -479,11 +429,10 @@ function doPost(e) {
       data.tahun_lulus || "", data.jurusan_satu || "", data.jurusan_dua || "",
       data.mondok || "", data.nama_pondok || "", data.nama_kyai || "",
       data.hp_kyai || "", data.alamat_pondok || "", linkPasFoto,
-      data.password_siswa || "", "", linkKK, linkAkte
+      data.password_siswa || "", ""
     ];
 
     sheet.appendRow(row);
-
     return jsonResponse({
       status: "success",
       regCode: regCode,
@@ -494,10 +443,7 @@ function doPost(e) {
       schedule: schedule
     });
   } catch (err) {
-    return jsonResponse({
-      status: "error",
-      message: err.message || "Terjadi kesalahan saat memproses data."
-    });
+    return jsonResponse({ status: "error", message: err.message || "Terjadi kesalahan saat memproses data." });
   } finally {
     lock.releaseLock();
   }
@@ -510,26 +456,30 @@ function doGet(e) {
     if (action === "get_cms") {
       const cmsSheet = getOrCreateCmsSheet();
       const rows = cmsSheet.getDataRange().getValues();
+      let cmsData = null;
+      let updatedAt = "";
       for (let i = 1; i < rows.length; i++) {
         if (String(rows[i][0]).trim() === "site_config") {
-          return jsonResponse({
-            status: "success",
-            updatedAt: String(rows[i][1] || ""),
-            cmsData: JSON.parse(rows[i][3] || "{}")
-          });
+          updatedAt = String(rows[i][1] || "");
+          cmsData = JSON.parse(rows[i][3] || "{}");
+          break;
         }
       }
-      return jsonResponse({ status: "empty", cmsData: null });
+      const studentCounts = computeActiveStudentCounts();
+      return jsonResponse({
+        status: "success",
+        updatedAt: updatedAt,
+        cmsData: cmsData,
+        studentCounts: studentCounts
+      });
     }
 
     if (action !== "check") {
-      return jsonResponse({ status: "ok", message: "API Website, CMS, Portal Siswa & SPMB SMK MEKANIKA aktif." });
+      return jsonResponse({ status: "ok", message: "API Website, CMS, Portal Siswa & Data Siswa Aktif SMK MEKANIKA aktif." });
     }
 
     const query = (e.parameter.q || "").trim().toLowerCase();
-    if (!query) {
-      return jsonResponse({ status: "error", message: "Parameter pencarian kosong." });
-    }
+    if (!query) return jsonResponse({ status: "error", message: "Parameter pencarian kosong." });
 
     const sheet = getOrCreateSheet();
     const values = sheet.getDataRange().getValues();
@@ -549,7 +499,6 @@ function doGet(e) {
         });
       }
     }
-
     return jsonResponse({ status: "not_found" });
   } catch (err) {
     return jsonResponse({ status: "error", message: err.message });
