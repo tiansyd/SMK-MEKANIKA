@@ -714,9 +714,30 @@
                   </select>
                 </div>
               </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label class="font-semibold">Banner Artikel / Blog (Opsional)</label>
+                  <button class="text-[11px] font-semibold text-error hover:underline cms-edit-block" onclick="clearBlogBanner()" type="button">Hapus Banner</button>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input class="cms-editable flex-1 h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 font-mono text-xs outline-none" id="blogBannerInput" oninput="updateBlogBannerPreview(this.value)" placeholder="Tempel URL gambar / link Drive atau klik Upload Banner..." type="text" />
+                  <label class="cms-edit-block h-10 px-3.5 rounded-lg bg-surface-container text-primary font-semibold text-xs hover:bg-surface-container-high cursor-pointer inline-flex items-center justify-center gap-1.5 shrink-0 border border-outline-variant/40">
+                    <span class="material-symbols-outlined text-base">upload</span>
+                    <span id="blogBannerUploadLabel">Upload Banner</span>
+                    <input accept=".jpg,.jpeg,.png,.webp" class="hidden cms-editable" id="blogBannerFileInput" onchange="handleBlogBannerUpload(this)" type="file" />
+                  </label>
+                </div>
+                <div class="mt-1 rounded-xl border border-outline-variant/40 bg-surface overflow-hidden h-36 flex items-center justify-center relative" id="blogBannerPreviewWrap">
+                  <img alt="Preview Banner Artikel" class="hidden w-full h-full object-cover" id="blogBannerPreview" src="" />
+                  <div class="text-xs text-on-surface-variant flex flex-col items-center gap-1" id="blogBannerPlaceholder">
+                    <span class="material-symbols-outlined text-2xl opacity-60">image</span>
+                    <span>Belum ada banner dipilih (disarankan rasio 16:9)</span>
+                  </div>
+                </div>
+              </div>
               <div class="flex flex-col gap-1">
-                <label class="font-semibold">Isi Ringkas Artikel</label>
-                <textarea class="cms-editable p-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="blogContentInput" placeholder="Tulis ringkasan atau isi berita di sini..." rows="4"></textarea>
+                <label class="font-semibold">Isi Artikel Lengkap</label>
+                <textarea class="cms-editable p-3 rounded-lg bg-surface border border-outline-variant/50 outline-none" id="blogContentInput" placeholder="Tulis isi lengkap berita atau pengumuman di sini (pisahkan paragraf dengan Enter)..." rows="6"></textarea>
               </div>
             </div>
 
@@ -1765,8 +1786,10 @@
               <span class="material-symbols-outlined text-base">delete</span>
             </button>
           </div>` : "";
+        const bannerThumb = a.banner ? `<img alt="${escapeHtml(a.title)}" class="w-full h-24 object-cover rounded-lg border border-outline-variant/30" src="${escapeHtml(normalizeImageUrl(a.banner))}" />` : "";
         return `
           <div class="p-3.5 rounded-xl bg-surface border border-outline-variant/30 flex flex-col gap-2">
+            ${bannerThumb}
             <div class="flex items-center justify-between gap-2">
               <span class="px-2 py-0.5 rounded bg-surface-container font-mono text-[10px] font-bold text-primary">${escapeHtml(a.category)}</span>
               <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold ${badgeCls}">${escapeHtml(a.status)}</span>
@@ -1787,6 +1810,72 @@
       document.getElementById("blogSlugInput").value = slug;
     }
 
+    function updateBlogBannerPreview(url) {
+      const prev = document.getElementById("blogBannerPreview");
+      const ph = document.getElementById("blogBannerPlaceholder");
+      if (!prev || !ph) return;
+      const clean = normalizeImageUrl(url);
+      if (clean) {
+        prev.src = clean;
+        prev.classList.remove("hidden");
+        ph.classList.add("hidden");
+      } else {
+        prev.src = "";
+        prev.classList.add("hidden");
+        ph.classList.remove("hidden");
+      }
+    }
+
+    function clearBlogBanner() {
+      const inp = document.getElementById("blogBannerInput");
+      const fileInp = document.getElementById("blogBannerFileInput");
+      if (inp) inp.value = "";
+      if (fileInp) fileInp.value = "";
+      updateBlogBannerPreview("");
+    }
+
+    async function handleBlogBannerUpload(input) {
+      if (!currentSession || currentSession.role !== "admin") {
+        showToast("Akses ditolak: hanya Admin yang dapat mengunggah banner artikel.");
+        return;
+      }
+      if (!input.files || !input.files[0]) return;
+      const lbl = document.getElementById("blogBannerUploadLabel");
+      if (lbl) lbl.textContent = "Mengunggah...";
+      try {
+        const compressed = await compressGalleryImage(input.files[0], 1200, 0.78);
+        let finalUrl = compressed.dataUrl;
+        if (isLiveMode()) {
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "upload_cms_image",
+              username: currentSession.username,
+              password: currentSession.password,
+              file: {
+                name: compressed.name,
+                type: compressed.type,
+                base64: compressed.base64
+              }
+            })
+          });
+          const data = await res.json();
+          if (data.status !== "success") {
+            throw new Error(data.message || "Gagal mengunggah banner ke Drive.");
+          }
+          finalUrl = data.imageUrl;
+        }
+        document.getElementById("blogBannerInput").value = finalUrl;
+        updateBlogBannerPreview(finalUrl);
+        showToast("Banner berhasil diunggah! Klik Simpan & Terbitkan Artikel untuk menyimpan.");
+      } catch (err) {
+        showToast("Gagal unggah banner: " + (err.message || "Periksa koneksi."));
+      } finally {
+        if (lbl) lbl.textContent = "Upload Banner";
+      }
+    }
+
     function resetBlogEditor() {
       document.getElementById("blogEditId").value = "";
       document.getElementById("blogTitleInput").value = "";
@@ -1794,6 +1883,8 @@
       document.getElementById("blogCategoryInput").value = "PRESTASI SISWA";
       document.getElementById("blogDateInput").value = new Date().toISOString().slice(0, 10);
       document.getElementById("blogStatusInput").value = "TERBIT";
+      document.getElementById("blogBannerInput").value = "";
+      updateBlogBannerPreview("");
       document.getElementById("blogContentInput").value = "";
       document.getElementById("blogEditorStatus").textContent = "STATUS: ARTIKEL BARU";
     }
@@ -1803,10 +1894,12 @@
       if (!a) return;
       document.getElementById("blogEditId").value = a.id;
       document.getElementById("blogTitleInput").value = a.title;
-      document.getElementById("blogSlugInput").value = a.slug;
+      document.getElementById("blogSlugInput").value = a.slug || "";
       document.getElementById("blogCategoryInput").value = a.category;
       document.getElementById("blogDateInput").value = a.date;
       document.getElementById("blogStatusInput").value = a.status;
+      document.getElementById("blogBannerInput").value = a.banner || "";
+      updateBlogBannerPreview(a.banner || "");
       document.getElementById("blogContentInput").value = a.content;
       document.getElementById("blogEditorStatus").textContent = "STATUS: MENGEDIT ARTIKEL";
     }
@@ -1826,16 +1919,17 @@
       const category = document.getElementById("blogCategoryInput").value;
       const date = document.getElementById("blogDateInput").value || new Date().toISOString().slice(0, 10);
       const status = forcedStatus || document.getElementById("blogStatusInput").value;
+      const banner = document.getElementById("blogBannerInput").value.trim();
       const content = document.getElementById("blogContentInput").value.trim();
 
       if (!cmsState.articles) cmsState.articles = [];
       if (editId) {
         const idx = cmsState.articles.findIndex((x) => x.id === editId);
         if (idx !== -1) {
-          cmsState.articles[idx] = { id: editId, title, slug, category, date, status, content };
+          cmsState.articles[idx] = { id: editId, title, slug, category, date, status, banner, content };
         }
       } else {
-        cmsState.articles.unshift({ id: "art-" + Date.now(), title, slug, category, date, status, content });
+        cmsState.articles.unshift({ id: "art-" + Date.now(), title, slug, category, date, status, banner, content });
       }
       resetBlogEditor();
       renderBlogUI();

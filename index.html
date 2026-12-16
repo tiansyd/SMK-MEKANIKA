@@ -514,6 +514,57 @@
     </div>
   </div>
 
+  <!-- VIEW 4: HALAMAN DETAIL ARTIKEL / BERITA LENGKAP -->
+  <section class="hidden" id="blogDetailView">
+    <div class="max-w-4xl mx-auto px-4 sm:px-8 py-8 flex flex-col gap-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline" onclick="goToSection('blog-section')" type="button">
+          <span class="material-symbols-outlined text-base">arrow_back</span>
+          <span>Kembali ke Berita &amp; Pengumuman</span>
+        </button>
+        <button class="inline-flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant hover:text-primary" onclick="showHomeView()" type="button">
+          <span class="material-symbols-outlined text-sm">home</span>
+          <span>Beranda Utama</span>
+        </button>
+      </div>
+
+      <article class="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 shadow-sm overflow-hidden">
+        <div class="w-full h-56 sm:h-80 bg-surface-container overflow-hidden relative hidden" id="blogDetailBannerWrap">
+          <img alt="Banner Artikel" class="w-full h-full object-cover" id="blogDetailBannerImg" src="" />
+        </div>
+        <div class="p-6 sm:p-10 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded bg-surface-container text-primary font-mono text-xs font-bold uppercase" id="blogDetailCategory">PRESTASI SISWA</span>
+            <span class="inline-flex items-center gap-1.5 text-xs font-mono text-on-surface-variant">
+              <span class="material-symbols-outlined text-sm">calendar_today</span>
+              <span id="blogDetailDate">2025-05-12</span>
+            </span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl font-extrabold text-on-surface leading-tight tracking-tight" id="blogDetailTitle">Judul Artikel</h1>
+
+          <div class="pt-4 border-t border-surface-container flex flex-col gap-4 text-base text-on-surface-variant leading-relaxed" id="blogDetailContent"></div>
+
+          <div class="mt-4 pt-6 border-t border-surface-container flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-surface rounded-xl p-5 border border-outline-variant/20">
+            <div>
+              <div class="font-bold text-sm text-on-surface">Tertarik Bergabung di SMK MEKANIKA?</div>
+              <div class="text-xs text-on-surface-variant mt-0.5">Pendaftaran Peserta Didik Baru (SPMB) Gelombang 1 masih dibuka.</div>
+            </div>
+            <button class="px-5 py-2.5 rounded-lg bg-secondary-container text-surface-container-lowest font-bold text-xs hover:bg-secondary transition-colors inline-flex items-center gap-1.5 shrink-0 w-fit" onclick="navigateTo('pendaftaran')" type="button">
+              <span>Daftar SPMB Sekarang</span>
+              <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <div class="flex flex-col gap-4 pt-2" id="blogOtherSection">
+        <h2 class="text-lg font-extrabold text-on-surface">Berita &amp; Pengumuman Lainnya</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="blogOtherArticles"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- FOOTER -->
   <footer class="bg-surface-container-lowest border-t border-outline-variant/40 mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
@@ -723,8 +774,24 @@
         }
       ],
       articles: [
-        { id: "art-1", title: "Tim Robotik SMK Mekanika Raih Juara 1 LKS Provinsi", category: "PRESTASI SISWA", date: "2025-05-12", status: "TERBIT", content: "Tim robotik otomasi SMK MEKANIKA berhasil meraih peringkat pertama Lomba Kompetensi Siswa (LKS) tingkat provinsi Jawa Barat." },
-        { id: "art-2", title: "Pembukaan SPMB Gelombang 1 Early Bird Tahun Ajaran 2025/2026", category: "INFO SPMB", date: "2025-05-05", status: "TERBIT", content: "Pendaftaran gelombang 1 dibuka dengan potongan biaya pengembangan sebesar 30% bagi pendaftar awal." }
+        {
+          id: "art-1",
+          title: "Tim Robotik SMK Mekanika Raih Juara 1 LKS Provinsi",
+          category: "PRESTASI SISWA",
+          date: "2025-05-12",
+          status: "TERBIT",
+          banner: "",
+          content: "Tim robotik otomasi SMK MEKANIKA berhasil meraih peringkat pertama Lomba Kompetensi Siswa (LKS) tingkat provinsi Jawa Barat.\n\nDalam kompetisi yang berlangsung selama tiga hari tersebut, tim SMK MEKANIKA mempresentasikan purwarupa lengan robotik sortir otomatis berbasis PLC dan sensor optik berkecepatan tinggi yang dirancang langsung di Smart Factory Lab sekolah.\n\nAtas pencapaian ini, tim akan mewakili provinsi ke tingkat nasional serta mendapatkan dukungan pembinaan intensif bersama mitra industri otomasi."
+        },
+        {
+          id: "art-2",
+          title: "Pembukaan SPMB Gelombang 1 Early Bird Tahun Ajaran 2025/2026",
+          category: "INFO SPMB",
+          date: "2025-05-05",
+          status: "TERBIT",
+          banner: "",
+          content: "Pendaftaran gelombang 1 dibuka dengan potongan biaya pengembangan sebesar 30% bagi pendaftar awal.\n\nCalon peserta didik dapat memilih lima program keahlian unggulan: Teknik Kendaraan Ringan (TKR), Teknik Sepeda Motor (TSM), Desain Komunikasi Visual (DKV), Akuntansi & Keuangan Lembaga (AKL), serta Asisten Keperawatan & Caregiver (AKC).\n\nPendaftaran dilakukan secara penuh online melalui halaman Pendaftaran SPMB dengan menyiapkan NISN, NIK/KK, scan KTP orang tua, serta pas foto 3x4."
+        }
       ],
       majors: [
         {
@@ -966,18 +1033,32 @@
       const pubArticles = (cmsConfig.articles || DEFAULT_CMS.articles || []).filter((a) => a.status === "TERBIT");
       const blogGrid = document.getElementById("publicBlogGrid");
       if (blogGrid) {
-        blogGrid.innerHTML = pubArticles.length ? pubArticles.slice(0, 6).map((a) => `
-          <article class="bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/30 shadow-sm flex flex-col justify-between gap-3">
+        blogGrid.innerHTML = pubArticles.length ? pubArticles.slice(0, 6).map((a, idx) => {
+          const bannerUrl = normalizeImageUrl(a.banner);
+          const bannerHtml = bannerUrl
+            ? `<div class="h-44 w-full bg-surface-container overflow-hidden"><img alt="${escapeHtml(a.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="${escapeHtml(bannerUrl)}" /></div>`
+            : "";
+          const artKey = escapeHtml(a.id || a.slug || String(idx));
+          return `
+          <article class="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 shadow-sm overflow-hidden flex flex-col justify-between cursor-pointer hover:border-primary/50 hover:shadow-md transition-all group" onclick="openBlogDetail('${artKey}')">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="px-2 py-0.5 rounded bg-surface-container text-primary font-mono text-[10px] font-bold">${escapeHtml(a.category)}</span>
-                <span class="text-xs font-mono text-on-surface-variant">${escapeHtml(a.date)}</span>
+              ${bannerHtml}
+              <div class="p-5 pb-3">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="px-2 py-0.5 rounded bg-surface-container text-primary font-mono text-[10px] font-bold">${escapeHtml(a.category)}</span>
+                  <span class="text-xs font-mono text-on-surface-variant">${escapeHtml(a.date)}</span>
+                </div>
+                <h3 class="font-bold text-base text-on-surface leading-snug mb-1.5 group-hover:text-primary transition-colors">${escapeHtml(a.title)}</h3>
+                <p class="text-sm text-on-surface-variant line-clamp-3">${escapeHtml(a.content)}</p>
               </div>
-              <h3 class="font-bold text-base text-on-surface leading-snug mb-1.5">${escapeHtml(a.title)}</h3>
-              <p class="text-sm text-on-surface-variant line-clamp-3">${escapeHtml(a.content)}</p>
+            </div>
+            <div class="px-5 pb-4 pt-2 border-t border-surface-container flex items-center justify-between text-xs font-bold text-primary">
+              <span>Baca Selengkapnya</span>
+              <span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
             </div>
           </article>
-        `).join("") : '<div class="text-sm text-on-surface-variant">Belum ada berita terpublikasi.</div>';
+        `;
+        }).join("") : '<div class="text-sm text-on-surface-variant">Belum ada berita terpublikasi.</div>';
       }
 
       const majors = cmsConfig.majors || DEFAULT_CMS.majors;
@@ -1121,6 +1202,7 @@
     function showHomeView() {
       document.getElementById("majorDetailView").classList.add("hidden");
       document.getElementById("teachersView").classList.add("hidden");
+      document.getElementById("blogDetailView").classList.add("hidden");
       document.getElementById("homeView").classList.remove("hidden");
       document.getElementById("majorDropdownMenu").classList.add("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1130,9 +1212,68 @@
       document.getElementById("homeView").classList.add("hidden");
       document.getElementById("teachersView").classList.add("hidden");
       document.getElementById("majorDetailView").classList.add("hidden");
+      document.getElementById("blogDetailView").classList.add("hidden");
       document.getElementById("majorDropdownMenu").classList.add("hidden");
       document.getElementById("teachersView").classList.remove("hidden");
       renderTeachersGrid();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openBlogDetail(idOrSlug) {
+      const pubArticles = (cmsConfig.articles || DEFAULT_CMS.articles || []).filter((a) => a.status === "TERBIT");
+      const art = pubArticles.find((a, idx) => a.id === idOrSlug || a.slug === idOrSlug || String(idx) === String(idOrSlug)) || pubArticles[0];
+      if (!art) return;
+
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("majorDetailView").classList.add("hidden");
+      document.getElementById("teachersView").classList.add("hidden");
+      document.getElementById("majorDropdownMenu").classList.add("hidden");
+      document.getElementById("blogDetailView").classList.remove("hidden");
+
+      const bannerWrap = document.getElementById("blogDetailBannerWrap");
+      const bannerImg = document.getElementById("blogDetailBannerImg");
+      const bannerUrl = normalizeImageUrl(art.banner);
+      if (bannerUrl) {
+        bannerImg.src = bannerUrl;
+        bannerWrap.classList.remove("hidden");
+      } else {
+        bannerImg.src = "";
+        bannerWrap.classList.add("hidden");
+      }
+
+      document.getElementById("blogDetailCategory").textContent = art.category || "BERITA";
+      document.getElementById("blogDetailDate").textContent = art.date || "";
+      document.getElementById("blogDetailTitle").textContent = art.title || "";
+
+      const paragraphs = String(art.content || "").split(/\n+/).map((p) => p.trim()).filter(Boolean);
+      document.getElementById("blogDetailContent").innerHTML = paragraphs.length
+        ? paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")
+        : "<p>-</p>";
+
+      const others = pubArticles.filter((a) => a !== art).slice(0, 4);
+      const otherSection = document.getElementById("blogOtherSection");
+      const otherEl = document.getElementById("blogOtherArticles");
+      if (others.length) {
+        otherSection.classList.remove("hidden");
+        otherEl.innerHTML = others.map((o) => {
+          const oBanner = normalizeImageUrl(o.banner);
+          return `
+            <button class="text-left bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 hover:border-primary/50 hover:shadow-sm transition-all flex items-center gap-3.5" onclick="openBlogDetail('${escapeHtml(o.id || o.slug)}')" type="button">
+              ${oBanner ? `<img alt="${escapeHtml(o.title)}" class="w-20 h-16 rounded-lg object-cover shrink-0 border border-outline-variant/20" src="${escapeHtml(oBanner)}" />` : ""}
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 text-[10px] font-mono text-primary font-bold uppercase mb-1">
+                  <span>${escapeHtml(o.category)}</span>
+                  <span class="text-on-surface-variant font-normal">• ${escapeHtml(o.date)}</span>
+                </div>
+                <div class="font-bold text-sm text-on-surface line-clamp-2">${escapeHtml(o.title)}</div>
+              </div>
+            </button>
+          `;
+        }).join("");
+      } else {
+        otherSection.classList.add("hidden");
+      }
+
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1214,6 +1355,7 @@
     function goToSection(id) {
       document.getElementById("majorDetailView").classList.add("hidden");
       document.getElementById("teachersView").classList.add("hidden");
+      document.getElementById("blogDetailView").classList.add("hidden");
       document.getElementById("homeView").classList.remove("hidden");
       document.getElementById("majorDropdownMenu").classList.add("hidden");
       setTimeout(() => {
@@ -1235,6 +1377,8 @@
 
       document.getElementById("majorDropdownMenu").classList.add("hidden");
       document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("teachersView").classList.add("hidden");
+      document.getElementById("blogDetailView").classList.add("hidden");
       document.getElementById("majorDetailView").classList.remove("hidden");
 
       document.getElementById("detailCodeBadge").textContent = `KODE: ${m.code} • AKREDITASI A`;
