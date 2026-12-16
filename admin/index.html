@@ -546,6 +546,29 @@
             </div>
 
             <div class="flex flex-col gap-3 text-sm">
+              <div class="flex items-center gap-3 p-3 rounded-xl bg-surface border border-outline-variant/30">
+                <div class="w-16 h-16 rounded-full bg-surface-container overflow-hidden flex items-center justify-center shrink-0 border border-outline-variant/40" id="cmsAlumniPhotoPreview">
+                  <span class="material-symbols-outlined text-2xl text-outline">person</span>
+                </div>
+                <div class="flex flex-col gap-1.5 min-w-0 flex-1">
+                  <span class="text-xs font-semibold text-on-surface">Foto Alumni (Opsional)</span>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <label class="cms-edit-block px-3 py-1.5 rounded-lg bg-surface-container text-primary text-xs font-semibold hover:bg-surface-container-high cursor-pointer w-fit inline-flex items-center gap-1">
+                      <span class="material-symbols-outlined text-sm">upload</span>
+                      <span>Upload Foto</span>
+                      <input accept=".jpg,.jpeg,.png" class="hidden cms-editable" id="cmsAlumniPhotoInput" onchange="handleAlumniPhotoSelect(this)" type="file" />
+                    </label>
+                    <button class="cms-edit-block px-2.5 py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant text-xs font-semibold hover:text-error" onclick="clearAlumniPhoto()" type="button">Hapus Foto</button>
+                  </div>
+                  <span class="text-[11px] text-on-surface-variant truncate" id="cmsAlumniPhotoStatus">JPG/PNG (otomatis dikompres) atau isi URL/Link Drive di bawah</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label class="font-semibold text-on-surface">URL / Link Google Drive Foto (Opsional)</label>
+                <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 text-xs font-mono outline-none focus:ring-2 focus:ring-primary/20" id="cmsAlumniPhotoUrl" oninput="previewAlumniPhotoUrl(this.value)" placeholder="https://drive.google.com/file/d/... atau https://..." type="text" />
+              </div>
+
               <div class="flex flex-col gap-1">
                 <label class="font-semibold text-on-surface">Nama Lengkap Alumni *</label>
                 <input class="cms-editable h-10 px-3 rounded-lg bg-surface border border-outline-variant/50 outline-none focus:ring-2 focus:ring-primary/20" id="cmsAlumniName" placeholder="Contoh: Dimas Pratama" type="text" />
@@ -1304,6 +1327,18 @@
     let selectedFaqIdx = 0;
     let selectedAlumniIdx = 0;
     let isAddingNewAlumni = false;
+    let pendingAlumniPhotoUpload = null;
+
+    function normalizeImageUrl(url) {
+      const raw = String(url || "").trim();
+      if (!raw) return "";
+      if (raw.startsWith("data:image/")) return raw;
+      const driveMatch = raw.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^#]*id=)([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return "https://lh3.googleusercontent.com/d/" + driveMatch[1];
+      }
+      return raw;
+    }
 
     // === 1. UTILITAS DOM & TOAST ===
     const $id = (id) => document.getElementById(id);
@@ -2318,7 +2353,7 @@
     }
 
     function renderAlumniCmsUI() {
-      const canEdit = currentSession && (currentSession.role === "admin" || currentSession.role === "staf");
+      const canEdit = currentSession && currentSession.role === "admin";
       const list = Array.isArray(cmsState.alumni) ? cmsState.alumni : [];
       const listEl = document.getElementById("cmsAlumniList");
       if (!listEl) return;
@@ -2328,6 +2363,10 @@
       } else {
         listEl.innerHTML = list.map((a, idx) => {
           const initials = escapeHtml((a.name || "A").split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase());
+          const photoUrl = normalizeImageUrl(a.photo);
+          const avatarHtml = photoUrl
+            ? `<img alt="${escapeHtml(a.name)}" class="w-10 h-10 rounded-full object-cover border border-outline-variant/40 shrink-0" src="${escapeHtml(photoUrl)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div style="display:none" class="w-10 h-10 rounded-full bg-surface-container items-center justify-center font-bold text-primary text-xs shrink-0">${initials}</div>`
+            : `<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary text-xs shrink-0">${initials}</div>`;
           const delBtn = canEdit
             ? `<button class="px-2.5 py-1.5 rounded-lg bg-error-container text-error text-xs font-semibold hover:opacity-80" onclick="deleteAlumni(${idx})" type="button">Hapus</button>`
             : "";
@@ -2335,7 +2374,7 @@
             <div class="bg-surface-container-lowest p-4 rounded-xl border ${!isAddingNewAlumni && idx === selectedAlumniIdx ? "border-primary ring-2 ring-primary/15" : "border-outline-variant/30"} shadow-sm flex flex-col gap-2.5">
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
-                  <div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary text-xs shrink-0">${initials}</div>
+                  ${avatarHtml}
                   <div class="min-w-0">
                     <div class="font-bold text-on-surface text-sm truncate">${escapeHtml(a.name)}</div>
                     <div class="text-xs text-primary font-medium truncate">${escapeHtml(a.role)}</div>
@@ -2358,9 +2397,67 @@
       }
     }
 
+    function setAlumniPhotoPreview(photoRaw) {
+      const prev = document.getElementById("cmsAlumniPhotoPreview");
+      const status = document.getElementById("cmsAlumniPhotoStatus");
+      if (!prev) return;
+      const norm = normalizeImageUrl(photoRaw);
+      if (norm) {
+        prev.innerHTML = `<img alt="Preview Alumni" class="w-full h-full object-cover" src="${escapeHtml(norm)}" onerror="this.parentElement.innerHTML='<span class=\'material-symbols-outlined text-2xl text-outline\'>person</span>';" />`;
+        if (status) status.textContent = norm.startsWith("data:") ? "Foto tersimpan (upload)" : "Foto tersimpan (URL)";
+      } else {
+        prev.innerHTML = '<span class="material-symbols-outlined text-2xl text-outline">person</span>';
+        if (status) status.textContent = "JPG/PNG (otomatis dikompres) atau isi URL/Link Drive di bawah";
+      }
+    }
+
+    function previewAlumniPhotoUrl(val) {
+      pendingAlumniPhotoUpload = null;
+      const fileInp = document.getElementById("cmsAlumniPhotoInput");
+      if (fileInp) fileInp.value = "";
+      setAlumniPhotoPreview(val);
+    }
+
+    function clearAlumniPhoto() {
+      pendingAlumniPhotoUpload = null;
+      const fileInp = document.getElementById("cmsAlumniPhotoInput");
+      if (fileInp) fileInp.value = "";
+      const urlInp = document.getElementById("cmsAlumniPhotoUrl");
+      if (urlInp) urlInp.value = "";
+      setAlumniPhotoPreview("");
+    }
+
+    function handleAlumniPhotoSelect(input) {
+      if (!input.files || !input.files[0]) return;
+      const file = input.files[0];
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const maxW = 400;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+          pendingAlumniPhotoUpload = dataUrl;
+          const urlInp = document.getElementById("cmsAlumniPhotoUrl");
+          if (urlInp) urlInp.value = "";
+          setAlumniPhotoPreview(dataUrl);
+          const status = document.getElementById("cmsAlumniPhotoStatus");
+          if (status) status.textContent = "Foto siap disimpan saat klik Simpan & Publikasikan";
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
     function selectAlumniForEdit(idx, skipList) {
       isAddingNewAlumni = false;
       selectedAlumniIdx = idx;
+      pendingAlumniPhotoUpload = null;
       const a = (cmsState.alumni || [])[idx];
       if (!a) return;
 
@@ -2371,12 +2468,18 @@
       document.getElementById("cmsAlumniMajor").value = a.major || "Teknik Kendaraan Ringan (TKR)";
       document.getElementById("cmsAlumniRole").value = a.role || "";
       document.getElementById("cmsAlumniQuote").value = a.quote || "";
+      const fileInp = document.getElementById("cmsAlumniPhotoInput");
+      if (fileInp) fileInp.value = "";
+      const urlInp = document.getElementById("cmsAlumniPhotoUrl");
+      if (urlInp) urlInp.value = (a.photo && !String(a.photo).startsWith("data:")) ? a.photo : "";
+      setAlumniPhotoPreview(a.photo || "");
 
       if (!skipList) renderAlumniCmsUI();
     }
 
     function startAddAlumni() {
       isAddingNewAlumni = true;
+      pendingAlumniPhotoUpload = null;
       document.getElementById("alumniEditorModeLabel").textContent = "Tambah Alumni Baru";
       document.getElementById("alumniEditorTitle").textContent = "Entri Testimoni Baru";
       document.getElementById("cmsAlumniName").value = "";
@@ -2384,16 +2487,21 @@
       document.getElementById("cmsAlumniMajor").value = "Teknik Kendaraan Ringan (TKR)";
       document.getElementById("cmsAlumniRole").value = "";
       document.getElementById("cmsAlumniQuote").value = "";
+      clearAlumniPhoto();
       renderAlumniCmsUI();
     }
 
     async function saveAlumniFromEditor() {
-      if (!currentSession || (currentSession.role !== "admin" && currentSession.role !== "staf")) return;
+      if (!currentSession || currentSession.role !== "admin") {
+        showToast("Akses ditolak: hanya Admin yang bisa mengubah data alumni.");
+        return;
+      }
       const name = document.getElementById("cmsAlumniName").value.trim();
       const year = document.getElementById("cmsAlumniYear").value.trim();
       const major = document.getElementById("cmsAlumniMajor").value;
       const role = document.getElementById("cmsAlumniRole").value.trim();
       const quote = document.getElementById("cmsAlumniQuote").value.trim();
+      const urlVal = (document.getElementById("cmsAlumniPhotoUrl")?.value || "").trim();
 
       if (!name || !year || !role || !quote) {
         showToast("Nama, Tahun Lulus, Pekerjaan, dan Kutipan Testimoni wajib diisi.");
@@ -2401,7 +2509,17 @@
       }
 
       if (!Array.isArray(cmsState.alumni)) cmsState.alumni = [];
-      const entry = { name, year, major, role, quote };
+      const prevPhoto = (!isAddingNewAlumni && cmsState.alumni[selectedAlumniIdx]) ? (cmsState.alumni[selectedAlumniIdx].photo || "") : "";
+      let photo = "";
+      if (pendingAlumniPhotoUpload) {
+        photo = pendingAlumniPhotoUpload;
+      } else if (urlVal) {
+        photo = normalizeImageUrl(urlVal);
+      } else if (prevPhoto && String(prevPhoto).startsWith("data:") && document.getElementById("cmsAlumniPhotoPreview")?.querySelector("img")) {
+        photo = prevPhoto;
+      }
+
+      const entry = { name, year, major, role, quote, photo };
 
       if (isAddingNewAlumni) {
         cmsState.alumni.push(entry);
@@ -2410,13 +2528,17 @@
       } else {
         cmsState.alumni[selectedAlumniIdx] = entry;
       }
+      pendingAlumniPhotoUpload = null;
 
       await publishCmsToServer();
       renderAlumniCmsUI();
     }
 
     async function deleteAlumni(idx) {
-      if (!currentSession || (currentSession.role !== "admin" && currentSession.role !== "staf")) return;
+      if (!currentSession || currentSession.role !== "admin") {
+        showToast("Akses ditolak: hanya Admin yang bisa menghapus data alumni.");
+        return;
+      }
       if (!Array.isArray(cmsState.alumni) || !cmsState.alumni[idx]) return;
       cmsState.alumni.splice(idx, 1);
       selectedAlumniIdx = 0;
@@ -2426,7 +2548,7 @@
     }
 
     async function publishCmsToServer() {
-      if (!currentSession || (currentSession.role !== "admin" && currentSession.role !== "staf")) {
+      if (!currentSession || currentSession.role !== "admin") {
         showToast("Akses ditolak: hanya Admin yang bisa mempublikasikan CMS.");
         return;
       }
