@@ -1,11 +1,18 @@
-PANDUAN UPLOAD WEBSITE, PENDAFTARAN, PORTAL SISWA & CMS
+STRUKTUR PROJECT RAPIH - PORTAL SMK MEKANIKA 2025/2026
 ====================================================================
-STRUKTUR FOLDER DI HOSTING (ekstrak isi ZIP ini ke public_html):
-- public_html/index.html              -> Halaman Utama & Detail Jurusan (/)
-- public_html/pendaftaran/index.html  -> Formulir Pendaftaran + Buat Password (/pendaftaran)
-- public_html/siswa/index.html        -> Login Siswa: Lihat Berkas, Notifikasi Admin & Upload Ulang (/siswa)
-- public_html/admin/index.html        -> Login Admin & Staf + CMS + Verifikasi & Kirim Notifikasi (/admin)
+Ekstrak seluruh isi folder ini ke root hosting Anda (misalnya `public_html`):
 
-LANGKAH WAJIB DI GOOGLE APPS SCRIPT:
-1. Ganti seluruh isi Code.gs di Apps Script dengan file `Code.gs` terbaru dari ZIP ini.
-2. Klik Deploy > Manage deployments > ikon Pensil (Edit) > Version: New version > Deploy.
+1. /index.html               -> Halaman Utama Website & Detail Jurusan (/)
+2. /pendaftaran/index.html   -> Formulir Pendaftaran + Chatbot + Buat Password (/pendaftaran)
+3. /siswa/index.html         -> Portal Login Siswa: Cek Status, Notifikasi Admin & Upload Ulang (/siswa)
+4. /admin/index.html         -> Portal Login 2 Level (Admin & Staf) + Data Pendaftar + CMS (/admin)
+5. /Asset/                   -> Logo & Foto Dokumentasi Lokal (sudah terhubung relatif)
+6. Code.gs                   -> Skrip Backend Google Apps Script
+
+LANGKAH TERAKHIR DI GOOGLE APPS SCRIPT:
+- Pastikan `Code.gs` sudah di-deploy sebagai Web App (Who has access: Anyone).
+- URL Web App `/exec` Anda sudah tertanam otomatis di semua halaman HTML.
+
+AKUN DEFAULT (/admin):
+- Admin (Akses Penuh): admin / admin123
+- Staf (View & Tarik Data CSV): staf / staf123
