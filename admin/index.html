@@ -412,6 +412,19 @@
                   </div>
                 </div>
               </div>
+              <div class="flex flex-col gap-2 pt-2 border-t border-surface-container" id="cmsPracticeGalleryBox">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <label class="font-semibold text-on-surface">Galeri Dokumentasi Praktik</label>
+                    <p class="text-[11px] text-on-surface-variant">Tampil di halaman detail jurusan (maks. 8 foto).</p>
+                  </div>
+                  <button class="cms-edit-block inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface-container text-primary text-xs font-semibold hover:bg-surface-container-high shrink-0" onclick="addPracticeGallerySlot()" type="button">
+                    <span class="material-symbols-outlined text-sm">add_photo_alternate</span>
+                    <span>Tambah Foto</span>
+                  </button>
+                </div>
+                <div class="flex flex-col gap-2.5 max-h-80 overflow-y-auto pr-1" id="cmsPracticeGalleryList"></div>
+              </div>
             </div>
 
             <div class="flex gap-2 pt-2 border-t border-surface-container cms-edit-block">
@@ -1833,10 +1846,11 @@
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({
-              action: "upload_cms_image",
+              action: "upload_cms_media",
               username: currentSession.username,
               password: currentSession.password,
-              file: {
+              majorCode: (cmsState.majors && cmsState.majors[selectedMajorIdx]) ? cmsState.majors[selectedMajorIdx].code : "MAJOR",
+              fileObj: {
                 name: compressed.name,
                 type: compressed.type,
                 base64: compressed.base64
@@ -1844,10 +1858,10 @@
             })
           });
           const data = await res.json();
-          if (data.status !== "success" || !data.imageUrl) {
+          if (data.status !== "success" || !data.url) {
             throw new Error(data.message || "Pastikan Code.gs terbaru sudah di-deploy ulang di Apps Script.");
           }
-          finalUrl = data.imageUrl;
+          finalUrl = data.url;
         }
         collectCmsFromInputs();
         const majors = cmsState.majors || DEFAULT_CMS.majors;
@@ -1867,6 +1881,134 @@
       }
     }
 
+    function renderPracticeGalleryEditor() {
+      const box = document.getElementById("cmsPracticeGalleryList");
+      if (!box) return;
+      const majors = cmsState.majors || DEFAULT_CMS.majors;
+      const m = majors[selectedMajorIdx];
+      if (!m) return;
+      const list = Array.isArray(m.practiceGallery) ? m.practiceGallery : [];
+      const isAdmin = currentSession && currentSession.role === "admin";
+      if (!list.length) {
+        box.innerHTML = `<div class="p-3 rounded-lg bg-surface border border-dashed border-outline-variant/60 text-xs text-on-surface-variant">Belum ada foto praktik khusus untuk jurusan ini (masih memakai 4 foto default). Klik <strong>Tambah Foto</strong> untuk menambahkan dokumentasi bengkel/lab jurusan ini.</div>`;
+        return;
+      }
+      box.innerHTML = list.map((item, i) => `
+        <div class="p-2.5 rounded-lg bg-surface border border-outline-variant/50 flex flex-col gap-2">
+          <div class="flex items-start gap-2.5">
+            <div class="w-16 h-12 rounded-md bg-surface-container border border-outline-variant/40 overflow-hidden flex items-center justify-center shrink-0">
+              ${item.img ? `<img src="${escapeHtml(item.img)}" alt="Praktik ${i + 1}" class="w-full h-full object-cover" />` : `<span class="material-symbols-outlined text-on-surface-variant text-base">photo_camera</span>`}
+            </div>
+            <div class="flex-1 grid grid-cols-2 gap-1.5 min-w-0">
+              <input class="cms-editable h-8 px-2 rounded bg-surface-container-lowest border border-outline-variant/50 font-mono text-[11px] outline-none" data-pg-idx="${i}" data-pg-field="tag" placeholder="PRAKTIK 0${i + 1}" type="text" value="${escapeHtml(item.tag || "")}" ${isAdmin ? "" : "disabled"} />
+              <input class="cms-editable h-8 px-2 rounded bg-surface-container-lowest border border-outline-variant/50 text-xs font-semibold outline-none" data-pg-idx="${i}" data-pg-field="title" placeholder="Judul Kegiatan" type="text" value="${escapeHtml(item.title || "")}" ${isAdmin ? "" : "disabled"} />
+            </div>
+            ${isAdmin ? `<button class="p-1 text-error hover:bg-error/10 rounded shrink-0" onclick="removePracticeGallerySlot(${i})" title="Hapus Foto" type="button"><span class="material-symbols-outlined text-base">delete</span></button>` : ""}
+          </div>
+          <input class="cms-editable h-8 px-2 rounded bg-surface-container-lowest border border-outline-variant/50 text-xs outline-none" data-pg-idx="${i}" data-pg-field="desc" placeholder="Deskripsi singkat kegiatan praktik..." type="text" value="${escapeHtml(item.desc || "")}" ${isAdmin ? "" : "disabled"} />
+          <div class="flex items-center gap-1.5">
+            <input class="cms-editable flex-1 h-8 px-2 rounded bg-surface-container-lowest border border-outline-variant/50 font-mono text-[11px] outline-none min-w-0" data-pg-idx="${i}" data-pg-field="img" oninput="syncPracticeGalleryField(${i}, 'img', this.value)" placeholder="URL Foto atau klik Upload" type="text" value="${escapeHtml(item.img || "")}" ${isAdmin ? "" : "disabled"} />
+            ${isAdmin ? `<label class="inline-flex items-center gap-1 px-2.5 h-8 rounded bg-surface-container text-primary text-[11px] font-semibold hover:bg-surface-container-high cursor-pointer shrink-0">
+              <span class="material-symbols-outlined text-sm">upload</span>
+              <span id="pgUploadLbl_${i}">Upload</span>
+              <input class="hidden" accept=".jpg,.jpeg,.png,.webp" onchange="uploadPracticeGalleryPhoto(${i}, this)" type="file" />
+            </label>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function syncPracticeGalleryField(idx, field, val) {
+      const majors = cmsState.majors || DEFAULT_CMS.majors;
+      const m = majors[selectedMajorIdx];
+      if (!m || !Array.isArray(m.practiceGallery) || !m.practiceGallery[idx]) return;
+      m.practiceGallery[idx][field] = val.trim();
+    }
+
+    function addPracticeGallerySlot() {
+      if (!currentSession || currentSession.role !== "admin") {
+        showToast("Akses ditolak: hanya Admin yang dapat menambah foto praktik.");
+        return;
+      }
+      collectCmsFromInputs();
+      const majors = cmsState.majors || DEFAULT_CMS.majors;
+      const m = majors[selectedMajorIdx];
+      if (!m) return;
+      if (!Array.isArray(m.practiceGallery)) m.practiceGallery = [];
+      if (m.practiceGallery.length >= 8) {
+        showToast("Maksimal 8 foto praktik per jurusan.");
+        return;
+      }
+      const n = m.practiceGallery.length + 1;
+      m.practiceGallery.push({
+        tag: "PRAKTIK 0" + n,
+        title: "Kegiatan Praktik " + m.code,
+        desc: "Dokumentasi praktik siswa di bengkel/lab standar industri.",
+        img: m.image || ""
+      });
+      renderPracticeGalleryEditor();
+    }
+
+    function removePracticeGallerySlot(idx) {
+      if (!currentSession || currentSession.role !== "admin") return;
+      collectCmsFromInputs();
+      const majors = cmsState.majors || DEFAULT_CMS.majors;
+      const m = majors[selectedMajorIdx];
+      if (!m || !Array.isArray(m.practiceGallery)) return;
+      m.practiceGallery.splice(idx, 1);
+      renderPracticeGalleryEditor();
+    }
+
+    async function uploadPracticeGalleryPhoto(idx, input) {
+      if (!currentSession || currentSession.role !== "admin") {
+        showToast("Akses ditolak: hanya Admin yang dapat mengunggah foto.");
+        return;
+      }
+      if (!input.files || !input.files[0]) return;
+      const lbl = document.getElementById("pgUploadLbl_" + idx);
+      if (lbl) lbl.textContent = "Proses...";
+      try {
+        const compressed = await compressGalleryImage(input.files[0], 1000, 0.78);
+        let finalUrl = compressed.dataUrl;
+        if (isLiveMode()) {
+          const majors = cmsState.majors || DEFAULT_CMS.majors;
+          const m = majors[selectedMajorIdx];
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "upload_cms_media",
+              username: currentSession.username,
+              password: currentSession.password,
+              majorCode: m ? m.code : "MEDIA",
+              fileObj: {
+                name: compressed.name,
+                type: compressed.type,
+                base64: compressed.base64
+              }
+            })
+          });
+          const data = await res.json();
+          if (data.status !== "success" || !data.url) {
+            throw new Error(data.message || "Pastikan Code.gs terbaru sudah di-deploy ulang di Apps Script.");
+          }
+          finalUrl = data.url;
+        }
+        collectCmsFromInputs();
+        const majors = cmsState.majors || DEFAULT_CMS.majors;
+        if (majors[selectedMajorIdx] && Array.isArray(majors[selectedMajorIdx].practiceGallery) && majors[selectedMajorIdx].practiceGallery[idx]) {
+          majors[selectedMajorIdx].practiceGallery[idx].img = finalUrl;
+        }
+        renderPracticeGalleryEditor();
+        showToast("Foto praktik berhasil diunggah! Klik Terapkan & Publikasikan untuk menayangkan.");
+      } catch (err) {
+        showToast("Gagal unggah foto praktik: " + (err.message || "Periksa koneksi."));
+      } finally {
+        if (lbl) lbl.textContent = "Upload";
+        input.value = "";
+      }
+    }
+
     function selectMajorForEdit(idx, skipListRerender) {
       selectedMajorIdx = idx;
       const m = (cmsState.majors || DEFAULT_CMS.majors)[idx];
@@ -1882,12 +2024,23 @@
       const imgInp = document.getElementById("cmsMajorImage");
       if (imgInp) imgInp.value = m.image || "";
       updateMajorImgPreview(m.image || "");
+      renderPracticeGalleryEditor();
       if (!skipListRerender) renderCmsUI();
     }
 
     function collectCmsFromInputs() {
       const majors = cmsState.majors || DEFAULT_CMS.majors;
       if (majors[selectedMajorIdx]) {
+        const pgInputs = document.querySelectorAll("[data-pg-idx]");
+        if (pgInputs.length > 0 && Array.isArray(majors[selectedMajorIdx].practiceGallery)) {
+          pgInputs.forEach((inp) => {
+            const i = Number(inp.getAttribute("data-pg-idx"));
+            const f = inp.getAttribute("data-pg-field");
+            if (majors[selectedMajorIdx].practiceGallery[i]) {
+              majors[selectedMajorIdx].practiceGallery[i][f] = inp.value.trim();
+            }
+          });
+        }
         Object.assign(majors[selectedMajorIdx], {
           name: getVal("cmsMajorName"),
           code: getVal("cmsMajorCode"),
