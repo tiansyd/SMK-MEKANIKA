@@ -1015,15 +1015,10 @@
           ? "bg-tertiary-fixed/50 text-tertiary"
           : "bg-surface-container text-primary";
         const barColor = idx === 2 ? "bg-secondary-container" : idx === 4 ? "bg-tertiary" : "bg-primary";
-        const defaultMajor = (DEFAULT_CMS.majors && DEFAULT_CMS.majors[idx]) || {};
-        const majorImg = m.image || defaultMajor.image || IMG_OTOMOTIF;
 
         return `
           <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/30 shadow-sm flex flex-col justify-between gap-4 hover:border-primary/40 transition-colors ${cardSpan}">
             <div class="flex flex-col gap-3">
-              <div class="w-full h-44 rounded-xl overflow-hidden bg-surface-container cursor-pointer" onclick="openMajorDetail('${escapeHtml(m.code)}')">
-                <img alt="${escapeHtml(m.name)}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" src="${escapeHtml(majorImg)}" />
-              </div>
               <div class="flex items-center justify-between">
                 <span class="px-2.5 py-0.5 rounded font-mono text-[11px] font-bold uppercase ${badgeClass}">KODE: ${escapeHtml(m.code)}</span>
                 <button class="text-xs font-semibold text-primary hover:underline inline-flex items-center gap-1" onclick="openMajorDetail('${escapeHtml(m.code)}')" type="button">
@@ -1254,8 +1249,7 @@
       document.getElementById("detailCodeBadge").textContent = `KODE: ${m.code} • AKREDITASI A`;
       document.getElementById("detailMajorTitle").textContent = m.name;
       document.getElementById("detailMajorDesc").textContent = m.desc;
-      const defM = (DEFAULT_CMS.majors || []).find((x) => x.code === m.code) || {};
-      document.getElementById("detailMajorImage").src = m.image || defM.image || IMG_OTOMOTIF;
+      document.getElementById("detailMajorImage").src = m.image || IMG_OTOMOTIF;
       document.getElementById("detailFacilityLabel").textContent = `Fasilitas praktik standar industri untuk ${m.name}`;
 
       const comps = m.competencies || DEFAULT_CMS.majors[0].competencies;
@@ -1286,12 +1280,20 @@
         <span class="px-2.5 py-1 rounded bg-surface-container text-primary text-xs font-semibold">${escapeHtml(pt)}</span>
       `).join("");
 
-      const practiceItems = [
+      const defaultPractice = [
         { tag: "PRAKTIK 01", title: "Pengenalan Peralatan Standar", img: m.image || IMG_OTOMOTIF, desc: "Praktik penggunaan alat ukur, instrumen diagnosa, dan SOP keselamatan kerja K3." },
         { tag: "PRAKTIK 02", title: "Simulasi Teaching Factory", img: IMG_KOMPUTER, desc: "Pengerjaan proyek nyata berbasis standar mutu industri bersama instruktur." },
         { tag: "PRAKTIK 03", title: "Troubleshooting & Kalibrasi", img: m.image || IMG_OTOMOTIF, desc: "Analisa permasalahan teknis terpadu dan pengujian performa sistem." },
         { tag: "SERTIFIKASI", title: "Uji Kompetensi BNSP", img: IMG_KEPERAWATAN, desc: "Evaluasi akhir bersama asesor LSP-P1 untuk meraih sertifikat kompetensi nasional." }
       ];
+      const practiceItems = (Array.isArray(m.practiceGallery) && m.practiceGallery.length > 0)
+        ? m.practiceGallery.map((item, idx) => ({
+            tag: item.tag || ("PRAKTIK 0" + (idx + 1)),
+            title: item.title || "Dokumentasi Praktik",
+            img: item.img || m.image || IMG_OTOMOTIF,
+            desc: item.desc || "Kegiatan praktik standar industri."
+          }))
+        : defaultPractice;
       document.getElementById("detailPracticeGrid").innerHTML = practiceItems.map((pi) => `
         <div class="bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/30 shadow-sm flex flex-col">
           <img alt="${escapeHtml(pi.title)}" class="h-36 w-full object-cover" src="${pi.img}" />
