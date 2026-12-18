@@ -1750,10 +1750,11 @@
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({
-              action: "upload_cms_image",
+              action: "upload_cms_media",
               username: currentSession.username,
               password: currentSession.password,
-              file: {
+              majorCode: "GALERI",
+              fileObj: {
                 name: compressed.name,
                 type: compressed.type,
                 base64: compressed.base64
@@ -1764,7 +1765,7 @@
           if (data.status !== "success") {
             throw new Error(data.message || "Gagal mengunggah foto ke Drive.");
           }
-          finalUrl = data.imageUrl;
+          finalUrl = data.url || data.imageUrl;
         }
         collectCmsFromInputs();
         if (cmsState.gallery && cmsState.gallery[idx]) {
@@ -1872,10 +1873,11 @@
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({
-              action: "upload_cms_image",
+              action: "upload_cms_media",
               username: currentSession.username,
               password: currentSession.password,
-              file: {
+              majorCode: "BLOG",
+              fileObj: {
                 name: compressed.name,
                 type: compressed.type,
                 base64: compressed.base64
@@ -1886,7 +1888,7 @@
           if (data.status !== "success") {
             throw new Error(data.message || "Gagal mengunggah banner ke Drive.");
           }
-          finalUrl = data.imageUrl;
+          finalUrl = data.url || data.imageUrl;
         }
         document.getElementById("blogBannerInput").value = finalUrl;
         updateBlogBannerPreview(finalUrl);
