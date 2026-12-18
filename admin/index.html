@@ -1471,7 +1471,7 @@
       document.getElementById("dashboardView").classList.add("flex");
 
       const isAdmin = currentSession.role === "admin";
-      const canEditCms = currentSession.role === "admin" || currentSession.role === "staf";
+      const canEditCms = currentSession.role === "admin";
       const badge = document.getElementById("roleBadge");
       const greeting = document.getElementById("userGreeting");
       const staffNotice = document.getElementById("staffNotice");
@@ -1482,7 +1482,7 @@
         badge.className = "px-2.5 py-1 rounded font-mono text-[11px] font-bold uppercase bg-primary text-on-primary";
         staffNotice.classList.add("hidden");
       } else {
-        badge.textContent = "STAF · CMS & TARIK DATA";
+        badge.textContent = "STAF · LIHAT & TARIK DATA";
         badge.className = "px-2.5 py-1 rounded font-mono text-[11px] font-bold uppercase bg-secondary-fixed text-on-secondary-fixed-variant";
         staffNotice.classList.remove("hidden");
       }
@@ -1541,6 +1541,28 @@
       fetchApplicants();
       fetchActiveStudents();
       loadCmsState();
+      fetchAlumniFromSheet();
+    }
+
+    async function fetchAlumniFromSheet() {
+      if (!isLiveMode() || !currentSession) return;
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "list_alumni",
+            username: currentSession.username,
+            password: currentSession.password
+          })
+        });
+        const data = await res.json();
+        if (data.status === "success" && Array.isArray(data.items) && data.items.length > 0) {
+          cmsState.alumni = data.items;
+          try { localStorage.setItem(CMS_LOCAL_KEY, JSON.stringify(cmsState)); } catch (_) {}
+          renderAlumniCmsUI();
+        }
+      } catch (_) {}
     }
 
     async function loadCmsState() {
@@ -1553,8 +1575,13 @@
         try {
           const res = await fetch(`${APPS_SCRIPT_URL}?action=get_cms`);
           const data = await res.json();
-          if (data.status === "success" && data.cmsData) {
-            cmsState = { ...DEFAULT_CMS, ...data.cmsData };
+          if (data.status === "success") {
+            if (data.cmsData) {
+              cmsState = { ...DEFAULT_CMS, ...data.cmsData };
+            }
+            if (Array.isArray(data.alumni) && data.alumni.length > 0) {
+              cmsState.alumni = data.alumni;
+            }
             if (data.updatedAt) {
               document.getElementById("cmsLastSavedLabel").textContent = "Terakhir dipublikasikan: " + data.updatedAt;
             }
@@ -2631,29 +2658,104 @@
       }
 
       if (!Array.isArray(cmsState.alumni)) cmsState.alumni = [];
-      const prevPhoto = (!isAddingNewAlumni && cmsState.alumni[selectedAlumniIdx]) ? (cmsState.alumni[selectedAlumniIdx].photo || "") : "";
+      const existingItem = (!isAddingNewAlumni && cmsState.alumni[selectedAlumniIdx]) ? cmsState.alumni[selectedAlumniIdx] : null;
+      const prevPhoto = existingItem ? (existingItem.photo || "") : "";
       let photo = "";
-      if (pendingAlumniPhotoUpload) {
-        photo = pendingAlumniPhotoUpload;
-      } else if (urlVal) {
-        photo = normalizeImageUrl(urlVal);
-      } else if (prevPhoto && String(prevPhoto).startsWith("data:") && document.getElementById("cmsAlumniPhotoPreview")?.querySelector("img")) {
-        photo = prevPhoto;
+      const statusEl = document.getElementById("cmsAlumniPhotoStatus");
+
+      try {
+        if (pendingAlumniPhotoUpload) {
+          if (isLiveMode() && pendingAlumniPhotoUpload.startsWith("data:")) {
+            if (statusEl) statusEl.textContent = "Mengunggah foto ke Google Drive...";
+            const commaIdx = pendingAlumniPhotoUpload.indexOf(",");
+            const meta = pendingAlumniPhotoUpload.slice(5, commaIdx);
+            const mimeType = meta.split(";")[0] || "image/jpeg";
+            const base64Data = pendingAlumniPhotoUpload.slice(commaIdx + 1);
+            const safeName = name.toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 30) || "alumni";
+            const uploadRes = await fetch(APPS_SCRIPT_URL, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                action: "upload_cms_media",
+                username: currentSession.username,
+                password: currentSession.password,
+                majorCode: "ALUMNI",
+                fileObj: {
+                  name: safeName + "_" + Date.now() + ".jpg",
+                  type: mimeType,
+                  base64: base64Data
+                }
+              })
+            });
+            const uploadData = await uploadRes.json();
+            if (uploadData.status !== "success") {
+              throw new Error(uploadData.message || "Gagal mengunggah foto alumni ke Google Drive.");
+            }
+            photo = uploadData.url || uploadData.imageUrl || "";
+          } else {
+            photo = pendingAlumniPhotoUpload;
+          }
+        } else if (urlVal) {
+          photo = normalizeImageUrl(urlVal);
+        } else if (prevPhoto && document.getElementById("cmsAlumniPhotoPreview")?.querySelector("img")) {
+          photo = prevPhoto;
+        }
+
+        const entry = {
+          id: existingItem && existingItem.id ? existingItem.id : "",
+          name, year, major, role, quote, photo
+        };
+
+        if (isLiveMode()) {
+          const isEditWithId = !isAddingNewAlumni && !!entry.id;
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: isEditWithId ? "update_alumni" : "add_alumni",
+              username: currentSession.username,
+              password: currentSession.password,
+              alumni: entry
+            })
+          });
+          const data = await res.json();
+          if (data.status !== "success") {
+            throw new Error(data.message || "Gagal menyimpan data alumni ke Google Sheets.");
+          }
+          if (Array.isArray(data.items) && data.items.length > 0) {
+            cmsState.alumni = data.items;
+            const targetId = data.item && data.item.id ? data.item.id : "";
+            const foundIdx = targetId ? cmsState.alumni.findIndex((x) => x.id === targetId) : -1;
+            selectedAlumniIdx = foundIdx >= 0 ? foundIdx : cmsState.alumni.length - 1;
+          } else if (data.item) {
+            if (isEditWithId) cmsState.alumni[selectedAlumniIdx] = data.item;
+            else {
+              cmsState.alumni.push(data.item);
+              selectedAlumniIdx = cmsState.alumni.length - 1;
+            }
+          }
+          isAddingNewAlumni = false;
+          pendingAlumniPhotoUpload = null;
+          try { localStorage.setItem(CMS_LOCAL_KEY, JSON.stringify(cmsState)); } catch (_) {}
+          showToast(data.message || "Data alumni berhasil disimpan ke Google Sheets!");
+          renderAlumniCmsUI();
+        } else {
+          if (isAddingNewAlumni) {
+            cmsState.alumni.push(entry);
+            selectedAlumniIdx = cmsState.alumni.length - 1;
+            isAddingNewAlumni = false;
+          } else {
+            cmsState.alumni[selectedAlumniIdx] = entry;
+          }
+          pendingAlumniPhotoUpload = null;
+          try { localStorage.setItem(CMS_LOCAL_KEY, JSON.stringify(cmsState)); } catch (_) {}
+          showToast("Data alumni disimpan di sesi lokal.");
+          renderAlumniCmsUI();
+        }
+      } catch (err) {
+        if (statusEl) statusEl.textContent = "Gagal menyimpan foto/data alumni";
+        showToast("Error Alumni: " + (err.message || "Gagal menyimpan."));
       }
-
-      const entry = { name, year, major, role, quote, photo };
-
-      if (isAddingNewAlumni) {
-        cmsState.alumni.push(entry);
-        selectedAlumniIdx = cmsState.alumni.length - 1;
-        isAddingNewAlumni = false;
-      } else {
-        cmsState.alumni[selectedAlumniIdx] = entry;
-      }
-      pendingAlumniPhotoUpload = null;
-
-      await publishCmsToServer();
-      renderAlumniCmsUI();
     }
 
     async function deleteAlumni(idx) {
@@ -2662,6 +2764,36 @@
         return;
       }
       if (!Array.isArray(cmsState.alumni) || !cmsState.alumni[idx]) return;
+      const target = cmsState.alumni[idx];
+
+      if (isLiveMode() && target.id) {
+        try {
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "delete_alumni",
+              username: currentSession.username,
+              password: currentSession.password,
+              id: target.id
+            })
+          });
+          const data = await res.json();
+          if (data.status !== "success") {
+            throw new Error(data.message || "Gagal menghapus data alumni dari Google Sheets.");
+          }
+          cmsState.alumni = Array.isArray(data.items) ? data.items : cmsState.alumni.filter((_, i) => i !== idx);
+          selectedAlumniIdx = 0;
+          isAddingNewAlumni = false;
+          try { localStorage.setItem(CMS_LOCAL_KEY, JSON.stringify(cmsState)); } catch (_) {}
+          showToast(data.message || "Data alumni berhasil dihapus dari Google Sheets.");
+          renderAlumniCmsUI();
+        } catch (err) {
+          showToast("Error Alumni: " + (err.message || "Gagal menghapus."));
+        }
+        return;
+      }
+
       cmsState.alumni.splice(idx, 1);
       selectedAlumniIdx = 0;
       isAddingNewAlumni = false;

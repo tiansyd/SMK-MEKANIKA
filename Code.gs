@@ -1,6 +1,6 @@
 /**
  * Google Apps Script - Backend Terpadu Website, CMS, SPMB, Portal Siswa & Data Siswa Aktif SMK MEKANIKA
- * Database: Google Sheets (Tab "Data Pendaftar", "Users", "CMS_Content", "Data Siswa Aktif")
+ * Database: Google Sheets (Tab "Data Pendaftar", "Users", "CMS_Content", "Data Siswa Aktif", "Data Alumni")
  * Penyimpanan Berkas (KTP & Pas Foto): Google Drive
  */
 
@@ -8,6 +8,7 @@ const SHEET_NAME = "Data Pendaftar";
 const USERS_SHEET_NAME = "Users";
 const CMS_SHEET_NAME = "CMS_Content";
 const ACTIVE_STUDENTS_SHEET = "Data Siswa Aktif";
+const ALUMNI_SHEET_NAME = "Data Alumni";
 const DRIVE_FOLDER_NAME = "Berkas SPMB SMK MEKANIKA 2025";
 
 const HEADERS = [
@@ -79,6 +80,56 @@ function getOrCreateActiveStudentsSheet() {
     sheet.setFrozenRows(1);
   }
   return sheet;
+}
+
+function getOrCreateAlumniSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(ALUMNI_SHEET_NAME);
+  if (!sheet) sheet = ss.insertSheet(ALUMNI_SHEET_NAME);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["ID", "Waktu Input", "Nama Lengkap", "Tahun Lulus", "Jurusan", "Pekerjaan / Peran", "Kutipan Testimoni", "Link Foto"]);
+    sheet.getRange(1, 1, 1, 8).setFontWeight("bold").setBackground("#e2e7ff");
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function listAlumniItems() {
+  const sheet = getOrCreateAlumniSheet();
+  const rows = sheet.getDataRange().getValues();
+  const items = [];
+  for (let i = 1; i < rows.length; i++) {
+    if (!rows[i][0] && !rows[i][2]) continue;
+    items.push({
+      id: String(rows[i][0] || ("ALU-ROW-" + (i + 1))),
+      waktu_input: String(rows[i][1] || ""),
+      name: String(rows[i][2] || ""),
+      year: String(rows[i][3] || ""),
+      major: String(rows[i][4] || ""),
+      role: String(rows[i][5] || ""),
+      quote: String(rows[i][6] || ""),
+      photo: String(rows[i][7] || "")
+    });
+  }
+  return items;
+}
+
+function findStudentRowByNisnAndRegCode(sheet, nisn, regCode) {
+  const values = sheet.getDataRange().getValues();
+  const nisnClean = String(nisn || "").trim().toLowerCase();
+  const regClean = String(regCode || "").trim().toLowerCase();
+  if (!nisnClean || !regClean) {
+    return { error: "NISN dan Kode Registrasi wajib diisi." };
+  }
+  for (let i = 1; i < values.length; i++) {
+    const row = values[i];
+    const rowReg = String(row[1] || "").trim().toLowerCase();
+    const rowNisn = String(row[4] || "").trim().toLowerCase();
+    if (rowReg === regClean && rowNisn === nisnClean) {
+      return { rowIndex: i + 1, row: row };
+    }
+  }
+  return { error: "Data siswa dengan NISN dan Kode Registrasi tersebut tidak ditemukan." };
 }
 
 function computeActiveStudentCounts() {
@@ -267,6 +318,54 @@ function doPost(e) {
       });
     }
 
+    // 3B. PORTAL SISWA (NISN + KODE REGISTRASI)
+    if (action === "student_portal") {
+      const sheet = getOrCreateSheet();
+      const found = findStudentRowByNisnAndRegCode(sheet, data.nisn, data.regCode);
+      if (found.error) return jsonResponse({ status: "error", message: found.error });
+      return jsonResponse({ status: "success", student: rowToApplicantObject(found.row, found.rowIndex) });
+    }
+
+    // 3C. UPLOAD ULANG BERKAS (NISN + KODE REGISTRASI, MULTI-FILE)
+    if (action === "reupload") {
+      const sheet = getOrCreateSheet();
+      const found = findStudentRowByNisnAndRegCode(sheet, data.nisn, data.regCode);
+      if (found.error) return jsonResponse({ status: "error", message: found.error });
+      const folder = getOrCreateFolder();
+      const regCode = String(found.row[1] || "");
+      const nisn = String(found.row[4] || "siswa");
+      const filePrefix = nisn + "_" + regCode + "_REUPLOAD";
+      let uploadedCount = 0;
+
+      if (data.file_pas_foto && data.file_pas_foto.base64) {
+        sheet.getRange(found.rowIndex, 55).setValue(saveBase64File(data.file_pas_foto, filePrefix + "_Foto_3x4", folder));
+        uploadedCount++;
+      }
+      if (data.file_ktp_ayah && data.file_ktp_ayah.base64) {
+        sheet.getRange(found.rowIndex, 29).setValue(saveBase64File(data.file_ktp_ayah, filePrefix + "_KTP_Ayah", folder));
+        uploadedCount++;
+      }
+      if (data.file_ktp_ibu && data.file_ktp_ibu.base64) {
+        sheet.getRange(found.rowIndex, 36).setValue(saveBase64File(data.file_ktp_ibu, filePrefix + "_KTP_Ibu", folder));
+        uploadedCount++;
+      }
+      if (data.file_ktp_wali && data.file_ktp_wali.base64) {
+        sheet.getRange(found.rowIndex, 43).setValue(saveBase64File(data.file_ktp_wali, filePrefix + "_KTP_Wali", folder));
+        uploadedCount++;
+      }
+
+      if (uploadedCount === 0) {
+        return jsonResponse({ status: "error", message: "Tidak ada berkas baru yang dipilih untuk diunggah." });
+      }
+      sheet.getRange(found.rowIndex, 3).setValue("Menunggu Verifikasi Ulang");
+      const updatedRow = sheet.getRange(found.rowIndex, 1, 1, HEADERS.length).getValues()[0];
+      return jsonResponse({
+        status: "success",
+        message: "Berkas berhasil diunggah ulang untuk diverifikasi.",
+        student: rowToApplicantObject(updatedRow, found.rowIndex)
+      });
+    }
+
     // 4. LIST DATA PENDAFTAR (ADMIN & STAF)
     if (action === "list") {
       const user = authenticateUser(data.username, data.password);
@@ -312,6 +411,33 @@ function doPost(e) {
       return jsonResponse({ status: "success", message: "Data dan notifikasi siswa berhasil diperbarui." });
     }
 
+    // 5A. HAPUS DATA PENDAFTAR (KHUSUS ADMIN)
+    if (action === "delete") {
+      const user = authenticateUser(data.username, data.password);
+      if (!user) return jsonResponse({ status: "error", message: "Sesi tidak valid." });
+      if (user.role !== "admin") return jsonResponse({ status: "error", message: "Akses ditolak: Akun Staf tidak diizinkan menghapus data pendaftar." });
+
+      const sheet = getOrCreateSheet();
+      const values = sheet.getDataRange().getValues();
+      const targetCode = String(data.regCode || "").trim();
+      const reqRow = Number(data.rowIndex || 0);
+      let targetRow = -1;
+
+      if (reqRow >= 2 && reqRow <= values.length && String(values[reqRow - 1][1] || "").trim() === targetCode) {
+        targetRow = reqRow;
+      } else if (targetCode) {
+        for (let i = 1; i < values.length; i++) {
+          if (String(values[i][1] || "").trim() === targetCode) {
+            targetRow = i + 1;
+            break;
+          }
+        }
+      }
+      if (targetRow === -1) return jsonResponse({ status: "error", message: "Data pendaftar tidak ditemukan." });
+      sheet.deleteRow(targetRow);
+      return jsonResponse({ status: "success", message: "Data pendaftar " + targetCode + " berhasil dihapus." });
+    }
+
     // 5B. UPLOAD FOTO GALERI CMS KE GOOGLE DRIVE (KHUSUS ADMIN)
     if (action === "upload_cms_media") {
       const user = authenticateUser(data.username, data.password);
@@ -344,6 +470,9 @@ function doPost(e) {
       const cmsSheet = getOrCreateCmsSheet();
       const now = Utilities.formatDate(new Date(), "Asia/Jakarta", "yyyy-MM-dd HH:mm:ss");
       const jsonStr = JSON.stringify(data.cmsData || {});
+      if (jsonStr.length > 49000) {
+        return jsonResponse({ status: "error", message: "Ukuran data CMS terlalu besar untuk 1 sel Google Sheets (maks. 49.000 karakter). Gunakan fitur upload foto agar tersimpan sebagai link Google Drive." });
+      }
       const rows = cmsSheet.getDataRange().getValues();
       let foundRow = -1;
       for (let i = 1; i < rows.length; i++) {
@@ -496,6 +625,100 @@ function doPost(e) {
       return jsonResponse({ status: "error", message: "User tidak ditemukan." });
     }
 
+    // 9E. LIST DATA ALUMNI (ADMIN & STAF)
+    if (action === "list_alumni") {
+      const user = authenticateUser(data.username, data.password);
+      if (!user) return jsonResponse({ status: "error", message: "Sesi tidak valid." });
+      return jsonResponse({ status: "success", items: listAlumniItems() });
+    }
+
+    // 9F. TAMBAH DATA ALUMNI KE TAB DATA ALUMNI (KHUSUS ADMIN)
+    if (action === "add_alumni") {
+      const user = authenticateUser(data.username, data.password);
+      if (!user) return jsonResponse({ status: "error", message: "Sesi tidak valid." });
+      if (user.role !== "admin") return jsonResponse({ status: "error", message: "Akses ditolak: hanya Admin yang dapat menambah data alumni." });
+
+      const a = data.alumni || {};
+      const name = String(a.name || "").trim();
+      const year = String(a.year || "").trim();
+      const major = String(a.major || "").trim();
+      const role = String(a.role || "").trim();
+      const quote = String(a.quote || "").trim();
+      const photo = String(a.photo || "").trim();
+      if (!name || !year || !role || !quote) {
+        return jsonResponse({ status: "error", message: "Nama, Tahun Lulus, Pekerjaan, dan Kutipan Testimoni wajib diisi." });
+      }
+
+      const sheet = getOrCreateAlumniSheet();
+      const now = Utilities.formatDate(new Date(), "Asia/Jakarta", "yyyy-MM-dd HH:mm:ss");
+      const id = "ALU-" + Date.now();
+      sheet.appendRow([id, now, name, year, major, role, quote, photo]);
+      return jsonResponse({
+        status: "success",
+        message: "Data alumni berhasil ditambahkan ke Google Sheets.",
+        item: { id: id, waktu_input: now, name: name, year: year, major: major, role: role, quote: quote, photo: photo },
+        items: listAlumniItems()
+      });
+    }
+
+    // 9G. UPDATE DATA ALUMNI DI TAB DATA ALUMNI (KHUSUS ADMIN)
+    if (action === "update_alumni") {
+      const user = authenticateUser(data.username, data.password);
+      if (!user) return jsonResponse({ status: "error", message: "Sesi tidak valid." });
+      if (user.role !== "admin") return jsonResponse({ status: "error", message: "Akses ditolak: hanya Admin yang dapat mengubah data alumni." });
+
+      const a = data.alumni || {};
+      const targetId = String(a.id || data.id || "").trim();
+      const name = String(a.name || "").trim();
+      const year = String(a.year || "").trim();
+      const major = String(a.major || "").trim();
+      const role = String(a.role || "").trim();
+      const quote = String(a.quote || "").trim();
+      const photo = String(a.photo || "").trim();
+      if (!targetId) return jsonResponse({ status: "error", message: "ID alumni tidak ditemukan." });
+      if (!name || !year || !role || !quote) {
+        return jsonResponse({ status: "error", message: "Nama, Tahun Lulus, Pekerjaan, dan Kutipan Testimoni wajib diisi." });
+      }
+
+      const sheet = getOrCreateAlumniSheet();
+      const rows = sheet.getDataRange().getValues();
+      const now = Utilities.formatDate(new Date(), "Asia/Jakarta", "yyyy-MM-dd HH:mm:ss");
+      for (let i = 1; i < rows.length; i++) {
+        if (String(rows[i][0]).trim() === targetId) {
+          sheet.getRange(i + 1, 2, 1, 7).setValues([[now, name, year, major, role, quote, photo]]);
+          return jsonResponse({
+            status: "success",
+            message: "Data alumni berhasil diperbarui di Google Sheets.",
+            item: { id: targetId, waktu_input: now, name: name, year: year, major: major, role: role, quote: quote, photo: photo },
+            items: listAlumniItems()
+          });
+        }
+      }
+      return jsonResponse({ status: "error", message: "Data alumni tidak ditemukan." });
+    }
+
+    // 9H. HAPUS DATA ALUMNI DARI TAB DATA ALUMNI (KHUSUS ADMIN)
+    if (action === "delete_alumni") {
+      const user = authenticateUser(data.username, data.password);
+      if (!user) return jsonResponse({ status: "error", message: "Sesi tidak valid." });
+      if (user.role !== "admin") return jsonResponse({ status: "error", message: "Akses ditolak: hanya Admin yang dapat menghapus data alumni." });
+
+      const targetId = String(data.id || "").trim();
+      const sheet = getOrCreateAlumniSheet();
+      const rows = sheet.getDataRange().getValues();
+      for (let i = 1; i < rows.length; i++) {
+        if (String(rows[i][0]).trim() === targetId) {
+          sheet.deleteRow(i + 1);
+          return jsonResponse({
+            status: "success",
+            message: "Data alumni berhasil dihapus dari Google Sheets.",
+            items: listAlumniItems()
+          });
+        }
+      }
+      return jsonResponse({ status: "error", message: "Data alumni tidak ditemukan." });
+    }
+
     // 10. PENDAFTARAN SISWA BARU (HANYA JIKA action === "register" DAN DATA WAJIB TERISI)
     if (action !== "register") {
       return jsonResponse({ status: "error", message: "Action tidak dikenali: " + action });
@@ -572,12 +795,18 @@ function doGet(e) {
         }
       }
       const studentCounts = computeActiveStudentCounts();
+      const alumniItems = listAlumniItems();
       return jsonResponse({
         status: "success",
         updatedAt: updatedAt,
         cmsData: cmsData,
-        studentCounts: studentCounts
+        studentCounts: studentCounts,
+        alumni: alumniItems
       });
+    }
+
+    if (action === "get_alumni") {
+      return jsonResponse({ status: "success", items: listAlumniItems() });
     }
 
     if (action !== "check") {

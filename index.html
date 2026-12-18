@@ -1541,6 +1541,11 @@
           if (data.status === "success") {
             if (data.cmsData) {
               cmsConfig = { ...DEFAULT_CMS, ...data.cmsData };
+            }
+            if (Array.isArray(data.alumni) && data.alumni.length > 0) {
+              cmsConfig.alumni = data.alumni;
+            }
+            if (data.cmsData || (Array.isArray(data.alumni) && data.alumni.length > 0)) {
               try { localStorage.setItem(CMS_LOCAL_KEY, JSON.stringify(cmsConfig)); } catch (_) {}
             }
             if (data.studentCounts) {
