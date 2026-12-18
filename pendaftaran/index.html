@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <meta content="web_standard" name="shell-type" />
-  <title>Portal SPMB Online SMK MEKANIKA 2027/2028</title>
+  <title>Portal SPMB Online SMK MEKANIKA 2026/2027</title>
   <link href="https://fonts.googleapis.com" rel="preconnect" />
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -156,7 +156,7 @@
       </div>
 
       <nav class="hidden xl:flex items-center gap-1 p-1 whitespace-nowrap">
-        <a class="px-space-md py-space-sm rounded-lg font-action-label text-action-label bg-surface-container-high text-primary transition-colors" href="/index.html">Beranda</a>
+        <a class="px-space-md py-space-sm rounded-lg font-action-label text-action-label bg-surface-container-high text-primary transition-colors" href="#top-banner-section">Beranda</a>
         <button class="px-space-md py-space-sm rounded-lg font-action-label text-action-label text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" onclick="openInfoModal('jurusan')" type="button">Jurusan &amp; Keahlian</button>
         <button class="px-space-md py-space-sm rounded-lg font-action-label text-action-label text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" onclick="openInfoModal('alur')" type="button">Alur Pendaftaran</button>
         <button class="px-space-md py-space-sm rounded-lg font-action-label text-action-label text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" onclick="openInfoModal('syarat')" type="button">Syarat &amp; Biaya</button>
@@ -183,7 +183,7 @@
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
             <div class="flex flex-col gap-space-xs">
               <div class="flex items-center gap-space-sm flex-wrap">
-                <span class="px-space-sm py-0.5 rounded bg-primary text-on-primary font-label-code text-label-code">REG-2027/2028</span>
+                <span class="px-space-sm py-0.5 rounded bg-primary text-on-primary font-label-code text-label-code">REG-2026/2027</span>
                 <span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-status text-label-status uppercase">
                   <span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
                   Gelombang 1 Dibuka (Early Bird Sisa 28 Kuota)
@@ -1203,8 +1203,8 @@
       </div>
 
       <div class="flex flex-col gap-space-sm">
-        <h4 class="font-headline-sm text-headline-sm text-on-surface">SMK MEKANIKA</h4>
-        <p class="font-body-sm text-body-sm text-on-surface-variant">Buntet Pesantren Desa Mertapadakulon, Kecamatan Astanajapura, Mertapada Kulon, Kabupaten Cirebon, Jawa Barat, 45181</p>
+        <h4 class="font-headline-sm text-headline-sm text-on-surface">Kampus Terpadu</h4>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">Jl. Raya Presisi Industri No. 42, Kompleks Teknologi Terpadu, Jawa Barat, Indonesia 40153</p>
         <div class="flex flex-col gap-1 mt-space-xs">
           <span class="font-body-sm text-body-sm text-on-surface"><strong class="text-primary">Telepon:</strong> (022) 8765-4321</span>
           <span class="font-body-sm text-body-sm text-on-surface"><strong class="text-primary">Email:</strong> spmb@smkmekanika.sch.id</span>
@@ -1465,6 +1465,7 @@
     async function handleFormSubmit(e) {
       e.preventDefault();
       const payload = collectFormData();
+      payload.action = "register";
       setSubmitLoading(true);
 
       try {
@@ -1561,7 +1562,7 @@
         `
       },
       alur: {
-        title: "Alur Pendaftaran SPMB 2027/2028",
+        title: "Alur Pendaftaran SPMB 2026/2027",
         html: `
           <ol class="list-decimal pl-5 flex flex-col gap-2 text-sm text-on-surface">
             <li><strong>Isi Formulir Online:</strong> Lengkapi Data Siswa, Orang Tua, Asal Sekolah, dan Jurusan lalu unggah berkas KTP &amp; Pas Foto 3x4.</li>
@@ -1857,7 +1858,7 @@
     function getChatbotReply(rawText) {
       const q = rawText.toLowerCase();
       if (/^(halo|hai|hi|hello|assalamualaikum|pagi|siang|sore|malam)/.test(q)) {
-        return "Halo! Selamat datang di Portal SPMB <strong>SMK MEKANIKA 2027/2028</strong>. Silakan tanyakan seputar jurusan, biaya, syarat berkas, atau jadwal tes.";
+        return "Halo! Selamat datang di Portal SPMB <strong>SMK MEKANIKA 2026/2027</strong>. Silakan tanyakan seputar jurusan, biaya, syarat berkas, atau jadwal tes.";
       }
       if (q.includes("jurusan") || q.includes("prodi") || q.includes("keahlian") || q.includes("tkr") || q.includes("tsm") || q.includes("dkv") || q.includes("akl") || q.includes("akc")) {
         return "SMK MEKANIKA memiliki 5 kompetensi keahlian:<br>• <strong>TKR</strong> (Teknik Kendaraan Ringan)<br>• <strong>TSM</strong> (Teknik Sepeda Motor)<br>• <strong>DKV</strong> (Desain Komunikasi Visual)<br>• <strong>AKL</strong> (Akuntansi & Keuangan Lembaga)<br>• <strong>AKC</strong> (Asisten Keperawatan & Caregiver)";

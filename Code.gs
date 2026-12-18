@@ -221,7 +221,7 @@ function doPost(e) {
   try {
     const raw = e.postData ? e.postData.contents : "{}";
     const data = JSON.parse(raw);
-    const action = data.action || "register";
+    const action = String(data.action || "").trim();
 
     // 1. LOGIN ADMIN / STAF
     if (action === "login") {
@@ -419,7 +419,89 @@ function doPost(e) {
       return jsonResponse({ status: "error", message: "Data siswa tidak ditemukan." });
     }
 
-    // 10. PENDAFTARAN SISWA BARU (PUBLIK)
+    // 9B. LIST USER CMS & SPMB (KHUSUS ADMIN)
+    if (action === "list_users") {
+      const user = authenticateUser(data.username, data.password);
+      if (!user) return jsonResponse({ status: "error", message: "Sesi tidak valid." });
+      if (user.role !== "admin") return jsonResponse({ status: "error", message: "Akses ditolak." });
+
+      const usersSheet = getOrCreateUsersSheet();
+      const rows = usersSheet.getDataRange().getValues();
+      const users = [];
+      for (let i = 1; i < rows.length; i++) {
+        if (!rows[i][0]) continue;
+        users.push({
+          username: String(rows[i][0]).trim(),
+          name: String(rows[i][2] || rows[i][0]).trim(),
+          role: String(rows[i][3] || "staf").trim().toLowerCase()
+        });
+      }
+      return jsonResponse({ status: "success", users: users });
+    }
+
+    // 9C. TAMBAH USER BARU KE TAB USERS (KHUSUS ADMIN)
+    if (action === "add_user") {
+      const user = authenticateUser(data.username, data.password);
+      if (!user) return jsonResponse({ status: "error", message: "Sesi tidak valid." });
+      if (user.role !== "admin") return jsonResponse({ status: "error", message: "Akses ditolak: hanya Admin yang bisa menambah user." });
+
+      const newUsername = String(data.newUsername || "").trim();
+      const newPassword = String(data.newPassword || "").trim();
+      const newName = String(data.newName || newUsername).trim();
+      const newRole = String(data.newRole || "staf").trim().toLowerCase();
+
+      if (!newUsername || !newPassword) {
+        return jsonResponse({ status: "error", message: "Username dan password wajib diisi." });
+      }
+      if (newPassword.length < 6) {
+        return jsonResponse({ status: "error", message: "Password minimal 6 karakter." });
+      }
+      if (newRole !== "admin" && newRole !== "staf") {
+        return jsonResponse({ status: "error", message: "Level akses tidak valid." });
+      }
+
+      const usersSheet = getOrCreateUsersSheet();
+      const rows = usersSheet.getDataRange().getValues();
+      for (let i = 1; i < rows.length; i++) {
+        if (String(rows[i][0]).trim().toLowerCase() === newUsername.toLowerCase()) {
+          return jsonResponse({ status: "error", message: "Username '" + newUsername + "' sudah terdaftar." });
+        }
+      }
+
+      usersSheet.appendRow([newUsername, newPassword, newName, newRole]);
+      return jsonResponse({ status: "success", message: "User " + newUsername + " berhasil ditambahkan ke Google Sheets." });
+    }
+
+    // 9D. HAPUS USER DARI TAB USERS (KHUSUS ADMIN)
+    if (action === "delete_user") {
+      const user = authenticateUser(data.username, data.password);
+      if (!user) return jsonResponse({ status: "error", message: "Sesi tidak valid." });
+      if (user.role !== "admin") return jsonResponse({ status: "error", message: "Akses ditolak." });
+
+      const targetUsername = String(data.targetUsername || "").trim();
+      if (!targetUsername) return jsonResponse({ status: "error", message: "Username target kosong." });
+      if (targetUsername.toLowerCase() === user.username.toLowerCase()) {
+        return jsonResponse({ status: "error", message: "Tidak dapat menghapus akun yang sedang aktif digunakan." });
+      }
+
+      const usersSheet = getOrCreateUsersSheet();
+      const rows = usersSheet.getDataRange().getValues();
+      for (let i = 1; i < rows.length; i++) {
+        if (String(rows[i][0]).trim().toLowerCase() === targetUsername.toLowerCase()) {
+          usersSheet.deleteRow(i + 1);
+          return jsonResponse({ status: "success", message: "User " + targetUsername + " berhasil dihapus." });
+        }
+      }
+      return jsonResponse({ status: "error", message: "User tidak ditemukan." });
+    }
+
+    // 10. PENDAFTARAN SISWA BARU (HANYA JIKA action === "register" DAN DATA WAJIB TERISI)
+    if (action !== "register") {
+      return jsonResponse({ status: "error", message: "Action tidak dikenali: " + action });
+    }
+    if (!String(data.nisn || "").trim() || !String(data.nama_siswa || "").trim()) {
+      return jsonResponse({ status: "error", message: "Data pendaftaran tidak lengkap (NISN dan Nama wajib diisi)." });
+    }
     const sheet = getOrCreateSheet();
     const folder = getOrCreateFolder();
     const nextNumber = Math.max(sheet.getLastRow(), 1);
