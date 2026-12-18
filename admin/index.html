@@ -221,7 +221,7 @@
           <span class="w-2 h-2 rounded-full bg-tertiary-fixed inline-block"></span>
           SERVER: ONLINE
         </span>
-        <span class="text-on-surface-variant">AKREDITASI A</span>
+        <span class="text-on-surface-variant">AKREDITASI B</span>
       </div>
     </aside>
 
@@ -2880,7 +2880,7 @@
         : `<div class="p-2.5 rounded bg-surface border border-outline-variant/30"><span class="text-xs text-on-surface-variant">${label}:</span><div><a class="text-primary font-semibold underline" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Buka di Drive</a></div></div>`;
       const field = (label, val) => `<div class="p-2.5 rounded bg-surface border border-outline-variant/30"><span class="text-xs text-on-surface-variant">${label}:</span><div class="font-semibold text-on-surface">${escapeHtml(val || "-")}</div></div>`;
       document.getElementById("detailBody").innerHTML = [
-        field("Status Seleksi", item.selectionStatus), field("Status Berkas", item.statusBerkas || "Menunggu Pemeriksaan"), field("Notifikasi Admin", item.catatanAdmin || "-"), field("Jadwal Tes", item.schedule),
+        field("Status Seleksi", item.selectionStatus), field("Status Berkas", item.statusBerkas || "Menunggu Pemeriksaan"), field("Notifikasi Admin", item.catatan_admin || item.catatanAdmin || "-"), field("Jadwal Tes", item.schedule),
         field("NISN", item.nisn), field("NIK Siswa", item.nik_siswa),
         field("No. HP Siswa", item.hp_siswa), field("Email", item.email_siswa),
         field("Asal Sekolah", item.nama_sekolah_asal), field("Jurusan 1", item.jurusan_satu),
@@ -2925,6 +2925,7 @@
       const updates = {
         selectionStatus: document.getElementById("editStatus").value,
         statusBerkas: document.getElementById("editStatusBerkas").value,
+        catatan_admin: document.getElementById("editCatatanAdmin").value.trim(),
         catatanAdmin: document.getElementById("editCatatanAdmin").value.trim(),
         schedule: document.getElementById("editSchedule").value.trim(),
         nama_siswa: document.getElementById("editNama").value.trim(),

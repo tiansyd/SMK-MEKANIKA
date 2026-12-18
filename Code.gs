@@ -306,7 +306,8 @@ function doPost(e) {
       if (updates.nama_sekolah_asal !== undefined) sheet.getRange(targetRow, 45).setValue(updates.nama_sekolah_asal);
       if (updates.jurusan_satu !== undefined) sheet.getRange(targetRow, 48).setValue(updates.jurusan_satu);
       if (updates.jurusan_dua !== undefined) sheet.getRange(targetRow, 49).setValue(updates.jurusan_dua);
-      if (updates.catatan_admin !== undefined) sheet.getRange(targetRow, 57).setValue(updates.catatan_admin);
+      const adminNoteVal = updates.catatan_admin !== undefined ? updates.catatan_admin : updates.catatanAdmin;
+      if (adminNoteVal !== undefined) sheet.getRange(targetRow, 57).setValue(adminNoteVal);
 
       return jsonResponse({ status: "success", message: "Data dan notifikasi siswa berhasil diperbarui." });
     }
