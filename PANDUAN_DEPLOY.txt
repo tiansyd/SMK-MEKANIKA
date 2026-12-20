@@ -1,0 +1,20 @@
+PANDUAN UPLOAD WEBSITE, PENDAFTARAN, PORTAL SISWA & CMS
+====================================================================
+STRUKTUR FOLDER DI HOSTING (ekstrak isi ZIP ini ke public_html):
+- public_html/index.html              -> Halaman Utama & Detail Jurusan (/)
+- public_html/pendaftaran/index.html  -> Formulir Pendaftaran + Buat Password (/pendaftaran)
+- public_html/siswa/index.html        -> Login Siswa: Lihat Berkas, Notifikasi Admin & Upload Ulang (/siswa)
+- public_html/admin/index.html        -> Login Admin & Staf + CMS + Verifikasi + Data Alumni (/admin)
+- public_html/Asset/                  -> Aset gambar & logo website
+
+TAB GOOGLE SHEETS OTOMATIS:
+- Data Pendaftar
+- Users
+- CMS_Content
+- Data Siswa Aktif
+- Data Alumni (BARU: dibuat otomatis saat pertama kali dipakai / dibuka)
+
+LANGKAH WAJIB DI GOOGLE APPS SCRIPT:
+1. Ganti seluruh isi Code.gs di Apps Script dengan file `Code.gs` terbaru dari ZIP ini.
+2. Klik Deploy > Manage deployments > ikon Pensil (Edit) > Version: New version > Deploy.
+3. Pastikan akses "Who has access" tetap "Anyone".
